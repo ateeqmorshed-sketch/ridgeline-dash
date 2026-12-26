@@ -1,16 +1,25 @@
 {
+  "id": "./",
   "name": "Ridgeline Dash",
-  "short_name": "Dash",
-  "description": "Car dashboard for the Ridgeline head unit",
+  "short_name": "Ridgeline",
+  "description": "Personal car dashboard for the Ridgeline: speed, map, navigation, trail tools, engine data and a voice assistant.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
   "orientation": "any",
-  "background_color": "#0e0f11",
-  "theme_color": "#0e0f11",
+  "background_color": "#0d0f12",
+  "theme_color": "#0d0f12",
+  "categories": ["navigation", "utilities"],
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Navigate", "short_name": "Navigate", "url": "./?app=nav", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Trail", "short_name": "Trail", "url": "./?app=trail", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Adventure", "short_name": "Adventure", "url": "./?app=adv", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]}
   ]
 }

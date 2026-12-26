@@ -1,13 +1,15 @@
-/* Ridgeline Dash service worker. Bump V whenever this file or the list of libraries changes.
+/* Ridgeline Dash service worker. V is stamped by assemble.py from the app version and build time (source: sw.src.js), so every build
+   gets fresh caches. A new worker waits until the page says {skip:true} (the driver tapped "Update ready"), so the dash never changes under a drive.
    What it keeps: the app page (so the dash starts with no internet), the CDN libraries and fonts,
    and map tiles the driver has already looked at (never prefetched: OpenStreetMap tile policy).
    What it never touches: POSTs (Claude), weather, Overpass and routing requests. */
-var V='v5',SHELL='rd3-shell-'+V,LIBS='rd3-libs-'+V,TILES='rd3-tiles',MAX_TILES=1500,WEEK=7*24*3600*1000;
+var V='v3.5.0-202612261915',SHELL='rd3-shell-'+V,LIBS='rd3-libs-'+V,TILES='rd3-tiles',MAX_TILES=1500,WEEK=7*24*3600*1000;
 var LIB_HOSTS={'cdnjs.cloudflare.com':1,'cdn.jsdelivr.net':1,'unpkg.com':1,'fonts.googleapis.com':1,'fonts.gstatic.com':1};
 var PRECACHE_LIBS=[
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap',
+  'https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Roboto+Slab:wght@500;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Rajdhani:wght@600;700&family=Orbitron:wght@600;700&family=Roboto+Mono:wght@500;700&display=swap'
 ];
 /* libraries the modules load only when first used (3D map, offline map reader, QR code): fetched once in the background after
    install so they are there on a drive with no hotspot, without delaying or failing the install itself */
@@ -29,7 +31,6 @@ function keepLib(c,url){
   });
 }
 self.addEventListener('install',function(e){
-  self.skipWaiting();
   e.waitUntil(Promise.all([
     caches.open(SHELL).then(function(c){
       /* one by one, so a missing icon cannot stop the page itself from being saved */
@@ -46,6 +47,7 @@ self.addEventListener('activate',function(e){
 /* the page tells us which library files it actually loaded (also ones added by later builds), so they are kept too */
 self.addEventListener('message',function(e){
   var list=e.data&&e.data.cache;
+  if(e.data&&e.data.skip){self.skipWaiting();return;}
   if(e.data&&e.data.lazy){var lz=keepLazy();if(e.waitUntil)e.waitUntil(lz);}
   if(!Array.isArray(list))return;
   var job=caches.open(LIBS).then(function(c){
@@ -112,6 +114,7 @@ self.addEventListener('fetch',function(e){
   if(req.method!=='GET')return;                       /* Claude API posts go straight to the network */
   var u;try{u=new URL(req.url);}catch(x){return;}
   if(u.hostname==='tile.openstreetmap.org'){e.respondWith(tile(req));return;}
+  if(u.hostname==='tiles.maps.eox.at'){e.respondWith(tile(req));return;}
   if(LIB_HOSTS[u.hostname]){e.respondWith(staleFirst(req,LIBS));return;}
   if(u.origin===self.location.origin){e.respondWith(netFirst(req));return;}
   /* open-meteo, overpass, anthropic and anything else: not touched, always live */
