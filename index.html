@@ -1060,7 +1060,7 @@ body.app #nvSatCtl,body.night #nvSatCtl{display:none!important}
 .nv-more .nv-half{flex:1 1 220px;width:auto}
 
 /* ===== module: adv ===== */
-/* Ridgeline Dash 3 - Adventure module (round 2). Everything is scoped to #p-adv / .adv-*; colours come from the theme variables only. */
+/* Ridgeline Dash 3 - Adventure module (round 3). Everything is scoped to #p-adv / .adv-*; colours come from the theme variables only. */
 #p-adv{padding:0;overflow:hidden}
 #p-adv.on{display:flex;flex-direction:column}
 .adv{flex:1 1 0;min-height:0;height:100%;position:relative;font-size:18px;color:var(--text)}
@@ -1094,11 +1094,16 @@ body.app #nvSatCtl,body.night #nvSatCtl{display:none!important}
 
 /* home */
 .adv-top{flex:0 0 58px;display:flex;gap:8px}
-.adv-packbtn{flex:0 0 auto;width:228px;justify-content:flex-start;text-align:left;padding:0 12px}
+.adv-packbtn{flex:0 0 auto;width:164px;justify-content:flex-start;text-align:left;padding:0 10px}
+.adv-orgbtn{flex:0 0 auto;width:186px;justify-content:flex-start;text-align:left;padding:0 10px}
+.adv-orgbtn .adv-ic{width:26px;height:26px;color:var(--accent)}
+.adv-orgbtn .adv-pk small{font-size:12px}
+.adv-orgbtn.ask{border-color:var(--warn)}
+.adv-orgbtn.ask .adv-ic,.adv-orgbtn.ask b{color:var(--warn)}
 .adv-packbtn .adv-ic{width:28px;height:28px;color:var(--dim)}
 .adv-packbtn.ok .adv-ic{color:var(--ok)}
 .adv-pk{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.adv-pk b{font-size:17px}
+.adv-pk b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adv-pk small{font-size:13px;font-weight:600;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adv-grid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
 .adv-cat{position:relative;min-height:56px;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:6px 10px 9px;text-align:left;overflow:hidden;box-shadow:inset 0 -5px 0 var(--cc,var(--accent))}
@@ -1113,11 +1118,16 @@ body.app #nvSatCtl,body.night #nvSatCtl{display:none!important}
 .adv-c-surprise .adv-ic,.adv-c-surprise small{color:var(--onaccent)}
 .adv-c-surprise small{opacity:.85}
 .adv-info{flex:0 0 auto;display:flex;gap:10px;align-items:baseline;justify-content:space-between;min-width:0;min-height:16px}
-.adv-demo{font-size:15px;color:var(--warn);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.adv-demo{font-size:15px;color:var(--warn);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+.adv-demo.ok{color:var(--ok)}
+.adv-demo.quiet{color:var(--dim);font-weight:600}
 .adv-attr{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.adv-info .adv-attr{flex:1 1 0;text-align:right}
+.adv-info .adv-attr{flex:0 0 auto;text-align:right}
 .adv-foot{flex:0 0 56px;display:flex;gap:8px;align-items:center}
-.adv-foot .adv-btn{flex:1 1 0;padding:0 6px;white-space:nowrap}
+.adv-foot .adv-btn{flex:1 1 0;padding:0 4px;white-space:nowrap;font-size:16px;gap:6px}
+.adv-foot .adv-btn .adv-ic{display:none}
+.adv-lg .adv-foot .adv-btn{font-size:18px}
+.adv-lg .adv-foot .adv-btn .adv-ic{display:block}
 .adv-favbtn .adv-ic{color:var(--warn);fill:var(--warn)}
 .adv-cnt{font-size:14px;font-weight:700;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1px 7px}
 .adv-subgrid .adv-cat b{font-size:18px}
@@ -1298,6 +1308,136 @@ body.app #nvSatCtl,body.night #nvSatCtl{display:none!important}
 .adv-lg .adv-link b{font-size:20px}
 .adv-lg .adv-link small{font-size:15px}
 .adv-linkline{flex:0 0 auto;max-height:2.7em;word-break:break-word}
+
+/* ===== round 3 ===== */
+/* nearby while stopped */
+.adv-nearchip{flex:0 0 56px;justify-content:flex-start;text-align:left;border-color:var(--accent);padding:0 12px}
+.adv-nearchip .adv-ic{color:var(--accent);width:28px;height:28px}
+.adv-nearchip .adv-pk{flex:1 1 0}
+.adv-nearchip .adv-pk b{font-size:18px}
+.adv-chev{flex:0 0 auto;font-size:28px;line-height:1;color:var(--accent)}
+/* running search, empty states, nearest-only fallback */
+.adv-cancel{min-width:170px;margin-top:6px;flex:0 0 56px}
+.adv-msgbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px;flex:0 0 auto}
+.adv-msgbtns:empty{display:none}
+.adv-msgbtns .adv-btn{font-size:17px;padding:0 14px;white-space:nowrap}
+.adv-msg>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.adv-nearhead{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;padding:0 4px 2px;min-width:0}
+.adv-nearhead b{font-size:19px;line-height:1.2}
+.adv-nearhead span{font-size:14px;line-height:1.3;color:var(--dim);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.adv-row.far{border-style:dashed}
+.adv-row.far .adv-rdist small{color:var(--warn)}
+/* search around */
+.adv-orgtabs button{font-size:16px}
+.adv-lg .adv-orgtabs button{font-size:18px}
+.adv-orggrid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
+.adv-orgb b{font-size:16px}
+.adv-orgb small{font-size:12px;font-weight:600}
+.adv-lg .adv-orgb b{font-size:19px}
+.adv-orgfind{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px}
+.adv-inp{flex:1 1 0;min-width:0;height:56px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:20px;padding:0 12px;-webkit-appearance:none;appearance:none}
+.adv-inp:disabled{opacity:.5}
+.adv-orgfind .adv-btn{flex:0 0 auto;white-space:nowrap}
+.adv-orgres{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(56px,72px);gap:6px;align-content:start;overflow:hidden}
+.adv-geo{align-items:flex-start;text-align:left;padding:2px 12px}
+.adv-geo b{font-size:18px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv-geo small{font-size:13px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv-orgmsg{flex:0 0 auto}
+/* plan a weekend */
+.adv-wk .adv-orgbtn{flex:0 0 44%;width:auto}
+.adv-wktogs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.adv-wktogs .adv-tog{font-size:16px;gap:4px;padding:0 4px}
+.adv-wktogs .adv-tog .adv-ic{width:18px;height:18px}
+/* more */
+.adv-optgrid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:56px;gap:8px}
+.adv-optgrid .adv-btn{padding:0 8px;white-space:nowrap;font-size:17px}
+.adv-nettile{flex:0 0 auto}
+.adv-netv{font-size:20px;font-weight:700;line-height:1.25}
+.adv-net-online{color:var(--ok)}
+.adv-net-offline,.adv-net-sandbox,.adv-net-unreach{color:var(--warn)}
+.adv-nettile .adv-wxl{font-size:14px}
+/* place links */
+.adv-tabs button{font-size:17px}
+.adv-tmore.on{display:flex;flex-direction:column;gap:6px}
+.adv-moregrid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(56px,74px);gap:8px;align-content:start;overflow:hidden}
+.adv-moregrid .adv-link small{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv-moretxt{flex:0 0 auto}
+.adv-oh-open b,.adv-oh-season b{color:var(--ok)}
+.adv-oh-closed b,.adv-oh-offseason b{color:var(--warn)}
+
+/* photos: the picture box has a fixed place and size, so nothing jumps when a picture arrives */
+.adv-tabs button{font-size:16px}
+.adv-lg .adv-tabs button{font-size:18px}
+.adv-tph.on{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px}
+.adv-phbox{position:relative;min-width:0;min-height:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--dim);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.adv-phbox.has{cursor:zoom-in}
+.adv-phimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;background:var(--panel)}
+.adv-phmsg{position:relative;font-size:16px;line-height:1.3;padding:0 16px;text-align:center}
+.adv-phside{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+.adv-phlab{flex:0 0 auto;font-size:15px;font-weight:700;line-height:1.2}
+.adv-phcred{flex:1 1 0;min-height:0;overflow:hidden;font-size:13px;line-height:1.3;color:var(--dim);word-break:break-word}
+.adv-phbtns{flex:0 0 56px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:6px}
+.adv-phbtns .adv-btn{padding:0 8px;font-size:16px;white-space:nowrap}
+.adv-pic{padding:8px 12px 10px}
+.adv-picbox{flex:1 1 0;min-height:0;position:relative;border-radius:14px;overflow:hidden;background:#000}
+.adv-picimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
+.adv-picrow{flex:0 0 56px;display:flex;gap:10px;align-items:center}
+.adv-picrow .adv-phcred{flex:1 1 0;min-width:0;max-height:56px}
+.adv-picrow .adv-btn{flex:0 0 auto;min-width:120px}
+.adv-ricon.adv-thumb{padding:0;overflow:hidden}
+.adv-ricon.adv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* the Surprise tile stays a filled accent tile in every theme (the shared tile rule would otherwise paint it like the others, white on white in light themes) */
+#p-adv .adv-cat.adv-c-surprise{background:var(--accentFill,var(--accent));border-color:var(--accentFill,var(--accent));color:var(--onaccent);box-shadow:none}
+
+/* ===== phones (the pane is full width and scrolls; the core's integrate.css restacks the older screens) ===== */
+@media (orientation:portrait){
+  #p-adv .adv{min-height:790px}
+  /* home: place and pack side by side, radius under them; five footer buttons in two rows */
+  #p-adv .adv-top .adv-orgbtn,#p-adv .adv-top .adv-packbtn{flex:1 1 40%;width:auto;min-height:56px}
+  #p-adv .adv-top .adv-seg{order:3}
+  #p-adv .adv-foot .adv-btn{flex:1 1 30%}
+  /* status and credit: one under the other, each free to wrap as a whole sentence */
+  #p-adv .adv-info{flex-direction:column;align-items:flex-start;gap:2px}
+  #p-adv .adv-demo{white-space:normal;line-height:1.25;flex:0 0 auto}
+  #p-adv .adv-info .adv-attr{white-space:normal;text-align:left;line-height:1.2;flex:0 0 auto}
+  /* list and picker headers: the title gets the whole first line, the buttons the second */
+  #p-adv .adv-list .adv-head,#p-adv .adv-org .adv-head{flex:0 0 auto;flex-wrap:wrap;row-gap:6px}
+  #p-adv .adv-list .adv-title,#p-adv .adv-org .adv-title{flex:1 1 calc(100% - 70px)}
+  #p-adv .adv-list .adv-title small,#p-adv .adv-org .adv-title small{white-space:normal;line-height:1.25}
+  #p-adv .adv-list .adv-hbtn,#p-adv .adv-org .adv-hbtn{flex:1 1 0}
+  /* logbook rows show the whole name */
+  #p-adv .adv-lrow{font-size:16px;padding:4px 10px;min-height:48px}
+  #p-adv .adv-lrow span{white-space:normal;line-height:1.15}
+  /* search around */
+  #p-adv .adv-orgtabs{flex:0 0 auto;flex-wrap:wrap}
+  #p-adv .adv-orgtabs button{flex:1 1 30%;font-size:15px}
+  #p-adv .adv-orggrid{flex:0 0 auto;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(56px,auto)}
+  #p-adv .adv-orgfind .adv-frow{flex:0 0 auto;flex-wrap:wrap}
+  #p-adv .adv-inp{flex:1 1 100%}
+  #p-adv .adv-orgfind .adv-btn{flex:1 1 40%}
+  #p-adv .adv-orgres{grid-template-columns:minmax(0,1fr)}
+  /* weekend, more, links */
+  #p-adv .adv-wk .adv-frow{flex:0 0 auto;flex-wrap:wrap}
+  #p-adv .adv-wk .adv-orgbtn{flex:1 1 100%;min-height:56px}
+  #p-adv .adv-wk .adv-seg{flex:1 1 100%}
+  #p-adv .adv-wktogs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #p-adv .adv-optgrid{grid-template-columns:minmax(0,1fr)}
+  #p-adv .adv-ftxt{font-size:14px}
+  #p-adv .adv-tabs button{font-size:13px;padding:0}
+  #p-adv .adv-tph.on{grid-template-columns:minmax(0,1fr);grid-template-rows:230px auto;overflow-y:auto}
+  #p-adv .adv-phside .adv-phcred{flex:0 0 auto}
+  /* large photo: Close and the credit stay at the top of the scrolling pane */
+  #p-adv .adv-pic.on{flex-direction:column-reverse;justify-content:flex-end}
+  #p-adv .adv-picbox{flex:0 0 420px}
+  #p-adv .adv-msgbtns .adv-btn{flex:1 1 40%}
+  #p-adv .adv-nearhead span{-webkit-line-clamp:4}
+  #p-adv .adv-nearchip .adv-pk b{font-size:16px}
+  /* names get two lines instead of an ellipsis */
+  #p-adv .adv-rmid b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15}
+  #p-adv .adv-det .adv-head{flex:0 0 auto;min-height:56px}
+  #p-adv .adv-det .adv-title b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15;font-size:20px}
+}
 
 /* ===== integration overrides: placed after the module styles by assemble.py ===== */
 /* filled controls use the fill colour, so their text keeps its contrast in every theme */
@@ -1682,7 +1822,7 @@ body.moving .adv-spin{animation:none}
         </div>
         <div class="tabp" data-p="b">
           <div class="setg" id="abGrid">
-            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-26 19:30 UTC</div></div>
+            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-26 19:38 UTC</div></div>
             <div class="tile"><div class="lab">Offline copy</div><div class="val" id="abSw">–</div><div class="sub" id="abSwS"></div></div>
             <button class="btn pri" id="btnWel">Run setup</button>
             <button class="btn" id="btnUpd">Check update</button>
@@ -4287,7 +4427,7 @@ $('btnErase').onclick=function(){
    part3d.js: launch pieces (still inside the core's one IIFE): theme gallery, diagnostics list, Status page,
    Welcome flow, install help, update prompt, ?app= shortcuts.
    ==================================================================================================================== */
-var RD_VERSION='3.5.0',RD_BUILD='2026-12-26 19:30 UTC';
+var RD_VERSION='3.5.0',RD_BUILD='2026-12-26 19:38 UTC';
 var isTopWin=false;try{isTopWin=window.top===window;}catch(e){}
 /* navigator.serviceWorker throws inside a sandboxed frame (the preview), so it is only ever read through this */
 function swc(){try{return navigator.serviceWorker||null;}catch(e){return null;}}
@@ -8715,7 +8855,7 @@ try{
 </script>
 <script>
 try{
-/* Ridgeline Dash 3 - Adventure module, round 2 (own IIFE; talks to the app only through window.RD).
+/* Ridgeline Dash 3 - Adventure module, round 3 (own IIFE; talks to the app only through window.RD).
    Data: OpenStreetMap through the Overpass API ((c) OpenStreetMap contributors, ODbL 1.0); a built-in bucket list of real
    Alberta and BC places with coordinates from English Wikipedia; destination weather from Open-Meteo (CC BY 4.0).
    Part 1 = pure logic (also loaded by node for unit tests). Part 2 = screen, only runs in a browser with RD. */
@@ -8879,7 +9019,7 @@ function classify(t){
 }
 
 /* tags worth keeping (everything else is dropped to keep the offline pack small) */
-var KEEP=['ele','height','distance','sac_scale','trail_visibility','fee','charge','reservation','drinking_water','toilets','backcountry','capacity','tents','caravans','shower','power_supply','openfire','sanitary_dump_station','surface','tracktype','smoothness','4wd_only','atv','ohv','opening_hours','seasonal','operator','fishing','access','description','website','contact:website','url','phone','contact:phone','wikipedia','wikidata','start_date','historic','ruins','water','network','ref','dog','fuel:diesel','fuel:lpg','brand','piste:difficulty','piste:grooming'];
+var KEEP=['ele','height','distance','sac_scale','trail_visibility','fee','charge','reservation','drinking_water','toilets','backcountry','capacity','tents','caravans','shower','power_supply','openfire','sanitary_dump_station','surface','tracktype','smoothness','4wd_only','atv','ohv','opening_hours','seasonal','operator','fishing','access','description','website','contact:website','url','phone','contact:phone','wikipedia','wikidata','start_date','historic','ruins','water','network','ref','dog','fuel:diesel','fuel:lpg','brand','piste:difficulty','piste:grooming','wikimedia_commons','image'];
 function slimTags(t){
   var o={},i,k,v;
   for(i=0;i<KEEP.length;i++){k=KEEP[i];v=t[k];if(v!=null&&v!==''){v=String(v);o[k]=v.length>160?v.slice(0,157)+'...':v;}}
@@ -9178,33 +9318,116 @@ function livePut(kv,cat,box,items,now){
     return kv.set(key,items.map(pack1)).then(function(){return kv.set('lidx',idx);}).then(function(){return drop.reduce(function(p,e){return p.then(function(){return kv.del(e.k);});},Promise.resolve());});
   });
 }
-/* What one search asks for. key: 'all', a category id (everything in it) or a sub-category id (see SUBS). */
+/* What one search asks for. key: 'all', 'wk' (the weekend planner's mix), a category id (everything in it) or a sub-category id (see SUBS). */
 function specFor(key){
   var c,s,st=[],i;
-  if(key==='all'){for(i=0;i<CAT_IDS.length;i++)st=st.concat(Q[CAT_IDS[i]]||[]);return {key:'all',stmts:st,test:function(){return true;},timeout:40,client:50000,parent:null,v2:false};}
+  if(key==='all'){for(i=0;i<CAT_IDS.length;i++)st=st.concat(Q[CAT_IDS[i]]||[]);return {key:'all',stmts:st,test:function(){return true;},btest:function(){return true;},timeout:22,parent:null,v2:false};}
+  if(key==='wk')return {key:'wk',stmts:[Q.trail[0],Q.trail[1],Q.trail[3],Q.camp[0],Q.view[0],Q.view[1],Q.view[2],Q.water[0],Q.water[1],Q.water[2],Q.water[3],Q.hist[0],Q.hist[1],Q.hist[2],Q.hist[3],Q.hist[4],Q.hist[7],Q.hist[8]],
+    test:function(it){return !!wkSlotOf(it);},btest:function(it){return !!wkSlotOf(it);},timeout:22,parent:'all',v2:false};
   c=catById(key);
-  if(c)return {key:key,stmts:Q[key]||[],test:function(it){return inCat(it,key);},timeout:25,client:30000,parent:null,v2:key==='svc'||key==='snow'};
+  if(c)return {key:key,stmts:Q[key]||[],test:function(it){return inCat(it,key);},btest:function(it){return bucketIs(it,key);},timeout:20,parent:null,v2:key==='svc'||key==='snow'};
   s=subById(key);
-  if(s&&s.cat)return {key:s.id,sub:s,stmts:s.q||Q[s.cat]||[],test:function(it){return inSub(it,s);},timeout:25,client:30000,parent:s.cat,v2:s.cat==='svc'||s.cat==='snow'||s.id==='hide'};
-  if(s)return {key:s.id,sub:s,stmts:[],test:function(it){return inSub(it,s);},timeout:25,client:30000,parent:null,v2:false,builtin:true};
+  if(s&&s.cat)return {key:s.id,sub:s,stmts:s.q||Q[s.cat]||[],test:function(it){return inSub(it,s);},btest:function(it){return bucketIs(it,s.id);},timeout:20,parent:s.cat,v2:s.cat==='svc'||s.cat==='snow'||s.id==='hide'};
+  if(s)return {key:s.id,sub:s,stmts:[],test:function(it){return inSub(it,s);},btest:function(it){return bucketIs(it,s.id);},timeout:20,parent:null,v2:false,builtin:true};
   return null;
 }
-/* One search. env: {kv, fetch(q,endpointIdx,timeoutMs), now(), online, demo, endpoints, samples, sampleSource, bucket}
-   Answers {items, source:'live'|'cache'|'pack'|'sample'|'bucket'|'none', date, note}. Never rejects.
-   env.bucket (the built-in bucket list) is the last resort when there is no signal, no pack and no saved result. */
+/* Is this built-in place really of the asked kind? Stricter than inCat / inSub: a park that has a campground is a park, not a campground.
+   Only a sub-category that is defined by a flag and nothing else (stargazing = dark-sky preserve) goes by the flag. */
+function bucketIs(it,key){
+  var c,s,own;
+  if(!it)return false;
+  if(key==='all')return true;
+  own=KIND_CATS[it.kind]||['hist'];
+  c=catById(key);
+  if(c)return own.indexOf(key)>=0;
+  s=subById(key);
+  if(!s)return false;
+  if(s.kinds===null)return own.indexOf(s.cat)>=0;
+  if(s.kinds.length)return s.kinds.indexOf(it.kind)>=0;
+  return !!(s.flag&&hasFlag(it,s.flag));
+}
+/* The built-in places of one kind around a point: those inside the radius, or, when there is none, the nearest few as a separate,
+   clearly labelled list (never mixed into "within N km"). */
+function bucketNear(bucket,key,pos,radiusKm,maxNearest){
+  var all=sortNear(bucket||[],pos,null,null).filter(function(it){return bucketIs(it,key);}),inside=[],i;
+  for(i=0;i<all.length;i++)if(radiusKm==null||all[i].d<=radiusKm*1000)inside.push(all[i]);
+  return {items:inside,nearest:inside.length?[]:all.slice(0,maxNearest==null?3:maxNearest),total:all.length};
+}
+/* How a live answer should be treated. A client-side timeout is 'slow' (try the other server), not "too large". */
+function judgeLive(res){
+  if(!res)return 'net';
+  if(res.timeout)return 'slow';
+  if(res.status===429||res.status===504||res.status===503||res.status===502)return 'busy';
+  if(res.status!==200||!res.json||!Array.isArray(res.json.elements))return 'net';
+  if(res.json.remark&&/timed out|out of memory|runtime error/i.test(String(res.json.remark)))return 'big';
+  return 'ok';
+}
+var LIVE_HOST_MS=8000,LIVE_CAP_MS=16000,LIVE_NOTE_MS=3500;
+/* One live question, asked of up to env.endpoints servers.
+   The server that answered last (env.firstHost) is asked first. If it has not answered after hostMs (about 8 s), or fails sooner, the next
+   server is asked as well and the first good answer wins. Every request is cut off after capMs, and one overall timer ends the look-up,
+   so it can never hang. env.fetch(q,hostIdx,timeoutMs,onAbort) -> promise of {status,json} | {timeout:true} | null.
+   env.progress(stage,host): 'start' | 'wait' | 'backup' | 'last'. env.timers = {set(fn,ms)->id, clear(id)} (tests pass a fake clock).
+   Returns {promise, cancel}. The promise resolves (never rejects) with {v:'ok',res,host} | {v:'big'|'busy'|'slow'|'net'|'cancel', answered}. */
+function liveLookup(env,q,opt){
+  opt=opt||{};
+  var T=env.timers||{set:function(f,ms){return setTimeout(f,ms);},clear:function(id){clearTimeout(id);}};
+  var n=Math.max(1,env.endpoints||1),first=typeof env.firstHost==='number'&&env.firstHost>=0&&env.firstHost<n?env.firstHost:0,order=[],i;
+  for(i=0;i<n;i++)order.push((first+i)%n);
+  var hostMs=opt.hostMs||LIVE_HOST_MS,capMs=opt.capMs||LIVE_CAP_MS,noteMs=opt.noteMs||LIVE_NOTE_MS,totalMs=hostMs*(n-1)+capMs+500;
+  var done=false,started=0,pending=0,timers=[],aborts=[],fails=[],answered=false,resolveFn;
+  var promise=new Promise(function(r){resolveFn=r;});
+  function say(stage,host){if(typeof env.progress==='function'){try{env.progress(stage,host);}catch(e){}}}
+  function later(fn,ms){timers.push(T.set(function(){if(!done)fn();},ms));}
+  function finish(out){
+    if(done)return;done=true;
+    for(var k=0;k<timers.length;k++){try{T.clear(timers[k]);}catch(e){}}
+    for(k=0;k<aborts.length;k++){try{aborts[k]();}catch(e2){}}
+    out.answered=answered;out.tried=started;resolveFn(out);
+  }
+  function worst(){return fails.indexOf('busy')>=0?'busy':fails.indexOf('slow')>=0?'slow':'net';}
+  function start(){
+    if(done||started>=order.length)return false;
+    var host=order[started],mine=++started,p;
+    pending++;
+    say(mine===1?'start':'backup',host);
+    try{p=env.fetch(q,host,capMs,function(a){if(typeof a==='function')aborts.push(a);});}catch(e){p=null;}
+    Promise.resolve(p).then(function(r){return r;},function(){return null;}).then(function(res){
+      pending--;
+      if(done)return;
+      var v=judgeLive(res);
+      if(res&&typeof res.status==='number')answered=true;
+      if(v==='ok'){finish({v:'ok',res:res,host:host});return;}
+      fails.push(v);
+      if(v==='big'){finish({v:'big'});return;}   /* the server says the area is too large: the other one would say the same */
+      if(!start()&&pending===0)finish({v:worst()});
+    });
+    if(mine<order.length)later(function(){if(started===mine)start();},hostMs);
+    else if(mine>1)later(function(){say('last',host);},hostMs);
+    return true;
+  }
+  later(function(){if(started===1)say('wait',order[0]);},noteMs);
+  later(function(){fails.push('slow');finish({v:worst()});},totalMs);
+  start();
+  return {promise:promise,cancel:function(){finish({v:'cancel'});}};
+}
+/* One search. env: {kv, fetch(q,hostIdx,timeoutMs,onAbort), now(), online, offlineWhy, endpoints, firstHost, bucket, timers,
+     progress(stage,host), onHost(hostIdx), onNet(true|false), onCancel(cancelFn)}
+   Answers {items, nearest, source:'live'|'cache'|'pack'|'bucket'|'none', date, note, cancelled}. Never rejects.
+   Whether the network may be used is env.online alone (a real capability, decided by the screen code): a demo position has no say in it.
+   env.bucket (the built-in bucket list) is the last resort when there is no signal, no pack and no saved result; it is filtered by the
+   asked kind and by the radius, and offers the nearest few separately when nothing is inside. */
 function search(env,cat,pos,radiusKm){
   var kv=env.kv,now=env.now(),spec=specFor(cat);
   function pick(items,r){var o=sortNear(items,pos,r,null),out=[],i;for(i=0;i<o.length;i++)if(spec.test(o[i]))out.push(o[i]);return out;}
-  function none(note){return {items:[],source:'none',date:null,note:note};}
+  function none(note){return {items:[],nearest:[],source:'none',date:null,note:note};}
   if(!spec)return Promise.resolve(none('Unknown category.'));
-  /* demo: every built-in place of that kind, nearest first; the radius is not applied so the screen is never empty */
-  function fromSample(note){return {items:pick(env.samples||[],null),source:env.sampleSource||'sample',date:null,note:note||''};}
-  function fromBucket(note){return {items:pick(env.bucket||[],radiusKm),source:'bucket',date:null,note:note||''};}
+  function fromBucket(note){var b=bucketNear(env.bucket,spec.key,pos,radiusKm,3);return {items:b.items,nearest:b.nearest,kindTotal:b.total,source:'bucket',date:null,note:note||''};}
   function fromPack(note){
     return kv.get('meta').then(function(meta){
       if(!meta||!meta.ready)return null;
       if(spec.v2&&!(meta.v>=2))return null;   /* a pack from before round 2 has no services or winter places */
-      return packSearch(kv,meta.gen,pos,radiusKm,null).then(function(items){return {items:pick(items,radiusKm),source:'pack',date:meta.date,note:note||(inPackArea(pos)?'':'You are outside the BC and Alberta pack area.')};});
+      return packSearch(kv,meta.gen,pos,radiusKm,null).then(function(items){return {items:pick(items,radiusKm),nearest:[],source:'pack',date:meta.date,note:note||(inPackArea(pos)?'':'That point is outside the BC and Alberta pack area.')};});
     }).catch(function(){return null;});
   }
   function fromCache(anyAge){
@@ -9214,38 +9437,38 @@ function search(env,cat,pos,radiusKm){
       if(!hit)return null;
       return kv.get(hit.k).then(function(rows){
         if(!Array.isArray(rows))return null;
-        return {items:pick(mergeLinear(rows.map(unpack1)),radiusKm),source:'cache',date:hit.t,note:''};
+        return {items:pick(mergeLinear(rows.map(unpack1)),radiusKm),nearest:[],source:'cache',date:hit.t,note:''};
       });
     }).catch(function(){return null;});
   }
-  if(env.demo)return Promise.resolve(fromSample('Demo mode: the network is blocked here.'));
   if(spec.builtin)return Promise.resolve(fromBucket(''));
   function offlinePath(why){
     return fromPack(why).then(function(r){return r||fromCache(true);}).then(function(r){
-      if(r)return r;
-      var msg=(why?why+' ':'')+'No offline pack yet. Download it from the Offline pack screen when parked with a connection.';
-      if(env.bucket)return fromBucket(msg+' Showing the built-in bucket list only.');
+      if(r){if(why&&!r.note)r.note=why;return r;}
+      var msg=(why?why+' ':'')+'No offline pack and no saved result for this area.';
+      if(env.bucket)return fromBucket(msg);
       return none(msg);
     });
   }
-  if(!env.online)return offlinePath('');
+  if(!env.online)return offlinePath(env.offlineWhy||'');
   return fromCache(false).then(function(c){
     if(c)return c;
     var box=liveBox(pos,radiusKm),q=buildStmtQuery(spec.stmts,box,{timeout:spec.timeout});
-    function attempt(i){
-      return env.fetch(q,i,spec.client).then(function(res){return res;},function(){return null;}).then(function(res){
-        var v=judge(res);
-        if(v==='ok'){
-          var items=normalise(res.json.elements);
-          return livePut(kv,spec.key,box,items,now).catch(function(){}).then(function(){return {items:pick(items,radiusKm),source:'live',date:now,note:''};});
-        }
-        if(i+1<(env.endpoints||1)&&v!=='big')return attempt(i+1);
-        return offlinePath(v==='busy'?'The map data server is busy.':v==='big'?'That area is too large for a live search.':'The live search failed.');
-      });
-    }
-    return attempt(0);
+    var look=liveLookup(env,q,env.liveOpt);
+    if(typeof env.onCancel==='function'){try{env.onCancel(look.cancel);}catch(e){}}
+    return look.promise.then(function(o){
+      if(typeof env.onNet==='function'&&o.v!=='cancel'){try{env.onNet(o.v==='ok'||o.answered?true:o.v==='net'?false:null);}catch(e){}}
+      if(o.v==='cancel'){var x=none('Search cancelled.');x.cancelled=true;return x;}
+      if(o.v==='ok'){
+        if(typeof env.onHost==='function'){try{env.onHost(o.host);}catch(e2){}}
+        var items=normalise(o.res.json.elements);
+        return livePut(kv,spec.key,box,items,now).catch(function(){}).then(function(){return {items:pick(items,radiusKm),nearest:[],source:'live',date:now,note:'',host:o.host};});
+      }
+      return offlinePath(o.v==='busy'?'The map data servers are busy.':o.v==='big'?'That area is too large for a live search.':o.v==='slow'?'The map data servers did not answer in time.':o.answered?'The map data servers returned an error.':(env.failWhy||'The map data servers could not be reached.'));
+    });
   });
 }
+
 /* find a place by name in a list (exact, then starts-with, then contains) */
 function findByName(items,name){
   var w=String(name||'').trim().toLowerCase(),i,a=null,b=null;
@@ -10015,6 +10238,391 @@ function cleanSeen(a){return Array.isArray(a)?a.filter(function(x){return typeof
 function cleanTripState(o){return o&&typeof o==='object'&&tripById(o.id)&&okNum(o.i,0,50)?{id:o.id,i:Math.round(o.i)}:null;}
 function cleanFlt(o){var f={},i;o=o&&typeof o==='object'?o:{};for(i=0;i<FILTERS.length;i++)f[FILTERS[i].id]=o[FILTERS[i].id]===true;return f;}
 
+/* ======================================================================= */
+/* Round 3: network capability, search origin, weekend planner, hours       */
+/* ======================================================================= */
+
+/* ---------- can the network be used? ----------
+   Decided from what really happened, never from the dash's demo flag:
+   n = {onLine: navigator.onLine, okT: time of the last request that got any HTTP answer, failT: time of the last request that got none,
+        sandbox: true when the page runs inside an embedded preview without its own origin or storage, now}
+   kind: 'online' (an answer within the last 10 min) | 'unknown' (nothing tried yet: try) | 'offline' (the browser says so) |
+         'sandbox' (a request failed inside a preview frame) | 'unreach' (a request failed although the browser says online).
+   can: whether a live request should be attempted now. After a failure the module waits holdMs before trying by itself again
+   (a tap on "Try again" asks anyway). */
+var NET_FRESH=600000,NET_HOLD=30000,NET_HOLD_SANDBOX=300000;
+function netState(n){
+  n=n||{};
+  var now=n.now||0,ok=typeof n.okT==='number'&&n.okT>0?n.okT:0,fail=typeof n.failT==='number'&&n.failT>0?n.failT:0;
+  if(n.onLine===false)return {kind:'offline',can:false};
+  if(fail&&fail>ok){
+    if(n.sandbox)return {kind:'sandbox',can:now-fail>=NET_HOLD_SANDBOX};
+    return {kind:'unreach',can:now-fail>=NET_HOLD};
+  }
+  if(ok&&now-ok<NET_FRESH)return {kind:'online',can:true};
+  return {kind:'unknown',can:true};
+}
+/* one honest line for each state; hasPack: an offline pack is on the device */
+function netText(kind,hasPack){
+  if(kind==='sandbox')return 'Preview sandbox \u00b7 network blocked \u00b7 bucket list only';
+  if(kind==='offline')return hasPack?'Offline \u00b7 using the offline pack':'Offline \u00b7 saved results and bucket list only';
+  if(kind==='unreach')return hasPack?'No internet answer \u00b7 using the offline pack':'No internet answer \u00b7 saved results and bucket list only';
+  if(kind==='online')return 'Online \u00b7 live map data';
+  return 'Checking the connection\u2026';
+}
+/* the sentence a search result carries when the network was not used */
+function netWhy(kind){
+  return kind==='sandbox'?'Preview sandbox: the network is blocked here.':kind==='offline'?'Offline.':kind==='unreach'?'The internet did not answer.':'';
+}
+
+/* ---------- where to search around ---------- */
+/* Towns: coordinates from GeoNames (npm package all-the-cities 3.x, read 26 Dec 2026), rounded to 4 decimals. AB = Alberta, BC = southern BC,
+   BN = BC coast and north. */
+var TOWNS=[
+["Calgary","AB",51.0501,-114.0853],
+["Edmonton","AB",53.5501,-113.4687],
+["Red Deer","AB",52.2668,-113.802],
+["Lethbridge","AB",49.7,-112.8186],
+["Medicine Hat","AB",50.0393,-110.6766],
+["Banff","AB",51.1762,-115.5698],
+["Canmore","AB",51.0834,-115.3521],
+["Jasper","AB",52.8795,-118.0804],
+["Hinton","AB",53.4001,-117.5857],
+["Cochrane","AB",51.1834,-114.4687],
+["Pincher Creek","AB",49.4833,-113.9519],
+["Rocky Mountain House","AB",52.3668,-114.9188],
+["Grande Prairie","AB",55.1667,-118.8027],
+["Grande Cache","AB",53.8834,-119.1359],
+["Peace River","AB",56.2371,-117.2918],
+["Fort McMurray","AB",56.7268,-111.381],
+["Cold Lake","AB",54.4652,-110.1815],
+["Brooks","AB",50.5834,-111.8851],
+["Edson","AB",53.5834,-116.4356],
+["Slave Lake","AB",55.2834,-114.769],
+["Vancouver","BC",49.2497,-123.1193],
+["Victoria","BC",48.4359,-123.3516],
+["Kelowna","BC",49.8831,-119.4857],
+["Kamloops","BC",50.6665,-120.3192],
+["Nelson","BC",49.4999,-117.2855],
+["Revelstoke","BC",50.9971,-118.1953],
+["Golden","BC",51.3,-116.9689],
+["Cranbrook","BC",49.4999,-115.7688],
+["Fernie","BC",49.5,-115.0687],
+["Invermere","BC",50.5167,-116.0354],
+["Penticton","BC",49.4806,-119.5858],
+["Vernon","BC",50.2673,-119.2734],
+["Salmon Arm","BC",50.6998,-119.3024],
+["Osoyoos","BC",49.0331,-119.4524],
+["Hope","BC",49.383,-121.4414],
+["Whistler","BC",50.1182,-122.954],
+["Squamish","BC",49.6992,-123.1563],
+["Castlegar","BC",49.3232,-117.6583],
+["Merritt","BC",50.1123,-120.7942],
+["Kimberley","BC",49.6707,-115.9776],
+["Nanaimo","BN",49.1664,-123.94],
+["Tofino","BN",49.1531,-125.9074],
+["Campbell River","BN",50.0163,-125.2446],
+["Courtenay","BN",49.6866,-124.9936],
+["Port Alberni","BN",49.2413,-124.8028],
+["Powell River","BN",49.8328,-124.5237],
+["Pemberton","BN",50.3164,-122.8027],
+["Lillooet","BN",50.6856,-121.942],
+["100 Mile House","BN",51.6498,-121.2859],
+["Williams Lake","BN",52.1415,-122.1445],
+["Quesnel","BN",52.9784,-122.4931],
+["Prince George","BN",53.9166,-122.753],
+["Smithers","BN",54.7804,-127.1743],
+["Terrace","BN",54.5163,-128.6035],
+["Prince Rupert","BN",54.3151,-130.321],
+["Kitimat","BN",54.0524,-128.6534],
+["Fort St. John","BN",56.2499,-120.8529],
+["Dawson Creek","BN",55.7598,-120.2403],
+["Fort Nelson","BN",58.8053,-122.7002],
+["Tumbler Ridge","BN",55.1303,-120.9942]
+];
+
+function townsOf(g){return TOWNS.filter(function(t){return t[1]===g;}).map(function(t){return {name:t[0],lat:t[2],lon:t[3],prov:t[1]==='AB'?'AB':'BC'};});}
+function median(a){a=a.slice().sort(function(x,y){return x-y;});var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+/* a bucket-list region as a place: the median point of its built-in places */
+function regionCentre(i){
+  var la=[],lo=[],k;
+  for(k=0;k<BUCKET.length;k++)if(BUCKET[k].reg===i){la.push(BUCKET[k].lat);lo.push(BUCKET[k].lon);}
+  if(!la.length)return null;
+  return {name:REG_SHORT[i]+' region',lat:Math.round(median(la)*10000)/10000,lon:Math.round(median(lo)*10000)/10000,reg:i};
+}
+var ORIGIN_KEEP=12*3600000,LAST_KEEP=12*3600000;
+function okPt(p){return !!p&&typeof p.lat==='number'&&typeof p.lon==='number'&&isFinite(p.lat)&&isFinite(p.lon)&&Math.abs(p.lat)<=90&&Math.abs(p.lon)<=180;}
+/* a stored pick, validated: {mode:'gps'} or {mode:'place',name,lat,lon,t} */
+function cleanOrigin(o){
+  if(o&&o.mode==='place'&&okPt(o)&&typeof o.name==='string'&&o.name)return {mode:'place',name:o.name.slice(0,60),lat:o.lat,lon:o.lon,t:typeof o.t==='number'?o.t:0};
+  return {mode:'gps'};
+}
+/* The point everything is measured from.
+   sel: the pick; gps: a real fix {lat,lon} or null (a demo position is never passed in); last: {lat,lon,t} the last real fix this module saw.
+   A picked place wins while it is fresh; once it is older than 12 h and there is a real fix again, the truck's position takes over.
+   With no fix: the last known fix if it is younger than 12 h (labelled), else null = "pick a place". */
+function resolveOrigin(sel,gps,last,now){
+  sel=cleanOrigin(sel);
+  if(sel.mode==='place'&&!(okPt(gps)&&now-sel.t>ORIGIN_KEEP))return {lat:sel.lat,lon:sel.lon,src:'place',name:sel.name};
+  if(okPt(gps))return {lat:gps.lat,lon:gps.lon,src:'gps',name:'My position'};
+  if(okPt(last)&&typeof last.t==='number'&&now-last.t<LAST_KEEP&&now>=last.t)return {lat:last.lat,lon:last.lon,src:'last',name:'Last known position'};
+  return null;
+}
+/* "from Banff" / "from the truck": every distance and bearing on screen says what it is measured from */
+function fromText(o){return !o?'':o.src==='place'?'from '+o.name:o.src==='last'?'from the last known position':'from the truck';}
+function ofText(o){return !o?'':o.src==='place'?'of '+o.name:o.src==='last'?'of the last known position':'of the truck';}
+/* Photon geocoder (photon.komoot.io): one request per submitted search, never per keystroke */
+function photonUrl(q,bias){
+  var u='https://photon.komoot.io/api/?q='+encodeURIComponent(String(q||'').trim().slice(0,80))+'&limit=5';
+  if(okPt(bias))u+='&lat='+bias.lat.toFixed(3)+'&lon='+bias.lon.toFixed(3);
+  return u;
+}
+function parsePhoton(j,max){
+  var out=[],f=j&&Array.isArray(j.features)?j.features:[],i,p,c,name,sub;
+  for(i=0;i<f.length&&out.length<(max||5);i++){
+    p=f[i]&&f[i].properties;c=f[i]&&f[i].geometry&&f[i].geometry.coordinates;
+    if(!p||!Array.isArray(c)||!okPt({lat:c[1],lon:c[0]}))continue;
+    name=typeof p.name==='string'&&p.name?p.name:typeof p.street==='string'?p.street:'';
+    if(!name)continue;
+    sub=[p.city!==name?p.city:null,p.county,p.state,p.country].filter(function(x,k,a){return typeof x==='string'&&x&&a.indexOf(x)===k;}).slice(-3).join(', ');
+    out.push({name:name.slice(0,60),sub:sub.slice(0,80),kind:typeof p.osm_value==='string'?p.osm_value.replace(/_/g,' ').slice(0,30):'',lat:c[1],lon:c[0]});
+  }
+  return out;
+}
+
+/* ---------- plan a weekend ---------- */
+var WK_SLOTS=[
+  {id:'camp',label:'Camp',what:'a campground'},
+  {id:'hike',label:'Hike or view',what:'a hike or viewpoint'},
+  {id:'water',label:'Water',what:'a lake, falls or hot spring'},
+  {id:'odd',label:'Odd or historic',what:'something odd or historic'}
+];
+var WK_KINDS={
+  camp:{camp:1,rv:1},
+  hike:{trailhead:1,route:1,viewpoint:1,lookout:1,peak:1,pass:1,canyon:1,glacier:1,volcano:1},
+  water:{waterfall:1,hotspring:1,lake:1,reservoir:1,beach:1,swim:1},
+  odd:{ghost:1,mine:1,cave:1,arch:1,attraction:1,rock:1,geo:1,geyser:1,ruins:1,lighthouse:1,historic:1,museum:1}   /* the odd kinds carry a higher interest count, so they win when there is one */
+};
+/* which weekend slot a place can fill ('' = none). A built-in park counts as a camp only when its row says there is a campground on site. */
+function wkSlotOf(it){
+  if(!it)return '';
+  if(it.bl&&hasFlag(it,'c')&&(it.kind==='park'||it.kind==='npark'))return 'camp';
+  for(var i=0;i<WK_SLOTS.length;i++)if(WK_KINDS[WK_SLOTS[i].id][it.kind])return WK_SLOTS[i].id;
+  return '';
+}
+function wkAlso(it,slot){return slot==='camp'?(it.bl?hasFlag(it,'c'):!!WK_KINDS.camp[it.kind]):wkSlotOf(it)===slot||(!!WK_KINDS[slot]&&!!WK_KINDS[slot][it.kind]);}
+/* A short weekend list around one point: one place per chosen slot.
+   found: places from a search (live, saved or pack; may be empty), src: what that search was ('live'|'cache'|'pack'|'bucket'|'none');
+   bucket: the built-in list. Per slot: the best-documented named place inside the radius from the search; if there is none, the nearest
+   built-in place inside the radius; if there is none either, the nearest built-in place at any distance, marked far.
+   "Best" = interest count minus 1 point per 8 km from the camp (or from the origin when there is no camp yet), so the list stays compact.
+   Every pick carries where it came from. */
+function planWeekend(found,src,bucket,origin,slots,radiusKm){
+  var picks=[],missing=[],used={},anchor=origin,i,j;
+  function dist(a,b){return haversine(a,b);}
+  function withD(it){var c={};for(var k in it)if(Object.prototype.hasOwnProperty.call(it,k))c[k]=it[k];c.d=dist(origin,it);c.b=bearing(origin,it);return c;}
+  function best(list,slot,far){
+    var c=[],k,it,d;
+    for(k=0;k<list.length;k++){
+      it=list[k];if(used[it.id]||it.unnamed||!wkAlso(it,slot))continue;
+      d=dist(origin,it);if(!far&&d>radiusKm*1000)continue;
+      c.push({it:it,d:d,s:far?-d:interest(it)-dist(anchor,it)/8000});
+    }
+    c.sort(function(a,b){return b.s-a.s||a.d-b.d||(a.it.name<b.it.name?-1:1);});
+    return c.length?c[0].it:null;
+  }
+  for(i=0;i<WK_SLOTS.length;i++){
+    var s=WK_SLOTS[i],got=null,from='',far=false;
+    if(!slots||!slots[s.id])continue;
+    if(src!=='bucket'&&src!=='none'){got=best(found||[],s.id,false);from=src;}
+    if(!got){got=best(bucket||[],s.id,false);from='bucket';}
+    if(!got){got=best(bucket||[],s.id,true);from='bucket';far=!!got;}
+    if(!got){missing.push(s.id);continue;}
+    used[got.id]=1;
+    j=withD(got);j.slot=s.id;j.from=from;j.far=far;
+    picks.push(j);
+    if(s.id==='camp')anchor=got;
+  }
+  return {picks:picks,missing:missing};
+}
+function cleanWk(o){var f={},i;o=o&&typeof o==='object'?o:{};for(i=0;i<WK_SLOTS.length;i++)f[WK_SLOTS[i].id]=o[WK_SLOTS[i].id]!==false;return f;}
+
+/* ---------- open now / in season: only from the place's own opening_hours and seasonal tags ---------- */
+var OH_DAYS=['su','mo','tu','we','th','fr','sa'],OH_MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+var MON_NAME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function ohRange(from,to,v){return from<=to?(v>=from&&v<=to):(v>=from||v<=to);}
+/* one rule -> {months:[[a,b]..]|null, days:[bool x7]|null, times:[[startMin,endMin]..]|null, off:boolean} or null when it is not understood */
+function ohRule(txt){
+  var s=String(txt).trim().toLowerCase().replace(/\s+/g,' '),r={months:null,days:null,times:null,off:false},m,parts,i,a,b;
+  if(!s)return null;
+  /* month selector: "may-sep", "may 15-sep 30" (the day numbers are kept), "jun", optional ":" */
+  m=/^([a-z]{3})(?: (\d{1,2})(?![\d:]))?(?: ?- ?([a-z]{3})(?: (\d{1,2})(?![\d:]))?)?:? ?/.exec(s);
+  if(m&&OH_MON.indexOf(m[1])>=0&&(m[3]==null||OH_MON.indexOf(m[3])>=0)){
+    a=OH_MON.indexOf(m[1]);b=m[3]==null?a:OH_MON.indexOf(m[3]);
+    r.months=[[a,m[2]?+m[2]:1,b,m[4]?+m[4]:31]];
+    s=s.slice(m[0].length);
+  }
+  /* weekday selector: "mo-fr", "sa,su", "mo-fr,su" */
+  m=/^((?:mo|tu|we|th|fr|sa|su)(?: ?- ?(?:mo|tu|we|th|fr|sa|su))?(?: ?, ?(?:mo|tu|we|th|fr|sa|su)(?: ?- ?(?:mo|tu|we|th|fr|sa|su))?)*):? ?/.exec(s);
+  if(m){
+    r.days=[false,false,false,false,false,false,false];
+    parts=m[1].replace(/ /g,'').split(',');
+    for(i=0;i<parts.length;i++){
+      a=OH_DAYS.indexOf(parts[i].slice(0,2));b=parts[i].length>2?OH_DAYS.indexOf(parts[i].slice(3,5)):a;
+      for(var d=0;d<7;d++)if(ohRange(a,b,d))r.days[d]=true;
+    }
+    s=s.slice(m[0].length);
+  }
+  if(s===''){return r.months||r.days?r:null;}
+  if(s==='off'||s==='closed'){r.off=true;return r;}
+  if(s==='24/7'||s==='00:00-24:00'){r.times=[[0,1440]];return r;}
+  parts=s.split(',');r.times=[];
+  for(i=0;i<parts.length;i++){
+    m=/^ ?(\d{1,2}):(\d{2}) ?- ?(\d{1,2}):(\d{2}) ?$/.exec(parts[i]);
+    if(!m)return null;
+    a=+m[1]*60+ +m[2];b=+m[3]*60+ +m[4];
+    if(a>=b||b>1440)return null;   /* hours that run past midnight are not guessed */
+    r.times.push([a,b]);
+  }
+  return r;
+}
+function hhmm(min){var hh=Math.floor(min/60)%24,mm=min%60;return hh+':'+(mm<10?'0':'')+mm;}
+/* {state:'open'|'closed'|'season'|'offseason', text} or null when the tags do not say or are not understood.
+   The time used is this device's clock, which the text says. */
+function openHint(tags,ms){
+  var t=tags||{},oh=typeof t.opening_hours==='string'?t.opening_hours.trim():'',d=new Date(ms),dow=d.getDay(),mon=d.getMonth(),dom=d.getDate(),min=d.getHours()*60+d.getMinutes();
+  var rules,i,r,k,st=null,any=false,seasonal=false,se;
+  function inMonths(r){
+    if(!r.months)return true;
+    var q=r.months[0],lo=q[0]*100+q[1],hi=q[2]*100+q[3],v=mon*100+dom;
+    return lo<=hi?(v>=lo&&v<=hi):(v>=lo||v<=hi);
+  }
+  if(oh){
+    if(oh==='24/7')return {state:'open',text:'Open now \u00b7 24/7'};
+    rules=oh.split(';').map(ohRule);
+    for(i=0;i<rules.length;i++)if(!rules[i]){rules=null;break;}
+    if(rules&&rules.length){
+      for(i=0;i<rules.length;i++){
+        r=rules[i];if(r.months)seasonal=true;
+        if(!inMonths(r)||(r.days&&!r.days[dow]))continue;
+        any=true;
+        if(r.off){st={state:'closed',text:'Closed today'};continue;}
+        if(!r.times){st={state:'season',text:'In season'+(r.months?' ('+MON_NAME[r.months[0][0]]+'\u2013'+MON_NAME[r.months[0][2]]+')':'')};continue;}
+        st=null;
+        for(k=0;k<r.times.length;k++)if(min>=r.times[k][0]&&min<r.times[k][1])st={state:'open',text:'Open now \u00b7 until '+hhmm(r.times[k][1])};
+        if(!st){
+          var next=null;for(k=0;k<r.times.length;k++)if(r.times[k][0]>min&&(next==null||r.times[k][0]<next))next=r.times[k][0];
+          st={state:'closed',text:next!=null?'Closed now \u00b7 opens '+hhmm(next):'Closed now'};
+        }
+      }
+      if(!any)st=seasonal&&rules.every(function(x){return !!x.months;})?{state:'offseason',text:'Out of season now'}:{state:'closed',text:'Closed today'};
+      return st;
+    }
+  }
+  se=typeof t.seasonal==='string'?t.seasonal.toLowerCase():'';
+  if(se==='summer')return mon>=5&&mon<=7?{state:'season',text:'In season (tagged summer only)'}:mon===11||mon<=1?{state:'offseason',text:'Out of season (tagged summer only)'}:null;
+  if(se==='winter')return mon===11||mon<=1?{state:'season',text:'In season (tagged winter only)'}:mon>=5&&mon<=7?{state:'offseason',text:'Out of season (tagged winter only)'}:null;
+  return null;
+}
+
+/* ---------- links a place's own tags carry ---------- */
+function httpUrl(v){v=String(v||'').trim();if(/^https?:\/\/[^\s<>"']+$/i.test(v))return v;if(/^[a-z0-9.-]+\.[a-z]{2,}(\/[^\s<>"']*)?$/i.test(v))return 'https://'+v;return '';}
+/* [{id:'web'|'wiki'|'data'|'tel', label, url, show}] - only what the tags really hold; nothing is looked up or guessed */
+function placeLinks(it){
+  var t=(it&&it.tags)||{},o=[],w,m,ph;
+  w=httpUrl(t.website||t['contact:website']||t.url);
+  if(w)o.push({id:'web',label:'Website',url:w,show:w.replace(/^https?:\/\//,'').replace(/\/$/,'')});
+  m=/^([a-z-]{2,12}):(.+)$/.exec(String(t.wikipedia||''));
+  if(m)o.push({id:'wiki',label:'Wikipedia',url:'https://'+m[1]+'.wikipedia.org/wiki/'+encodeURIComponent(m[2].replace(/ /g,'_')),show:m[2]});
+  if(/^Q\d+$/.test(String(t.wikidata||''))&&!m)o.push({id:'data',label:'Wikidata',url:'https://www.wikidata.org/wiki/'+t.wikidata,show:t.wikidata});
+  ph=String(t.phone||t['contact:phone']||'').split(';')[0].trim();
+  if(/^\+?[\d\s().-]{7,20}$/.test(ph))o.push({id:'tel',label:'Call',url:'tel:'+ph.replace(/[^\d+]/g,''),show:ph});
+  return o;
+}
+
+/* ---------- nearby while stopped ---------- */
+var NEAR_KM=5,NEAR_PARK_MS=120000;
+/* places worth a look within NEAR_KM: named, not services or signposts */
+var NEAR_DULL={guidepost:1,tmap:1,tackle:1,slipway:1,picnic:1,toilets:1,shelter:1};
+function nearbyWorth(items,pos,km){
+  return sortNear(items||[],pos,km==null?NEAR_KM:km,null).filter(function(it){return !it.unnamed&&it.cat!=='svc'&&!NEAR_DULL[it.kind];});
+}
+/* parkedSince: when the truck last stopped moving (ms) or 0 */
+function nearbyDue(parkedSince,now,hasFix,optOut){return !optOut&&!!hasFix&&parkedSince>0&&now-parkedSince>=NEAR_PARK_MS;}
+
+/* ---------- photos: Wikipedia lead image, Wikidata P18, Commons file tags, then Commons photos taken nearby ----------
+   Only Wikimedia sources (hot-linking is allowed there as long as the file's licence and credit are shown). Only addresses and
+   credits are kept; the pictures themselves are never stored by the module. */
+var PH_KEEP=30*86400000,PH_KEEP_NONE=86400000,PH_GUARD_KM=25,PH_GEO_M=800,PH_MAX=8;
+function plainText(html){
+  var s=String(html==null?'':html).replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+  return s.length>90?s.slice(0,87)+'...':s;
+}
+function commonsFile(v){
+  var s=String(v||'').trim(),m;
+  m=/^(?:https?:\/\/commons\.wikimedia\.org\/wiki\/)?File:([^?#|]+\.(?:jpe?g|png|webp))$/i.exec(s);
+  if(m){try{return decodeURIComponent(m[1]).replace(/_/g,' ');}catch(e){return null;}}
+  return null;
+}
+/* where to look, in order. guard: the article must lie near the place (a name alone can lead to a different article). */
+function photoSources(it){
+  var t=(it&&it.tags)||{},o=[],m,f;
+  if(!it)return o;
+  if(it.bl)o.push({t:'wiki',lang:'en',title:String(it.name).replace(/\s*\([^)]*\)\s*$/,''),guard:true});
+  m=/^([a-z-]{2,12}):(.+)$/.exec(String(t.wikipedia||''));
+  if(m)o.push({t:'wiki',lang:m[1],title:m[2],guard:false});
+  f=commonsFile(t.wikimedia_commons)||commonsFile(t.image);
+  if(f)o.push({t:'file',file:f});
+  if(/^Q\d+$/.test(String(t.wikidata||'')))o.push({t:'data',q:t.wikidata});
+  if(okPt(it))o.push({t:'geo',lat:it.lat,lon:it.lon});
+  return o;
+}
+var PH_II='&prop=imageinfo&iiprop=url%7Cextmetadata%7Cmime&iiurlwidth=640&iiextmetadatafilter=Artist%7CLicenseShortName&format=json&origin=*';
+function summaryUrl(lang,title){return 'https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(String(title).trim().replace(/ /g,'_'));}
+function claimsUrl(q){return 'https://www.wikidata.org/w/api.php?action=wbgetclaims&entity='+encodeURIComponent(q)+'&property=P18&format=json&origin=*';}
+function fileInfoUrl(file){return 'https://commons.wikimedia.org/w/api.php?action=query&titles='+encodeURIComponent('File:'+file)+PH_II;}
+function geoPhotoUrl(lat,lon,radiusM){return 'https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggsnamespace=6&ggscoord='+lat.toFixed(5)+'%7C'+lon.toFixed(5)+'&ggsradius='+Math.round(radiusM||PH_GEO_M)+'&ggslimit=12'+PH_II;}
+/* the lead picture of an article -> its Commons file name, or null. A picture that only lives on Wikipedia itself (often non-free)
+   is not used. near: {lat,lon} the article's own coordinates must be within PH_GUARD_KM of (bucket-list names are not article titles). */
+function parseSummary(j,near){
+  var src,m;
+  if(!j||typeof j!=='object'||j.type==='disambiguation')return null;
+  if(near){if(!j.coordinates||!okPt({lat:j.coordinates.lat,lon:j.coordinates.lon})||haversine(near,{lat:j.coordinates.lat,lon:j.coordinates.lon})>PH_GUARD_KM*1000)return null;}
+  src=j.originalimage&&j.originalimage.source||j.thumbnail&&j.thumbnail.source;
+  m=/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^\/]+)/.exec(String(src||''));
+  if(!m)return null;
+  try{return decodeURIComponent(m[1]).replace(/_/g,' ');}catch(e){return null;}
+}
+function parseClaims(j){
+  var c=j&&j.claims&&j.claims.P18,v=Array.isArray(c)&&c[0]&&c[0].mainsnak&&c[0].mainsnak.datavalue&&c[0].mainsnak.datavalue.value;
+  return typeof v==='string'&&/\.(jpe?g|png|webp)$/i.test(v)?v.replace(/_/g,' '):null;
+}
+/* Commons imageinfo -> [{thumb,w,h,page,title,author,licence}]: photographs only, addresses only from Wikimedia's own hosts */
+function parseImageInfo(j,max){
+  var pg=j&&j.query&&j.query.pages,out=[],keys,i,p,ii,ext;
+  if(!pg||typeof pg!=='object')return out;
+  keys=Object.keys(pg).sort(function(a,b){return (pg[a].index||0)-(pg[b].index||0);});
+  for(i=0;i<keys.length&&out.length<(max||PH_MAX);i++){
+    p=pg[keys[i]];ii=p&&Array.isArray(p.imageinfo)&&p.imageinfo[0];
+    if(!ii||!/^image\/(jpeg|png|webp)$/.test(String(ii.mime||'')))continue;
+    if(!/^https:\/\/upload\.wikimedia\.org\//.test(String(ii.thumburl||ii.url||''))||!/^https:\/\/commons\.wikimedia\.org\//.test(String(ii.descriptionurl||'')))continue;
+    ext=ii.extmetadata||{};
+    out.push({thumb:String(ii.thumburl||ii.url),w:+ii.thumbwidth||0,h:+ii.thumbheight||0,page:String(ii.descriptionurl),
+      title:plainText(String(p.title||'').replace(/^File:/,'').replace(/\.[a-z]+$/i,'').replace(/_/g,' ')),
+      author:plainText(ext.Artist&&ext.Artist.value)||'author not stated',licence:plainText(ext.LicenseShortName&&ext.LicenseShortName.value)||'licence on the file page'});
+  }
+  return out;
+}
+function photoCredit(p){return p?'Photo: '+p.author+' \u00b7 '+p.licence+' \u00b7 Wikimedia Commons':'';}
+function photoLabel(kind){return kind==='nearby'?'Photos taken nearby \u00b7 may not show this exact place':kind==='wiki'?'From its Wikipedia article':'Picture linked to this place';}
+/* a stored photo answer, validated; null when it is too old or malformed */
+function cleanPhotos(o,now){
+  if(!o||typeof o!=='object'||typeof o.t!=='number'||!Array.isArray(o.list))return null;
+  var list=o.list.filter(function(p){return p&&/^https:\/\/upload\.wikimedia\.org\//.test(String(p.thumb))&&/^https:\/\/commons\.wikimedia\.org\//.test(String(p.page))&&typeof p.author==='string'&&typeof p.licence==='string';}).slice(0,PH_MAX);
+  if(now-o.t>(list.length?PH_KEEP:PH_KEEP_NONE)||now<o.t)return null;
+  return {t:o.t,kind:o.kind==='nearby'||o.kind==='wiki'?o.kind:'link',list:list};
+}
+
 return {CATS:CATS,CAT_IDS:CAT_IDS,catById:catById,KIND:KIND,Q:Q,buildQuery:buildQuery,buildStmtQuery:buildStmtQuery,bboxStr:bboxStr,haversine:haversine,bearing:bearing,compassName:compassName,
   radiusBox:radiusBox,liveBox:liveBox,boxContains:boxContains,classify:classify,normalise:normalise,mergeLinear:mergeLinear,sortNear:sortNear,inCat:inCat,facts:facts,factLine:factLine,
   score:score,pickSurprise:pickSurprise,fmtDist:fmtDist,fmtRad:fmtRad,fmtEle:fmtEle,fmtDate:fmtDate,fmtSize:fmtSize,hm:hm,arrival:arrival,memKV:memKV,cellOf:cellOf,cellsForBox:cellsForBox,
@@ -10029,7 +10637,13 @@ return {CATS:CATS,CAT_IDS:CAT_IDS,catById:catById,KIND:KIND,Q:Q,buildQuery:build
   MAX_STAMPS:MAX_STAMPS,MAX_WISH:MAX_WISH,MAX_NOTE:MAX_NOTE,cleanWish:cleanWish,cleanStamps:cleanStamps,stampOf:stampOf,addStamp:addStamp,removeStamp:removeStamp,setNote:setNote,
   LOG_GROUPS:LOG_GROUPS,logGroup:logGroup,logStats:logStats,BADGES:BADGES,badges:badges,nearUnstamped:nearUnstamped,
   TRIPS:TRIPS,tripById:tripById,tripInfo:tripInfo,LINKS:LINKS,clock:clock,defaultReturn:defaultReturn,geoUri:geoUri,planText:planText,qrMatrix:qrMatrix,
-  cleanSeen:cleanSeen,cleanTripState:cleanTripState,cleanFlt:cleanFlt};
+  cleanSeen:cleanSeen,cleanTripState:cleanTripState,cleanFlt:cleanFlt,
+  bucketIs:bucketIs,bucketNear:bucketNear,judgeLive:judgeLive,liveLookup:liveLookup,LIVE_HOST_MS:LIVE_HOST_MS,LIVE_CAP_MS:LIVE_CAP_MS,
+  netState:netState,netText:netText,netWhy:netWhy,NET_HOLD:NET_HOLD,NET_HOLD_SANDBOX:NET_HOLD_SANDBOX,NET_FRESH:NET_FRESH,
+  TOWNS:TOWNS,townsOf:townsOf,regionCentre:regionCentre,cleanOrigin:cleanOrigin,resolveOrigin:resolveOrigin,fromText:fromText,ofText:ofText,photonUrl:photonUrl,parsePhoton:parsePhoton,ORIGIN_KEEP:ORIGIN_KEEP,LAST_KEEP:LAST_KEEP,
+  WK_SLOTS:WK_SLOTS,wkSlotOf:wkSlotOf,planWeekend:planWeekend,cleanWk:cleanWk,openHint:openHint,placeLinks:placeLinks,
+  nearbyWorth:nearbyWorth,nearbyDue:nearbyDue,NEAR_KM:NEAR_KM,NEAR_PARK_MS:NEAR_PARK_MS,
+  plainText:plainText,commonsFile:commonsFile,photoSources:photoSources,summaryUrl:summaryUrl,claimsUrl:claimsUrl,fileInfoUrl:fileInfoUrl,geoPhotoUrl:geoPhotoUrl,parseSummary:parseSummary,parseClaims:parseClaims,parseImageInfo:parseImageInfo,photoCredit:photoCredit,photoLabel:photoLabel,cleanPhotos:cleanPhotos,PH_GEO_M:PH_GEO_M,PH_MAX:PH_MAX,PH_KEEP:PH_KEEP,PH_KEEP_NONE:PH_KEEP_NONE};
 })();
 
 if(typeof module!=='undefined'&&module.exports){module.exports=core;}
@@ -10044,11 +10658,13 @@ var pane=RD.$('p-adv');if(!pane)return;
 var doc=document,U=RD.util||{};
 var MAIN='https://overpass-api.de/api/interpreter',ALT='https://overpass.private.coffee/api/interpreter';
 /* live look-ups: main instance first; the big pack download: the instance whose policy has no rate limit first */
-var CFG={endpoints:[MAIN,ALT],packEndpoints:[ALT,MAIN],pauseMs:5000,backoffMs:30000,maxTries:4,serverTimeout:120,maxsize:268435456,wxTimeout:12000,corridorKm:5,stampM:300,nearMs:15000};
+var CFG={endpoints:[MAIN,ALT],packEndpoints:[ALT,MAIN],pauseMs:5000,backoffMs:30000,maxTries:4,serverTimeout:120,maxsize:268435456,wxTimeout:12000,corridorKm:5,stampM:300,nearMs:15000,
+  hostMs:core.LIVE_HOST_MS,capMs:core.LIVE_CAP_MS,watchMs:45000,probeMs:5000,probeGap:60000,photonMs:8000,photonGap:2000,photoMs:8000,nearLiveGap:20*60000,
+  probeUrl:'https://api.open-meteo.com/v1/forecast?latitude=51.05&longitude=-114.07&current=temperature_2m'};
 (function(){var own=RD.S&&typeof RD.S.advOverpass==='string'&&/^https:\/\//.test(RD.S.advOverpass)?RD.S.advOverpass:null;if(own){CFG.endpoints=[own];CFG.packEndpoints=[own];}})();
 var FISH_SHORT='Licence and current provincial fishing regulations apply.';
 var FISH_LONG='Fishing rules change every year and differ by water body. A valid licence and the current regulations apply: '+core.FISH_SITES+'.';
-var ATTR='\u00a9 OpenStreetMap contributors',BL_ATTR='Bucket list \u00b7 coordinates from Wikipedia';
+var ATTR='\u00a9 OpenStreetMap contributors',BL_ATTR='Bucket list \u00b7 coordinates from Wikipedia',HOME_ATTR='\u00a9 OpenStreetMap contributors \u00b7 Wikipedia coordinates';
 
 /* ---------- helpers ---------- */
 function h(tag,cls,text,parent){var e=doc.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
@@ -10128,14 +10744,19 @@ function sget(k,d){try{return RD.store.get(k,d);}catch(e){return d;}}
 function sset(k,v){try{RD.store.set(k,v);}catch(e){}}
 function ftime(ms){var d=new Date(ms);try{if(typeof U.fmtTime==='function')return U.fmtTime(d);}catch(e){}return core.clock(ms);}
 var CALGARY={lat:51.0447,lon:-114.0719};
-/* where the truck is: GPS, else the last position this module saw, else (demo only) downtown Calgary */
-function here(){
-  var s=st();
-  if(s.pos&&typeof s.pos.lat==='number'&&typeof s.pos.lon==='number')return {lat:s.pos.lat,lon:s.pos.lon,src:s.demo?'demo':'gps'};
-  var lp=sget('advLastPos',null);
-  if(lp&&typeof lp.lat==='number'&&typeof lp.lon==='number'&&isFinite(lp.lat)&&isFinite(lp.lon))return {lat:lp.lat,lon:lp.lon,src:'last'};
-  if(s.demo)return {lat:CALGARY.lat,lon:CALGARY.lon,src:'demo'};
-  return null;
+/* ---------- where the search is centred ---------- */
+var origin=core.cleanOrigin(sget('advOrigin',null)),lastPos=sget('advLastPos',null);
+/* a real fix only: the dash's demo position is never used as a place to search around */
+function gpsPos(){var s=st();return s.pos&&!s.demo&&typeof s.pos.lat==='number'&&typeof s.pos.lon==='number'&&isFinite(s.pos.lat)&&isFinite(s.pos.lon)?{lat:s.pos.lat,lon:s.pos.lon}:null;}
+/* the point every distance is measured from: the picked place, else the truck, else a recent last fix, else null (= ask the user to pick) */
+function here(){return core.resolveOrigin(origin,gpsPos(),lastPos,Date.now());}
+function setOrigin(o){origin=core.cleanOrigin(o);sset('advOrigin',origin);lastSig='';}
+function cap(t){return t?t.charAt(0).toUpperCase()+t.slice(1):t;}
+function mapCentre(){
+  var c=null;
+  try{if(typeof RD.mapCenter==='function')c=RD.mapCenter();else if(RD.map&&typeof RD.map.getCenter==='function')c=RD.map.getCenter();}catch(e){c=null;}
+  if(c&&typeof c.lng==='number'&&typeof c.lon!=='number')c={lat:c.lat,lon:c.lng};
+  return c&&typeof c.lat==='number'&&typeof c.lon==='number'&&isFinite(c.lat)&&isFinite(c.lon)&&Math.abs(c.lat)<=90&&Math.abs(c.lon)<=180?{lat:c.lat,lon:c.lon}:null;
 }
 /* the active navigation route, if the nav module offers one: RD.navRoute() -> [[lat,lon],...] */
 function navRoute(){try{return typeof RD.navRoute==='function'?core.cleanRoute(RD.navRoute()):null;}catch(e){return null;}}
@@ -10181,13 +10802,16 @@ kvReady=idbOpen().then(function(k){
 }).then(function(){return refreshMeta();}).then(function(){draw();},function(){draw();});
 
 /* ---------- network ---------- */
-/* one request with a hard timeout; resolves (never rejects) with {status,json} | {timeout:true} | null */
-function timedFetch(url,opt,timeoutMs){
+/* one request with a hard timeout; resolves (never rejects) with {status,json} | {timeout:true} | null.
+   onAbort(fn) hands out a function that stops the request (Cancel, or the other server answered first). */
+function timedFetch(url,opt,timeoutMs,onAbort){
   return new Promise(function(resolve){
     var fin=false,ctl=null,p;
     function done(v){if(fin)return;fin=true;clearTimeout(tm);resolve(v);}
+    function abort(){if(ctl){try{ctl.abort();}catch(e2){}}}
     try{ctl=typeof AbortController!=='undefined'?new AbortController():null;}catch(e){ctl=null;}
-    var tm=setTimeout(function(){if(ctl){try{ctl.abort();}catch(e2){}}done({timeout:true});},timeoutMs);
+    var tm=setTimeout(function(){abort();done({timeout:true});},timeoutMs);
+    if(typeof onAbort==='function')onAbort(function(){abort();done(null);});
     opt=opt||{};if(ctl)opt.signal=ctl.signal;
     try{p=window.fetch(url,opt);}catch(e3){p=Promise.reject(e3);}
     p.then(function(r){
@@ -10197,27 +10821,74 @@ function timedFetch(url,opt,timeoutMs){
   });
 }
 function fetcher(list){
-  return function(q,i,timeoutMs){
-    return timedFetch(list[(i||0)%list.length],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'},body:'data='+encodeURIComponent(q)},timeoutMs);
+  return function(q,i,timeoutMs,onAbort){
+    return timedFetch(list[(i||0)%list.length],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'},body:'data='+encodeURIComponent(q)},timeoutMs,onAbort);
   };
 }
-function searchEnv(){
-  var s=st();
-  return {kv:kv,fetch:fetcher(CFG.endpoints),now:function(){return Date.now();},online:s.online!==false,demo:!!s.demo,endpoints:CFG.endpoints.length,samples:core.BUCKET,sampleSource:'bucket',bucket:core.BUCKET};
+/* Can the network be used? Never taken from the dash's demo flag (demo only means "no GPS fix"): it follows what requests really did.
+   net.okT = last request that got any HTTP answer (remembered across starts), net.failT = last request that got none. */
+var net={okT:0,failT:0,probing:false,probeT:0};
+(function(){var o=sget('advNet',null);if(o&&typeof o.okT==='number'&&o.okT<=Date.now())net.okT=o.okT;})();
+/* an embedded preview without its own origin or storage: there a failed request means "blocked", not "no signal" */
+var SANDBOX=(function(){
+  var framed=false,opaque=false;
+  try{framed=window.top!==window.self;}catch(e){framed=true;}
+  try{opaque=String(window.location.origin)==='null'||/^(about|data|blob):$/.test(window.location.protocol);}catch(e2){opaque=true;}
+  if(!opaque){try{window.localStorage.getItem('rd2_x');}catch(e3){opaque=true;}}
+  return framed&&opaque;
+})();
+function netNow(){
+  var on=true;try{on=navigator.onLine!==false;}catch(e){}
+  if(st().online===false)on=false;
+  return core.netState({onLine:on,okT:net.okT,failT:net.failT,sandbox:SANDBOX,now:Date.now()});
+}
+/* ok: true = something answered, false = nothing did, null = unclear (a timeout) */
+function netMark(ok){
+  var now=Date.now();
+  if(ok===true){if(now-net.okT>60000)sset('advNet',{okT:now});net.okT=now;}
+  else if(ok===false)net.failT=now;
+  else return;
+  lastSig='';
+}
+function resMark(res){netMark(res&&typeof res.status==='number'?true:res&&res.timeout?null:false);}
+/* the quick check: one tiny request with a short timeout, at most once a minute unless asked for */
+function probe(force){
+  var now=Date.now();
+  if(net.probing||(!force&&now-net.probeT<CFG.probeGap))return Promise.resolve(netNow());
+  net.probing=true;net.probeT=now;
+  return timedFetch(CFG.probeUrl,{},CFG.probeMs).then(function(res){
+    net.probing=false;resMark(res);
+    if(ui.view==='home'||ui.view==='opt'||ui.view==='pack')draw();
+    return netNow();
+  });
+}
+var hostPref=(function(){var o=sget('advHost',null);return o&&typeof o.i==='number'&&o.i>=0&&o.i<CFG.endpoints.length&&typeof o.t==='number'&&Date.now()-o.t<7*86400000?o.i:0;})();
+/* o: {seq: the list request this belongs to (progress goes to the list screen), force: the user asked to try the network again} */
+function searchEnv(o){
+  o=o||{};
+  var n=netNow();
+  return {kv:kv,fetch:fetcher(CFG.endpoints),now:function(){return Date.now();},online:o.force?n.kind!=='offline':n.can,offlineWhy:core.netWhy(n.kind),
+    failWhy:SANDBOX?'Preview sandbox: the network is blocked here.':'The map data servers could not be reached.',
+    endpoints:CFG.endpoints.length,firstHost:hostPref,bucket:core.BUCKET,liveOpt:{hostMs:CFG.hostMs,capMs:CFG.capMs},
+    progress:function(stage){if(o.seq!=null&&o.seq===ui.seq){ui.stage=stage;drawBusy();}},
+    onHost:function(i){if(i!==hostPref||!sget('advHost',null)){hostPref=i;sset('advHost',{i:i,t:Date.now()});}},
+    onNet:netMark,
+    onCancel:function(fn){if(o.seq!=null&&o.seq===ui.seq)ui.cancel=fn;}};
 }
 /* destination weather: memory, then storage, then the network; an old answer is still shown (with its time) when the network fails */
 var wxMem={},WX_FRESH=3600000,WX_KEEP=24*3600000;
 function wxKey(it){return 'wx|'+it.lat.toFixed(2)+'|'+it.lon.toFixed(2);}
 function loadWx(it){
-  var key=wxKey(it),now=Date.now(),s=st();
+  var key=wxKey(it),now=Date.now();
   function fresh(w){return w&&typeof w.t==='number'&&now-w.t<WX_FRESH;}
   function usable(w){return w&&typeof w.t==='number'&&typeof w.temp==='number'&&now-w.t<WX_KEEP?w:null;}
   if(fresh(wxMem[key]))return Promise.resolve(wxMem[key]);
   return kvReady.then(function(){return kv.get(key);}).then(null,function(){return null;}).then(function(saved){
     saved=usable(saved)||usable(wxMem[key]);
     if(fresh(saved)){wxMem[key]=saved;return saved;}
-    if(s.demo||s.online===false)return saved;
+    if(!netNow().can)return saved;
     return timedFetch(core.wxUrl(it.lat,it.lon),{},CFG.wxTimeout).then(function(res){
+      resMark(res);
       var w=res&&res.status===200?core.parseWx(res.json,Date.now()):null;
       if(!w)return saved;
       wxMem[key]=w;
@@ -10233,10 +10904,13 @@ function loadWx(it){
 /* ---------- state ---------- */
 var RADII=[10,25,50,100];
 var ui={view:'home',grp:null,mode:'osm',key:null,radius:sget('advRadius',25),base:null,items:[],page:0,sel:null,busy:false,from:'home',seq:0,msg:'',
-  flt:core.cleanFlt(sget('advFlt',null)),sort:sget('advSort','dist')==='int'?'int':'dist',scope:'r',reg:-1,btype:'',tab:'info',logTab:'badges',trip:core.cleanTripState(sget('advTrip',null)),tripView:null,ret:null,retFor:null,wx:null,wxFor:null,wxBusy:false,link:''};
+  flt:core.cleanFlt(sget('advFlt',null)),sort:sget('advSort','dist')==='int'?'int':'dist',scope:'r',reg:-1,btype:'',tab:'info',logTab:'badges',trip:core.cleanTripState(sget('advTrip',null)),tripView:null,ret:null,retFor:null,wx:null,wxFor:null,wxBusy:false,link:'',
+  stage:'',cancel:null,watch:0,force:false,orgTab:'AB',orgFrom:'home',after:null,geo:null,geoMsg:'',geoBusy:false,geoSeq:0,geoT:0,
+  ph:{id:null,busy:false,res:null,i:0,err:''},wk:core.cleanWk(sget('advWk',null)),wkR:50,wkPlan:null,near:null,nearOff:sget('advNearOff',false)===true,plink:''};
 if(RADII.indexOf(ui.radius)<0)ui.radius=25;
 var favs=core.cleanWish(sget('advFavs',[])),stamps=core.cleanStamps(sget('advStamps',[])),seen=core.cleanSeen(sget('advSeen',[]));
-var meta=null,job=null,running=false,stopFlag=false,known={},mapMark=null,lastSig='',lastPosSave=0,lastNear=0,asked={};
+var meta=null,job=null,running=false,stopFlag=false,known={},mapMark=null,lastSig='',lastPosSave=0,lastNear=0,asked={},parkedSince=0,nearFor=0,nearLiveT=0;
+kvReadyHook();
 function refreshMeta(){return Promise.all([kv.get('meta'),kv.get('job')]).then(function(r){meta=r[0]||null;job=r[1]||null;},function(){meta=null;job=null;});}
 function isFav(it){for(var i=0;i<favs.length;i++)if(favs[i].id===it.id)return true;return false;}
 function isStamped(it){return !!core.stampOf(stamps,String(it.id));}
@@ -10246,13 +10920,16 @@ function srcLabel(r){
   if(r.source==='live')return 'Live';
   if(r.source==='cache')return 'Saved live result, '+core.fmtDate(r.date);
   if(r.source==='pack')return 'Offline pack, '+core.fmtDate(r.date);
-  if(r.source==='sample')return 'Sample places (demo)';
-  if(r.source==='bucket')return st().demo?'Built-in bucket list \u00b7 DEMO position':'Built-in bucket list';
+  if(r.source==='sample')return 'Sample places';
+  if(r.source==='bucket')return 'Built-in bucket list';
   if(r.source==='fav')return 'Wishlist on this dash';
   if(r.source==='log')return 'Logbook on this dash';
   if(r.source==='trip')return 'Trip idea';
+  if(r.source==='wk')return 'Weekend list';
   return 'No data';
 }
+/* the short source name on a weekend pick */
+function fromLabel(f){return f==='live'?'Live':f==='cache'?'Saved result':f==='pack'?'Offline pack':'Bucket list';}
 function itemIcon(it){return KIND_ICON[it.kind]||(ICON[it.cat]?it.cat:'pin');}
 function withDist(it,p){var c={};for(var k in it)if(Object.prototype.hasOwnProperty.call(it,k))c[k]=it[k];if(p){c.d=core.haversine(p,it);c.b=core.bearing(p,it);}return c;}
 function effRadius(){return ui.scope.charAt(0)==='h'?Math.min(100,core.dayTripKm(+ui.scope.charAt(1))):ui.radius;}
@@ -10263,7 +10940,7 @@ function fltCount(){var n=0;for(var k in ui.flt)if(ui.flt[k])n++;return n;}
 clear(pane);
 var root=h('div','adv',null,pane);
 var V={};
-['home','grp','list','flt','reg','det','stamp','pack','log','links'].forEach(function(n){V[n]=h('div','adv-v adv-'+n,null,root);});
+['home','grp','list','flt','reg','det','stamp','pack','log','links','org','wk','opt','pic'].forEach(function(n){V[n]=h('div','adv-v adv-'+n,null,root);});
 function show(v){ui.view=v;for(var n in V)if(Object.prototype.hasOwnProperty.call(V,n))V[n].classList.toggle('on',n===v);draw();}
 function sizeClass(){var w=root.clientWidth,hh=root.clientHeight;root.classList.toggle('adv-lg',w>=760&&hh>=480);root.classList.toggle('adv-short',hh>0&&hh<410);}
 function head(view,backFn){
@@ -10277,10 +10954,16 @@ function head(view,backFn){
 var H={};
 (function(){
   var top=h('div','adv-top',null,V.home);
+  H.org=btn('adv-orgbtn',null,'pin',top,function(){openOrigin('home',null);});
+  H.orgT=h('span','adv-pk',null,H.org);h('small',null,'Search around',H.orgT);H.orgB=h('b',null,'',H.orgT);
   H.seg=h('div','adv-seg',null,top);H.seg.setAttribute('role','group');H.seg.setAttribute('aria-label','Search radius');
   H.rad=RADII.map(function(r){var b=h('button',null,null,H.seg);b.type='button';b.addEventListener('click',function(){setRadius(r);});return b;});
   H.pack=btn('adv-packbtn',null,'pack',top,function(){show('pack');});
   H.packT=h('span','adv-pk',null,H.pack);H.packA=h('b',null,'Offline pack',H.packT);H.packB=h('small',null,'',H.packT);
+  /* "nearby while stopped": only shown when parked for a while with a real fix and something is close */
+  H.near=btn('adv-nearchip',null,'eye',V.home,function(){openNear();});
+  H.nearT=h('span','adv-pk',null,H.near);H.nearB=h('b',null,'',H.nearT);H.nearS=h('small',null,'',H.nearT);
+  h('span','adv-chev','\u203a',H.near);
   var g=h('div','adv-grid',null,V.home);
   core.GROUPS.forEach(function(c){
     var b=h('button','adv-cat adv-c-'+c.id,null,g);b.type='button';b.setAttribute('data-grp',c.id);
@@ -10292,12 +10975,13 @@ var H={};
   sb.addEventListener('click',function(){surprise();});
   var info=h('div','adv-info',null,V.home);
   H.demo=h('b','adv-demo',null,info);
-  H.attr=h('span','adv-attr','Places: '+ATTR+' \u00b7 '+BL_ATTR,info);
+  H.attr=h('span','adv-attr',ATTR,info);
   var f=h('div','adv-foot',null,V.home);
   H.fav=btn('adv-favbtn',null,'star',f,function(){openWish();});
   H.log=btn('',null,'log',f,function(){show('log');});
-  H.trips=btn('','Trip ideas','trips',f,function(){openTrips();});
-  H.links=btn('','Links','link',f,function(){show('links');});
+  H.trips=btn('','Trips','trips',f,function(){openTrips();});
+  H.wk=btn('','Weekend','camp',f,function(){show('wk');});
+  H.more=btn('','More','filter',f,function(){show('opt');});
 })();
 
 /* group: the sub-categories of one home tile */
@@ -10366,8 +11050,8 @@ var D={};
   var t=h('div','adv-title',null,hd);D.name=h('b',null,'',t);D.sub=h('small',null,'',t);
   D.fav=btn('adv-sq adv-star',null,'star',hd,function(){toggleFav();});
   D.tabs=h('div','adv-seg adv-tabs',null,V.det);D.tb={};
-  [['info','Info'],['wx','Weather'],['bring','Bring'],['plan','Tell someone']].forEach(function(o){
-    var b=h('button',null,o[1],D.tabs);b.type='button';D.tb[o[0]]=b;
+  [['info','Info'],['ph','Photos'],['wx','Weather'],['bring','Bring'],['plan','Tell'],['more','Links']].forEach(function(o){
+    var b=h('button',null,o[1],D.tabs);b.type='button';D.tb[o[0]]=b;b.setAttribute('data-tab',o[0]);
     b.addEventListener('click',function(){ui.tab=o[0];drawDet();});
   });
   D.body=h('div','adv-dbody',null,V.det);
@@ -10376,7 +11060,7 @@ var D={};
   D.facts=h('div','adv-facts',null,D.pInfo);
   D.facts.addEventListener('click',function(){if(D.facts.classList.contains('tap')){ui.factOff=ui.factNext||0;if(ui.sel)drawFacts(ui.sel);}});
   var side=h('div','adv-side',null,D.pInfo);
-  var t1=h('div','adv-tile',null,side);h('div','adv-lab','From the truck',t1);D.dist=h('div','adv-val',null,t1);D.dir=h('div','adv-dirl',null,t1);D.day=h('div','adv-day',null,t1);
+  var t1=h('div','adv-tile',null,side);D.fromLab=h('div','adv-lab','From the truck',t1);D.dist=h('div','adv-val',null,t1);D.dir=h('div','adv-dirl',null,t1);D.day=h('div','adv-day',null,t1);
   /* weather */
   D.pWx=h('div','adv-tab adv-twx',null,D.body);
   D.wxT=h('div','adv-wxtiles',null,D.pWx);D.wx=[];
@@ -10396,9 +11080,28 @@ var D={};
   btn('pri','Read aloud','speak',pb,function(){readPlan();});
   var pr=h('div','adv-planr',null,D.pPlan);
   D.qr=h('canvas','adv-qr',null,pr);D.qrL=h('div','adv-qrl',null,pr);
+  /* photos: a fixed box, so nothing moves when a picture arrives */
+  D.pPh=h('div','adv-tab adv-tph',null,D.body);
+  D.phBox=h('button','adv-phbox',null,D.pPh);D.phBox.type='button';D.phBox.setAttribute('aria-label','Show the photo larger');
+  D.phImg=h('img','adv-phimg',null,D.phBox);D.phImg.alt='';D.phImg.decoding='async';
+  D.phMsg=h('span','adv-phmsg',null,D.phBox);
+  D.phImg.addEventListener('error',function(){D.phImg.style.display='none';D.phMsg.style.display='';D.phMsg.textContent='The photo could not be loaded.';});
+  D.phImg.addEventListener('load',function(){D.phMsg.style.display='none';});
+  D.phBox.addEventListener('click',function(){openPic();});
+  var ps=h('div','adv-phside',null,D.pPh);
+  D.phLab=h('div','adv-phlab',null,ps);D.phCred=h('div','adv-phcred',null,ps);
+  var pb2=h('div','adv-phbtns',null,ps);
+  D.phPrev=btn('','\u2039',null,pb2,function(){photoStep(-1);});D.phPrev.setAttribute('aria-label','Previous photo');
+  D.phNext=btn('','More photos',null,pb2,function(){photoStep(1);});
+  D.phSrc=btn('','Source',null,pb2,function(){photoSource();});
+  /* links the place's own tags carry (parked only) */
+  D.pMore=h('div','adv-tab adv-tmore',null,D.body);
+  D.moreG=h('div','adv-moregrid',null,D.pMore);
+  D.moreT=h('div','adv-ftxt adv-moretxt',null,D.pMore);
   D.meta=h('div','adv-meta',null,V.det);
   var act=h('div','adv-act',null,V.det);
   D.nav=btn('pri','Navigate','nav',act,function(){doNav();});
+  D.gm=btn('adv-gm','Google Maps','map',act,function(){doGmaps();});
   D.stamp=btn('adv-stampbtn','Been there','check',act,function(){stampBtn();});
   D.map=btn('','Map','map',act,function(){showOnMap();});
   D.wp=btn('','Waypoint','pin',act,function(){saveWaypoint();});
@@ -10450,7 +11153,7 @@ var Lg={};
 /* official links */
 var Lk={};
 (function(){
-  var x=head(V.links,function(){show('home');});x.title.textContent='Official links';x.sub.textContent='Open in the browser \u00b7 need internet \u00b7 parked only';
+  var x=head(V.links,function(){show('opt');});x.title.textContent='Official links';x.sub.textContent='Open in the browser \u00b7 need internet \u00b7 parked only';
   var g=h('div','adv-linkgrid',null,V.links);
   core.LINKS.forEach(function(l){
     var b=h('button','adv-link',null,g);b.type='button';h('b',null,l.label,b);h('small',null,l.sub,b);
@@ -10464,14 +11167,14 @@ function draw(){
   sizeClass();
   var v=ui.view;
   if(v==='home')drawHome();else if(v==='grp')drawGrp();else if(v==='list')drawList();else if(v==='flt')drawFlt();else if(v==='reg')drawReg();else if(v==='det')drawDet();
-  else if(v==='stamp')drawStamp();else if(v==='log')drawLog();else if(v==='links')drawLinks();else drawPack();
+  else if(v==='stamp')drawStamp();else if(v==='log')drawLog();else if(v==='links')drawLinks();else if(v==='org')drawOrg();else if(v==='pic')drawPic();else if(v==='wk')drawWk();else if(v==='opt')drawOpt();else drawPack();
 }
 function packLine(){
   if(running&&job)return 'Downloading '+job.done+' / '+job.total;
   if(kvKind==='pending')return 'Checking storage\u2026';
   if(job&&job.queue&&job.queue.length)return 'Paused at '+job.done+' / '+job.total;
-  if(meta&&meta.ready)return core.fmtDate(meta.date)+' \u00b7 about '+core.fmtSize(meta.bytes)+(meta.v>=2?'':' \u00b7 update for new places');
-  if(kvKind==='memory')return 'Storage unavailable';
+  if(meta&&meta.ready)return meta.v>=2?core.fmtDate(meta.date)+' \u00b7 '+core.fmtSize(meta.bytes):'Update needed';
+  if(kvKind==='memory')return 'No storage here';
   return 'Not downloaded';
 }
 function drawHome(){
@@ -10486,14 +11189,26 @@ function drawHome(){
   setBtn(H.fav,'Wishlist','star');h('small','adv-cnt',String(favs.length),H.fav);
   setBtn(H.log,'Logbook','log');h('small','adv-cnt',String(stamps.length),H.log);
   H.surS.textContent='within '+core.fmtRad(ui.radius,m);
-  var p=here();
-  H.demo.textContent=s.demo?'DEMO position \u00b7 built-in places only':ui.msg?ui.msg:!p?'Waiting for a GPS position':p.src==='last'?'Using the last known position':s.online===false?(meta&&meta.ready?'Offline \u00b7 using the pack':'Offline \u00b7 bucket list only until the pack is downloaded'):'';
-  H.demo.style.display=H.demo.textContent?'':'none';
+  var p=here(),n=netNow();
+  H.orgB.textContent=originName(p,true);
+  H.org.classList.toggle('ask',!p);
+  var near=ui.near&&ui.near.n>0&&!ui.nearOff&&!s.moving?ui.near:null;
+  H.near.style.display=near?'':'none';
+  if(near){H.nearB.textContent=near.n+' place'+(near.n===1?'':'s')+' within '+core.fmtRad(core.NEAR_KM,m)+' of the truck';H.nearS.textContent=srcLabel(near.res)+' \u00b7 while you are stopped';}
+  /* one status line: what the module can do right now and why */
+  H.demo.textContent=ui.msg?ui.msg:!p?'No GPS fix \u00b7 pick a place to search around':core.netText(n.kind,!!(meta&&meta.ready));
+  H.demo.classList.toggle('ok',!ui.msg&&!!p&&n.kind==='online');
+  H.demo.classList.toggle('quiet',!ui.msg&&!!p&&n.kind==='unknown');
+}
+/* the name of the point distances are measured from */
+function originName(p,capital){
+  var t=!p?'pick a place':p.src==='gps'?'my position':p.src==='last'?'last known fix':p.name;
+  return capital&&(!p||p.src!=='place')?cap(t):t;
 }
 function drawGrp(){
   var g=null,i;for(i=0;i<core.GROUPS.length;i++)if(core.GROUPS[i].id===ui.grp)g=core.GROUPS[i];
   if(!g){show('home');return;}
-  G.title.textContent=g.label;G.sub.textContent='Within '+core.fmtRad(ui.radius,mph())+' \u00b7 pick a kind';
+  G.title.textContent=g.label;var gp=here();G.sub.textContent='Within '+core.fmtRad(ui.radius,mph())+(gp&&gp.src!=='gps'?' '+core.ofText(gp):'')+' \u00b7 pick a kind';
   if(G.grid.getAttribute('data-g')===g.id)return;
   G.grid.setAttribute('data-g',g.id);clear(G.grid);
   core.subsOf(g.id).forEach(function(s){
@@ -10514,23 +11229,29 @@ function listTitle(){
   if(ui.mode==='stamps')return 'Been there';
   if(ui.mode==='trips')return 'Trip ideas';
   if(ui.mode==='trip')return ui.tripView?ui.tripView.trip.name:'Trip';
+  if(ui.mode==='wk')return 'Weekend';
+  if(ui.mode==='near')return 'Nearby';
   return ui.key==='all'?'Surprise me':core.findLabel(ui.key);
 }
 function scopeText(n){
-  var m=mph(),hN=scopeHours();
+  var m=mph(),hN=scopeHours(),p=here(),of=p&&p.src!=='gps'?' '+core.ofText(p):'',fr=p&&p.src!=='gps'?' \u00b7 '+core.fromText(p):'';
   if(ui.mode==='trips')return n+' ideas \u00b7 distances are about';
   if(ui.mode==='trip'&&ui.tripView)return n+' stops \u00b7 about '+core.fmtDist(ui.tripView.total,m)+' in all';
-  if(ui.mode==='stamps')return n+' stamped';
+  if(ui.mode==='stamps')return n+' stamped'+fr;
+  if(ui.mode==='wk')return n+' pick'+(n===1?'':'s')+' within '+core.fmtRad(ui.wkR,m)+' '+(p?core.ofText(p):'');
+  if(ui.mode==='near')return n+' within '+core.fmtRad(core.NEAR_KM,m)+' of the truck';
   if(ui.scope==='route')return n+' along the route ('+core.fmtRad(CFG.corridorKm,m)+' either side)';
-  if(hN)return n+' within about '+hN+' h drive';
-  if(ui.mode==='wish')return n+' saved';
-  if(ui.mode==='bucket'||(ui.base&&(ui.base.nopos||ui.base.source==='sample'||(ui.base.source==='bucket'&&st().demo))))return n+' shown, any distance';
-  return n+' within '+core.fmtRad(ui.radius,m);
+  if(hN)return n+' within about '+hN+' h drive'+of;
+  if(ui.mode==='wish')return n+' saved'+fr;
+  if(ui.mode==='bucket'||(ui.base&&ui.base.nopos))return n+' shown, any distance'+fr;
+  if(!n&&ui.base&&ui.base.nearest&&ui.base.nearest.length)return 'none within '+core.fmtRad(ui.radius,m)+of;
+  return n+' within '+core.fmtRad(ui.radius,m)+of;
 }
 function rowSub(it){
   var m=mph(),k=it.unnamed?'':core.kindLabel(it),fl;
   if(ui.mode==='stamps')return k+' \u00b7 '+core.fmtDate(it.t)+' '+new Date(it.t).getFullYear()+(it.note?' \u00b7 '+it.note:'');
   if(ui.mode==='trip')return k+(it.leg?' \u00b7 about '+core.fmtDist(it.leg,m)+' from the last stop':' \u00b7 start');
+  if(ui.mode==='wk'){var sl=null,q;for(q=0;q<core.WK_SLOTS.length;q++)if(core.WK_SLOTS[q].id===it.slot)sl=core.WK_SLOTS[q];return (sl?sl.label+' \u00b7 ':'')+k+' \u00b7 '+fromLabel(it.from)+(it.far?' \u00b7 nearest, outside '+core.fmtRad(ui.wkR,m):'');}
   if(it.bl)return k+' \u00b7 '+core.REG_SHORT[it.reg]+(it.season?' \u00b7 '+it.season:'');
   fl=core.factLine(it,3,m);
   return k+(fl?(k?' \u00b7 ':'')+fl:'')||'\u00a0';
@@ -10545,31 +11266,53 @@ function drawList(){
   else if(mode==='bucket'){b1='filter';b2='Region';}
   else if(mode==='wish'){b1='filter';}
   else if(mode==='trip'){b2=ui.tripView&&ui.trip&&ui.trip.id===ui.tripView.trip.id&&ui.trip.i<ui.tripView.stops.length?'Go to stop '+(ui.trip.i+1):'Start trip';}
+  else if(mode==='wk'){b2='Change';}
   Ls.b1.style.display=b1?'':'none';
   if(b1){var fc=fltCount()+(ui.scope!=='r'?1:0)+(ui.sort!=='dist'?1:0)+(mode==='bucket'&&ui.btype?1:0);setBtn(Ls.b1,fc?'Filter ('+fc+')':'Filter','filter');Ls.b1.classList.toggle('on',fc>0);}
   Ls.b2.style.display=b2?'':'none';
   if(b2){setBtn(Ls.b2,b2,mode==='trip'?'nav':null);Ls.b2.classList.toggle('pri',mode==='trip');}
-  clear(Ls.rows);
+  clear(Ls.rows);Ls.bt=null;Ls.bs=null;
+  var po=here(),of=po&&po.src!=='gps'?' '+core.ofText(po):'',lab=listTitle().toLowerCase();
   if(ui.busy){
-    Ls.sub.textContent='Searching within '+core.fmtRad(effRadius(),m)+'\u2026';Ls.sub.className='';
-    var w=h('div','adv-msg',null,Ls.rows);h('div','adv-spin',null,w);h('b',null,'Looking for '+listTitle().toLowerCase()+'\u2026',w);h('span',null,'Wide areas can take up to half a minute.',w);
+    Ls.sub.textContent=mode==='wk'?'Putting a weekend together\u2026':'Searching within '+core.fmtRad(effRadius(),m)+of+'\u2026';Ls.sub.className='';
+    var w=h('div','adv-msg',null,Ls.rows);h('div','adv-spin',null,w);Ls.bt=h('b',null,'',w);Ls.bs=h('span',null,'',w);
+    btn('adv-cancel','Cancel',null,w,function(){cancelSearch();});
+    drawBusy();
     Ls.prev.disabled=Ls.next.disabled=true;Ls.pos.textContent='';Ls.note.textContent='';Ls.note.style.display='none';Ls.attr.textContent=ATTR;return;
   }
-  Ls.sub.textContent=(mode==='osm'||mode==='bucket'?srcLabel(r)+' \u00b7 ':'')+scopeText(items.length);
-  Ls.sub.className=r&&(r.source==='sample'||(r.source==='bucket'&&st().demo))?'adv-sample':'';
-  if(!items.length){
-    var e=h('div','adv-msg',null,Ls.rows),raw=r&&r.items?r.items.length:0,t1,t2;
+  Ls.sub.textContent=(mode==='osm'||mode==='bucket'||mode==='near'?srcLabel(r)+' \u00b7 ':'')+scopeText(items.length);
+  Ls.sub.className='';
+  /* built-in fallback with nothing inside the radius: the nearest few, labelled as nearest and never as "within" */
+  var nearest=!items.length&&mode==='osm'&&r&&r.nearest&&r.nearest.length?r.nearest.slice(0,Math.min(3,Math.max(1,per-1))):[];
+  if(nearest.length){
+    var nh=h('div','adv-nearhead',null,Ls.rows);
+    h('b',null,'No built-in '+lab+' within '+core.fmtRad(effRadius(),m)+of,nh);
+    h('span',null,(r.note?r.note+' ':'')+'Nearest in the bucket list, outside the radius:',nh);
+  }else if(!items.length){
+    var e=h('div','adv-msg',null,Ls.rows),raw=r&&r.items?r.items.length:0,t1,t2,eb;
     if(mode==='wish'&&!raw){t1='Nothing on the wishlist yet';t2='Open a place and tap the star to keep it here.';}
     else if(mode==='stamps'){t1='No stamps yet';t2='Open a place you have been to and tap Been there.';}
+    else if(mode==='wk'){t1='Nothing found for this weekend';t2=(r&&r.note?r.note+' ':'')+'Try a wider radius, more interests or another place.';}
+    else if(mode==='near'){t1='Nothing close by right now';t2='The suggestion appears again the next time the truck is parked for a couple of minutes.';}
     else if(raw){t1='Nothing matches the filter';t2=raw+' place'+(raw===1?'':'s')+' found, but none is tagged that way or lies in that range. Untagged places are unknown, not excluded for a reason.';}
-    else if(r&&(r.source==='sample'||r.source==='bucket')){t1='No built-in place of this kind'+(r.source==='bucket'&&!st().demo?' within '+core.fmtRad(effRadius(),m):'');t2=(r.note?r.note+' ':'')+'The bucket list has landmarks, not every campground or gas station.';}
-    else{t1='Nothing found within '+core.fmtRad(effRadius(),m);t2=(r&&r.note?r.note+' ':'')+(r&&r.source==='none'?'':'Try a wider radius. OpenStreetMap coverage is thin in remote areas.');}
+    else if(r&&r.source==='bucket'){
+      t1=r.kindTotal?'No built-in '+lab+' within '+core.fmtRad(effRadius(),m)+of:'No '+lab+' data here right now';
+      t2=(r.note?r.note+' ':'')+(r.kindTotal?'':'The built-in bucket list holds landmarks, not '+lab+'.');
+    }
+    else{t1='No '+lab+' within '+core.fmtRad(effRadius(),m)+of;t2=(r&&r.note?r.note+' ':'')+(r&&r.source==='none'?'':'OpenStreetMap coverage is thin in remote areas: try a wider radius or another place.');}
     h('b',null,t1,e);h('span',null,t2,e);
-    if(raw&&mode!=='stamps')btn('','Change filter','filter',e,function(){show('flt');});
-    else if(mode==='osm'&&!(r&&(r.source==='sample'||r.source==='bucket')))btn('','Try again',null,e,function(){openCat(ui.key);});
+    eb=h('div','adv-msgbtns',null,e);
+    if(raw&&mode!=='stamps'&&mode!=='wk'&&mode!=='near')btn('','Change filter','filter',eb,function(){show('flt');});
+    else if(mode==='osm'){
+      if(!r||r.source!=='live')btn('pri','Try again',null,eb,function(){ui.force=true;reloadList();});
+      if(r&&r.source==='bucket'&&!r.kindTotal&&(ui.key==='campground'||ui.key==='camp'))btn('','Parks with a campground',null,eb,function(){ui.btype='camp';ui.reg=-1;openBucket();});
+      else if(ui.scope==='r'&&ui.radius<100)btn('','Wider: '+core.fmtRad(RADII[RADII.indexOf(ui.radius)+1],m),null,eb,function(){listBtn2();});
+      btn('','Search elsewhere','pin',eb,function(){var k=ui.key,f=ui.listFrom;openOrigin('list',function(){openCat(k,f);});});
+    }
+    else if(mode==='wk')btn('','Change','filter',eb,function(){show('wk');});
   }
-  for(i=ui.page*per;i<Math.min(items.length,(ui.page+1)*per);i++)(function(it,idx){
-    var b=h('button','adv-row',null,Ls.rows);b.type='button';
+  function mkRow(it,idx,far){
+    var b=h('button','adv-row'+(far?' far':''),null,Ls.rows);b.type='button';
     if(mode==='trips'){
       var ib0=h('span','adv-ricon adv-c-trail',null,b);ib0.appendChild(icon('trips'));
       var mid0=h('span','adv-rmid',null,b);h('b',null,it.trip.name,mid0);h('small',null,it.stops.length+' stops \u00b7 '+it.trip.note,mid0);
@@ -10578,7 +11321,7 @@ function drawList(){
     }
     var ib=h('span','adv-ricon adv-c-'+it.cat,null,b);
     if(mode==='trip'){ib.textContent=String(idx+1);ib.classList.add('adv-num');if(ui.trip&&ui.tripView&&ui.trip.id===ui.tripView.trip.id&&ui.trip.i===idx)b.classList.add('cur');}
-    else ib.appendChild(icon(itemIcon(it)));
+    else{ib.appendChild(icon(itemIcon(it)));if(mode!=='trips')rowThumb(it,ib);}
     var mid=h('span','adv-rmid',null,b);
     var nm=h('b',null,it.name,mid);
     if(isFav(it)&&mode!=='wish')nm.appendChild(icon('star','adv-ministar'));
@@ -10586,15 +11329,30 @@ function drawList(){
     h('small',null,rowSub(it),mid);
     var rt=h('span','adv-rdist',null,b);
     if(ui.scope==='route'&&it.along!=null){h('b',null,it.along<300?'at the start':'in '+core.fmtDist(it.along,m),rt);h('small',null,core.fmtDist(it.off,m)+' off',rt);}
-    else if(it.d!=null){h('b',null,core.fmtDist(it.d,m),rt);var dl=h('small',null,core.compassName(it.b),rt);dirArrow(it.b,dl);}
+    else if(it.d!=null){h('b',null,core.fmtDist(it.d,m),rt);var dl=h('small',null,(far?'nearest \u00b7 ':'')+core.compassName(it.b),rt);dirArrow(it.b,dl);}
     b.addEventListener('click',function(){openDetail(it,mode==='trip'?'trip':'list',idx);});
-  })(items[i],i);
+  }
+  for(i=ui.page*per;i<Math.min(items.length,(ui.page+1)*per);i++)mkRow(items[i],i,false);
+  for(i=0;i<nearest.length;i++)mkRow(nearest[i],-1,true);
   Ls.prev.disabled=ui.page<=0;Ls.next.disabled=ui.page>=pages-1;
   Ls.pos.textContent=items.length?(ui.page+1)+' / '+pages:'';
   var fishy=mode==='osm'&&(ui.key==='fish'||ui.key==='fishing'||ui.key==='launch'||ui.key==='lakes');
-  var nt=fishy?FISH_SHORT:mode==='trip'&&ui.tripView?ui.tripView.trip.note:scopeHours()&&mode==='osm'&&core.dayTripKm(scopeHours())>100?'Map search is capped at '+core.fmtRad(100,m)+' straight line':ui.scope==='route'&&ui.routeNote?ui.routeNote:mode==='osm'&&r&&r.source==='bucket'&&r.note&&!r.nopos&&!st().demo&&items.length?'No signal and no offline pack: built-in bucket list only':(r&&r.note&&items.length?r.note:'');
+  var nt=fishy?FISH_SHORT:mode==='trip'&&ui.tripView?ui.tripView.trip.note:scopeHours()&&mode==='osm'&&core.dayTripKm(scopeHours())>100?'Map search is capped at '+core.fmtRad(100,m)+' straight line':ui.scope==='route'&&ui.routeNote?ui.routeNote:mode==='wk'&&r&&r.missing&&r.missing.length?'Nothing found for: '+r.missing.map(function(id){for(var q=0;q<core.WK_SLOTS.length;q++)if(core.WK_SLOTS[q].id===id)return core.WK_SLOTS[q].label.toLowerCase();return id;}).join(', '):mode==='osm'&&r&&r.source==='bucket'&&r.note&&!r.nopos&&items.length?'Built-in bucket list only \u00b7 '+r.note.split('. ')[0].replace(/\.$/,''):(r&&r.note&&items.length?r.note:'');
   Ls.note.textContent=nt;Ls.note.style.display=nt?'':'none';Ls.note.classList.toggle('two',mode==='trip'&&!!nt);Ls.attr.style.display=mode==='trip'&&nt?'none':'';
-  Ls.attr.textContent=mode==='bucket'||mode==='trip'||mode==='trips'||(r&&(r.source==='sample'||r.source==='bucket'))?BL_ATTR:mode==='wish'||mode==='stamps'?'Saved on this dash':ATTR;
+  Ls.attr.textContent=mode==='wk'?ATTR+' \u00b7 Wikipedia':mode==='bucket'||mode==='trip'||mode==='trips'||(r&&(r.source==='sample'||r.source==='bucket'))?BL_ATTR:mode==='wish'||mode==='stamps'?'Saved on this dash':ATTR;
+}
+/* the changing text of a running live search */
+var STAGE={wait:['Still looking\u2026','The server is taking a moment.'],backup:['Still looking\u2026 trying backup server','The first server is slow or busy.'],last:['Both servers are slow\u2026','A few more seconds, then saved data is used instead.']};
+function drawBusy(){
+  if(!Ls.bt||!ui.busy||ui.view!=='list')return;
+  var t=STAGE[ui.stage];
+  Ls.bt.textContent=t?t[0]:ui.mode==='wk'?'Looking for weekend places\u2026':'Looking for '+listTitle().toLowerCase()+'\u2026';
+  Ls.bs.textContent=t?t[1]:'Usually a few seconds.';
+}
+function cancelSearch(){
+  var c=ui.cancel;ui.cancel=null;ui.seq++;ui.busy=false;clearTimeout(ui.watch);
+  if(c){try{c();}catch(e){}}
+  listBack();
 }
 function drawFlt(){
   var osm=ui.mode==='osm',bl=ui.mode==='bucket',rt=!!navRoute(),k,m=mph();
@@ -10634,6 +11392,71 @@ function daylightText(it){
 }
 function isFishy(it){return it.cat==='fish'||it.cat2==='fish'||it.kind==='lake'||it.kind==='reservoir'||(it.cats&&it.cats.indexOf('fish')>=0);}
 /* chips that do not fit go to a next page reached by tapping the area (no scrolling) */
+/* one photo, large */
+var Pc={};
+(function(){
+  Pc.box=h('div','adv-picbox',null,V.pic);Pc.img=h('img','adv-picimg',null,Pc.box);Pc.img.alt='';
+  var row=h('div','adv-picrow',null,V.pic);
+  Pc.cred=h('div','adv-phcred',null,row);
+  btn('pri','Close',null,row,function(){show('det');});
+  Pc.box.addEventListener('click',function(){show('det');});
+})();
+
+/* search around: my position, a town, a bucket-list region, the map centre or a place found by name */
+var O={};
+(function(){
+  var x=head(V.org,function(){orgBack();});x.title.textContent='Search around';O.sub=x.sub;
+  O.gps=btn('adv-hbtn',null,'nav',x.hd,function(){pickGps();});
+  O.tabs=h('div','adv-seg adv-tabs adv-orgtabs',null,V.org);O.tb={};
+  [['AB','Alberta'],['BC','BC south'],['BN','Coast & north'],['reg','Regions'],['find','Search']].forEach(function(o){
+    var b=h('button',null,o[1],O.tabs);b.type='button';O.tb[o[0]]=b;b.setAttribute('data-t',o[0]);
+    b.addEventListener('click',function(){ui.orgTab=o[0];drawOrg();});
+  });
+  O.grid=h('div','adv-orggrid',null,V.org);
+  O.find=h('div','adv-orgfind',null,V.org);
+  var row=h('div','adv-frow',null,O.find);
+  O.inp=h('input','adv-inp',null,row);O.inp.type='search';O.inp.maxLength=60;O.inp.setAttribute('aria-label','Place name');O.inp.placeholder='Town, lake, park\u2026';
+  O.inp.setAttribute('enterkeyhint','search');O.inp.setAttribute('autocomplete','off');
+  /* one request per submitted search (Enter or the button), never per keystroke */
+  O.inp.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.keyCode===13){ev.preventDefault();geoSearch();}});
+  O.go=btn('pri','Search',null,row,function(){geoSearch();});
+  O.map=btn('adv-mapc','Map centre','map',row,function(){pickMap();});
+  O.res=h('div','adv-orgres',null,O.find);
+  O.msg=h('div','adv-ftxt adv-orgmsg',null,O.find);
+})();
+
+/* plan a weekend */
+var W={};
+(function(){
+  var x=head(V.wk,function(){show('home');});x.title.textContent='Plan a weekend';W.sub=x.sub;
+  var r1=h('div','adv-frow',null,V.wk);
+  W.org=btn('adv-orgbtn',null,'pin',r1,function(){openOrigin('wk',null);});
+  W.orgT=h('span','adv-pk',null,W.org);h('small',null,'Around',W.orgT);W.orgB=h('b',null,'',W.orgT);
+  W.seg=h('div','adv-seg',null,r1);W.seg.setAttribute('role','group');W.seg.setAttribute('aria-label','Weekend radius');
+  W.rad=[25,50,100].map(function(r){var b=h('button',null,null,W.seg);b.type='button';b.setAttribute('data-r',String(r));b.addEventListener('click',function(){ui.wkR=r;drawWk();});return b;});
+  W.tog=h('div','adv-togs adv-wktogs',null,V.wk);W.tb={};
+  core.WK_SLOTS.forEach(function(sl){
+    var b=h('button','adv-tog',null,W.tog);b.type='button';b.setAttribute('data-slot',sl.id);b.appendChild(icon('check'));h('span',null,sl.label,b);W.tb[sl.id]=b;
+    b.addEventListener('click',function(){ui.wk[sl.id]=!ui.wk[sl.id];sset('advWk',ui.wk);drawWk();});
+  });
+  W.txt=h('div','adv-ftxt',null,V.wk);
+  var act=h('div','adv-act',null,V.wk);
+  W.go=btn('pri','Build the list','trips',act,function(){buildWeekend();});
+})();
+
+/* more: settings, connection, links */
+var Op={};
+(function(){
+  var x=head(V.opt,function(){show('home');});x.title.textContent='More';Op.sub=x.sub;
+  var g=h('div','adv-optgrid',null,V.opt);
+  Op.links=btn('','Official links','link',g,function(){show('links');});
+  Op.pack=btn('','Offline pack','pack',g,function(){show('pack');});
+  Op.near=btn('adv-optnear',null,'eye',g,function(){ui.nearOff=!ui.nearOff;sset('advNearOff',ui.nearOff);if(ui.nearOff)ui.near=null;drawOpt();});
+  Op.test=btn('adv-opttest',null,null,g,function(){testNet();});
+  Op.net=h('div','adv-tile adv-nettile',null,V.opt);h('div','adv-lab','Connection',Op.net);Op.netV=h('div','adv-netv',null,Op.net);Op.netS=h('div','adv-wxl',null,Op.net);
+  Op.txt=h('div','adv-ftxt',null,V.opt);
+})();
+
 function pageChips(box,build,offKey,nextKey){
   var chips=build(ui[offKey]||0),total=chips.total,els=chips.els;
   var more=h('div','adv-more','More \u203a',box);
@@ -10652,6 +11475,8 @@ function drawFacts(it){
     if(core.CENTRE_KIND[it.kind])list.push({l:'Point',v:it.kind==='peak'?'The summit, not a trailhead: check the access before following navigation.':'Centre of the '+(it.kind==='glacier'?'glacier':it.kind==='lake'?'lake':'park')+', not a parking lot: check the access before following navigation.',wide:true});
   }else{
     f=core.facts(it,m);
+    var oh=core.openHint(it.tags,Date.now());
+    if(oh)list.push({l:'Now \u00b7 by the tagged hours',v:oh.text,hint:oh.state});
     for(i=0;i<f.length;i++)list.push(f[i].l==='Website'?{l:'Website',v:f[i].v.replace(/^https?:\/\//,'').replace(/\/$/,''),wide:true}:{l:f[i].l,v:f[i].v,wide:f[i].l==='Note'});
     if(it.stampT)list.push({l:'Stamped',v:core.fmtDate(it.stampT)+' '+new Date(it.stampT).getFullYear()});
     if(!f.length&&!it.stampT)list.push({none:true,v:it.sample?'Sample place: no further details are stored for it.':'OpenStreetMap has no extra details for this place.'});
@@ -10669,7 +11494,7 @@ function drawFacts(it){
     for(k=off;k<list.length;k++){
       if(list[k].note)c=h('div','adv-fishnote',list[k].v,D.facts);
       else if(list[k].none)c=h('div','adv-nofact',list[k].v,D.facts);
-      else{c=h('div','adv-fact'+(list[k].wide?' wide':''),null,D.facts);h('small',null,list[k].l,c);h('b',null,list[k].v,c);}
+      else{c=h('div','adv-fact'+(list[k].wide?' wide':'')+(list[k].hint?' adv-oh adv-oh-'+list[k].hint:''),null,D.facts);h('small',null,list[k].l,c);h('b',null,list[k].v,c);}
       els.push(c);
     }
     return {els:els,total:list.length};
@@ -10704,7 +11529,7 @@ function drawWx(it){
   }else{
     for(i=0;i<3;i++){D.wx[i].val.textContent='\u2013';D.wx[i].a.textContent='';D.wx[i].b.textContent='';D.wx[i].c.textContent='';}
     D.wx[0].a.textContent=ui.wxBusy?'Loading\u2026':'No data';
-    D.wx[0].b.textContent=ui.wxBusy?'':s.demo?'Demo: the network is blocked':s.online===false?'Offline':'The forecast could not be loaded';
+    var nk=netNow().kind;D.wx[0].b.textContent=ui.wxBusy?'':nk==='sandbox'?'Preview sandbox: network blocked':nk==='offline'?'Offline':'The forecast could not be loaded';
   }
   if(sun){
     parts.push('Sunrise '+ftime(sun.rise));
@@ -10749,27 +11574,210 @@ function drawDet(){
   if(p){it.d=core.haversine(p,it);it.b=core.bearing(p,it);}
   clear(D.ic);D.ic.className='adv-dic adv-c-'+it.cat;D.ic.appendChild(icon(itemIcon(it)));
   D.name.textContent=it.name;
-  D.sub.textContent=core.kindLabel(it)+' \u00b7 '+(it.bl?'Bucket list \u00b7 '+core.REG_SHORT[it.reg]:it.sample?'Sample place (demo)':srcLabel(ui.detSrc));
+  D.sub.textContent=core.kindLabel(it)+' \u00b7 '+(it.bl?'Bucket list \u00b7 '+core.REG_SHORT[it.reg]:it.sample?'Sample place':it.from?fromLabel(it.from):srcLabel(ui.detSrc));
   D.sub.className=it.sample?'adv-sample':'';
   D.fav.classList.toggle('on',isFav(it));D.fav.setAttribute('aria-label',isFav(it)?'Remove from the wishlist':'Add to the wishlist');D.fav.setAttribute('aria-pressed',isFav(it)?'true':'false');
   for(k in D.tb)if(Object.prototype.hasOwnProperty.call(D.tb,k))D.tb[k].classList.toggle('on',ui.tab===k);
-  D.pInfo.classList.toggle('on',ui.tab==='info');D.pWx.classList.toggle('on',ui.tab==='wx');D.pBring.classList.toggle('on',ui.tab==='bring');D.pPlan.classList.toggle('on',ui.tab==='plan');
+  D.pInfo.classList.toggle('on',ui.tab==='info');D.pWx.classList.toggle('on',ui.tab==='wx');D.pBring.classList.toggle('on',ui.tab==='bring');D.pPlan.classList.toggle('on',ui.tab==='plan');D.pMore.classList.toggle('on',ui.tab==='more');D.pPh.classList.toggle('on',ui.tab==='ph');
+  D.tb.plan.textContent=root.classList.contains('adv-lg')?'Tell someone':'Tell';
+  D.fromLab.textContent=p?cap(core.fromText(p)):'Distance';
   if(ui.tab==='info'){
     drawFacts(it);
     D.dist.textContent=it.d!=null?core.fmtDist(it.d,m):'\u2013';
     clear(D.dir);
-    if(it.d!=null){dirArrow(it.b,D.dir);h('span',null,core.compassName(it.b)+' \u00b7 straight line'+(p&&p.src==='last'?' \u00b7 last known fix':p&&p.src==='demo'?' \u00b7 demo position':''),D.dir);}
+    if(it.d!=null){dirArrow(it.b,D.dir);h('span',null,core.compassName(it.b)+' \u00b7 straight line',D.dir);}
     var dl=daylightText(it);D.day.textContent=dl.t;D.day.classList.toggle('warn',!!dl.dark);
   }else if(ui.tab==='wx'){needWx(it);drawWx(it);}
   else if(ui.tab==='bring')drawBring(it);
+  else if(ui.tab==='more')drawMore(it);
+  else if(ui.tab==='ph'){needPhotos(it);drawPhotos(it);}
   else drawPlan(it);
   if(ui.tab!=='wx'&&ui.tab!=='plan')D.meta.textContent=it.lat.toFixed(5)+', '+it.lon.toFixed(5)+(it.bl?' \u00b7 coordinates from Wikipedia':it.sample?' \u00b7 coordinates from Wikipedia':' \u00b7 '+ATTR+(/^[nwr]\d+$/.test(it.id)?' ('+({n:'node',w:'way',r:'relation'})[it.id.charAt(0)]+' '+it.id.slice(1)+')':''));
   setBtn(D.stamp,stamped?'Stamped':'Been there','check');D.stamp.classList.toggle('on',stamped);D.stamp.setAttribute('aria-pressed',stamped?'true':'false');
   var extra=ui.from==='surprise'||ui.from==='trip';
   D.again.style.display=extra?'':'none';
   if(extra)setBtn(D.again,ui.from==='trip'?(ui.tripView&&ui.tripIdx>=ui.tripView.stops.length-1?'Finish':'Next stop'):'Another',ui.from==='trip'?'trips':'surprise');
-  D.again.parentNode.classList.toggle('five',extra);
+  /* "Open in Google Maps" sits beside Navigate when the nav module offers it; Waypoint then moves to the Links tab */
+  var gm=typeof RD.openInGoogleMaps==='function';
+  D.gm.style.display=gm?'':'none';D.wp.style.display=gm?'none':'';
+  D.again.parentNode.classList.toggle('five',extra||gm);
 }
+/* ---------- photos ---------- */
+var phMem={},phIdx=null;
+function phKey(it){return 'ph|'+it.id;}
+function phGet(url){return timedFetch(url,{},CFG.photoMs).then(function(res){resMark(res);return res;});}
+function phFiles(file){return phGet(core.fileInfoUrl(file)).then(function(r){return {list:r&&r.status===200?core.parseImageInfo(r.json,1):[],net:!r};});}
+/* one source after the other until one has a picture; every request has a timeout; resolves {kind,list,failed} */
+function findPhotos(it){
+  var src=core.photoSources(it),failed=false;
+  function next(i){
+    if(i>=src.length)return Promise.resolve({kind:'link',list:[],failed:failed});
+    var s=src[i],p;
+    if(s.t==='wiki')p=phGet(core.summaryUrl(s.lang,s.title)).then(function(r){if(!r)failed=true;var f=r&&r.status===200?core.parseSummary(r.json,s.guard?it:null):null;return f?phFiles(f):{list:[]};}).then(function(o){return {kind:'wiki',list:o.list};});
+    else if(s.t==='file')p=phFiles(s.file).then(function(o){return {kind:'link',list:o.list};});
+    else if(s.t==='data')p=phGet(core.claimsUrl(s.q)).then(function(r){if(!r)failed=true;var f=r&&r.status===200?core.parseClaims(r.json):null;return f?phFiles(f):{list:[]};}).then(function(o){return {kind:'link',list:o.list};});
+    else p=phGet(core.geoPhotoUrl(s.lat,s.lon,core.PH_GEO_M)).then(function(r){if(!r)failed=true;return {kind:'nearby',list:r&&r.status===200?core.parseImageInfo(r.json,core.PH_MAX):[]};});
+    return p.then(function(o){return o.list.length?{kind:o.kind,list:o.list,failed:false}:next(i+1);},function(){failed=true;return next(i+1);});
+  }
+  return next(0);
+}
+function savePhotos(it,o){
+  var key=phKey(it);phMem[it.id]=o;
+  kvReady.then(function(){return kv.get('phidx');}).then(function(idx){
+    idx=Array.isArray(idx)?idx.filter(function(k){return k!==key;}):[];idx.push(key);
+    var drop=idx.slice(0,Math.max(0,idx.length-80));idx=idx.slice(-80);phIdx=idx;
+    return kv.set(key,o).then(function(){return kv.set('phidx',idx);}).then(function(){return drop.reduce(function(p,k){return p.then(function(){return kv.del(k);});},Promise.resolve());});
+  }).then(null,function(){});
+}
+function storedPhotos(it){
+  var now=Date.now(),m=core.cleanPhotos(phMem[it.id],now);
+  if(m)return Promise.resolve(m);
+  return kvReady.then(function(){return kv.get(phKey(it));}).then(function(o){o=core.cleanPhotos(o,now);if(o)phMem[it.id]=o;return o;},function(){return null;});
+}
+/* memory, then storage, then the network (never while moving, never when the network is known to be unusable) */
+function needPhotos(it){
+  if(ui.ph.id===it.id&&(ui.ph.busy||ui.ph.res||ui.ph.err))return;
+  var id=it.id;ui.ph={id:id,busy:true,res:null,i:0,err:''};
+  function fin(res,err){if(ui.ph.id!==id)return;ui.ph.busy=false;ui.ph.res=res;ui.ph.err=err||'';if(ui.view==='det'&&ui.tab==='ph'&&ui.sel&&ui.sel.id===id)drawPhotos(ui.sel);}
+  storedPhotos(it).then(function(o){
+    if(o){fin(o,'');return;}
+    if(st().moving){fin(null,'moving');return;}
+    var n=netNow();
+    if(!n.can){fin(null,n.kind);return;}
+    return findPhotos(it).then(function(f){
+      if(f.failed&&!f.list.length){fin(null,netNow().kind==='sandbox'?'sandbox':'fail');return;}
+      var o2={t:Date.now(),kind:f.kind,list:f.list};savePhotos(it,o2);fin(o2,'');
+    });
+  }).then(null,function(){fin(null,'fail');});
+}
+function drawPhotos(it){
+  var p=ui.ph.id===it.id?ui.ph:{busy:true},res=p.res,list=res?res.list:[],mv=!!st().moving,i,cur;
+  if(mv)ui.ph.i=0;   /* moving: at most the first, already loaded picture; no paging */
+  i=Math.min(ui.ph.i||0,Math.max(0,list.length-1));cur=list[i]||null;
+  if(cur){
+    if(D.phImg.getAttribute('data-u')!==cur.thumb){D.phImg.setAttribute('data-u',cur.thumb);D.phImg.style.display='';D.phMsg.style.display='';D.phMsg.textContent='Loading the photo\u2026';D.phImg.src=cur.thumb;}
+    D.phImg.alt=cur.title||it.name;
+    D.phLab.textContent=core.photoLabel(res.kind)+(list.length>1?' \u00b7 '+(i+1)+' of '+list.length:'');
+    D.phCred.textContent=core.photoCredit(cur)+(cur.title?' \u00b7 \u201c'+cur.title+'\u201d':'');
+  }else{
+    D.phImg.removeAttribute('data-u');D.phImg.removeAttribute('src');D.phImg.style.display='none';D.phMsg.style.display='';
+    D.phMsg.textContent=p.busy?'Looking for a photo\u2026':p.err==='moving'?'Photos are looked up when parked.':p.err==='sandbox'?'Preview sandbox: the network is blocked here, so photos cannot be loaded.':p.err==='offline'?'Offline: photos need a connection.':p.err==='unreach'||p.err==='fail'?'The photo service could not be reached.':'No photo found for this place.';
+    D.phLab.textContent=p.busy?'':p.err&&p.err!=='moving'?'':'Nothing on Wikipedia, Wikidata or Wikimedia Commons within '+core.PH_GEO_M+' m.';
+    D.phCred.textContent=p.err&&p.err!=='moving'&&!p.busy?'':'Photos come from Wikimedia Commons with the author and licence shown. Nothing is taken from other sites.';
+  }
+  D.phBox.disabled=!cur||mv;D.phBox.classList.toggle('has',!!cur);
+  D.phPrev.disabled=mv||list.length<2;D.phNext.disabled=mv||list.length<2;D.phSrc.disabled=mv||!cur;
+  var retry=!cur&&!p.busy&&(p.err==='fail'||p.err==='unreach'||p.err==='offline'||p.err==='moving');
+  setBtn(D.phNext,retry?'Try again':'More photos',null);if(retry)D.phNext.disabled=mv;
+}
+function photoStep(d){
+  var res=ui.ph.res,n=res?res.list.length:0;
+  if(!n&&!ui.ph.busy&&ui.sel){ui.ph={id:null,busy:false,res:null,i:0,err:''};needPhotos(ui.sel);drawPhotos(ui.sel);return;}
+  if(st().moving||n<2)return;
+  ui.ph.i=((ui.ph.i||0)+d+n)%n;if(ui.sel)drawPhotos(ui.sel);
+}
+function photoSource(){
+  var res=ui.ph.res,cur=res&&res.list[ui.ph.i||0];
+  if(!cur)return;
+  if(st().moving){note('Links open when parked.','info','Parked only');return;}
+  try{window.open(cur.page,'_blank','noopener');}catch(e){}
+}
+function openPic(){var res=ui.ph.res;if(!res||!res.list.length||st().moving)return;show('pic');}
+function drawPic(){
+  var res=ui.ph.res,cur=res&&res.list[Math.min(ui.ph.i||0,res.list.length-1)];
+  if(!cur||st().moving){show('det');return;}
+  if(Pc.img.getAttribute('data-u')!==cur.thumb){Pc.img.setAttribute('data-u',cur.thumb);Pc.img.src=cur.thumb;}
+  Pc.img.alt=cur.title||'';
+  Pc.cred.textContent=core.photoLabel(res.kind)+' \u00b7 '+core.photoCredit(cur);
+}
+/* a list row shows a small picture only when one is already known (memory or storage): a list never asks the network for pictures */
+function rowThumb(it,box){
+  function put(o){
+    if(!o||!o.list.length||!box.parentNode)return;
+    clear(box);box.classList.add('adv-thumb');
+    var im=h('img',null,null,box);im.alt='';im.loading='lazy';im.decoding='async';
+    im.addEventListener('error',function(){clear(box);box.classList.remove('adv-thumb');box.appendChild(icon(itemIcon(it)));});
+    im.src=o.list[0].thumb;
+  }
+  var m=core.cleanPhotos(phMem[it.id],Date.now());
+  if(m){put(m);return;}
+  if(phIdx&&phIdx.indexOf(phKey(it))>=0)storedPhotos(it).then(put);
+}
+function kvReadyHook(){kvReady.then(function(){return kv.get('phidx');}).then(function(i){phIdx=Array.isArray(i)?i:[];},function(){phIdx=[];});}
+function drawMore(it){
+  var links=core.placeLinks(it),gm=typeof RD.openInGoogleMaps==='function',mv=!!st().moving;
+  clear(D.moreG);
+  links.forEach(function(l){
+    var b=h('button','adv-link',null,D.moreG);b.type='button';b.setAttribute('data-link',l.id);h('b',null,l.label,b);h('small',null,l.show,b);
+    b.addEventListener('click',function(){openPlaceLink(l);});
+  });
+  if(gm){var wb=h('button','adv-link',null,D.moreG);wb.type='button';wb.setAttribute('data-link','wp');h('b',null,'Save as waypoint',wb);h('small',null,'for the Trail screen',wb);wb.addEventListener('click',function(){saveWaypoint();});}
+  D.moreT.textContent=ui.plinkFor===it.id&&ui.plink?ui.plink:
+    (links.length?(mv?'Links open when parked. ':'')+'From this place\u2019s own OpenStreetMap tags; nothing is looked up or guessed. They open in the browser and need a connection.':
+     it.bl?'The bucket list stores no website or phone number for this place.':'OpenStreetMap has no website, Wikipedia page or phone number for this place.');
+}
+function openPlaceLink(l){
+  if(st().moving){note('Links open when parked.','info','Parked only');return;}
+  try{window.open(l.url,'_blank','noopener');}catch(e){}
+  ui.plink=l.label+': '+l.show;ui.plinkFor=ui.sel?ui.sel.id:null;
+  if(ui.sel)drawMore(ui.sel);
+}
+function doGmaps(){
+  var it=ui.sel,ok=false;if(!it)return;
+  try{ok=RD.openInGoogleMaps({lat:it.lat,lon:it.lon,name:it.name})===true;}catch(e){ok=false;}
+  if(!ok)note('Google Maps could not be opened from here. The coordinates are on screen.','info','No Google Maps');
+}
+function drawOrg(){
+  var p=here(),g=gpsPos(),s=st(),k,tab=ui.orgTab,find=tab==='find',list,cur=origin.mode==='place'?origin.name:'';
+  O.sub.textContent='Now: '+originName(p,false)+' \u00b7 distances are measured from there';
+  setBtn(O.gps,g?'My position':'No GPS fix','nav');O.gps.disabled=!g;O.gps.classList.toggle('on',!!g&&origin.mode!=='place');
+  for(k in O.tb)if(Object.prototype.hasOwnProperty.call(O.tb,k))O.tb[k].classList.toggle('on',tab===k);
+  O.grid.style.display=find?'none':'';O.find.style.display=find?'':'none';
+  if(!find){
+    if(O.grid.getAttribute('data-t')!==tab){
+      O.grid.setAttribute('data-t',tab);clear(O.grid);
+      list=tab==='reg'?core.REG_SHORT.map(function(n,i){return core.regionCentre(i);}).filter(Boolean):core.townsOf(tab);
+      list.forEach(function(t){
+        var b=h('button','adv-regb adv-orgb',null,O.grid);b.type='button';b.setAttribute('data-n',t.name);
+        h('b',null,tab==='reg'?core.REG_SHORT[t.reg]:t.name,b);if(tab==='reg')h('small',null,'region',b);
+        b.addEventListener('click',function(){pickPlace(t);});
+      });
+    }
+    [].forEach.call(O.grid.children,function(b){b.classList.toggle('on',b.getAttribute('data-n')===cur);});
+    return;
+  }
+  O.inp.disabled=!!s.moving;O.go.disabled=!!s.moving||ui.geoBusy;
+  setBtn(O.go,ui.geoBusy?'Searching\u2026':'Search',null);
+  O.map.style.display=mapCentre()?'':'none';
+  clear(O.res);
+  (ui.geo||[]).forEach(function(t){
+    var b=h('button','adv-regb adv-geo',null,O.res);b.type='button';h('b',null,t.name,b);h('small',null,(t.kind?t.kind+' \u00b7 ':'')+t.sub,b);
+    b.addEventListener('click',function(){pickPlace(t);});
+  });
+  O.msg.textContent=s.moving?'Typing is locked while the truck moves. Pick a town or a region instead.':ui.geoBusy?'Asking the place search\u2026':ui.geoMsg?ui.geoMsg:
+    ui.geo&&ui.geo.length?'Tap the right one. Search: Photon by komoot \u00b7 '+ATTR:'Type a name and tap Search (one look-up per search, needs a connection). Search: Photon by komoot \u00b7 '+ATTR;
+}
+function drawWk(){
+  var p=here(),m=mph(),k,any=false,i;
+  W.sub.textContent='One place per interest, close together';
+  W.orgB.textContent=originName(p,true);W.org.classList.toggle('ask',!p);
+  for(i=0;i<W.rad.length;i++){var r=+W.rad[i].getAttribute('data-r');W.rad[i].classList.toggle('on',r===ui.wkR);W.rad[i].textContent=core.fmtRad(r,m);}
+  for(k in W.tb)if(Object.prototype.hasOwnProperty.call(W.tb,k)){W.tb[k].classList.toggle('on',!!ui.wk[k]);W.tb[k].setAttribute('aria-pressed',ui.wk[k]?'true':'false');if(ui.wk[k])any=true;}
+  W.go.disabled=!any;
+  W.txt.textContent=(!p?'Pick a place first: the list is built around it. ':'')+
+    'Picks the best-documented campground, hike or viewpoint, water and oddity within the radius, close to the camp. Live map data is used when there is a connection, otherwise a saved result or the offline pack; the built-in bucket list fills the gaps. Every pick says where it came from. Fees, closures and reservations are not checked: look them up under More, Official links.';
+}
+function drawOpt(){
+  var n=netNow(),p=here(),s=st();
+  Op.sub.textContent='Settings \u00b7 connection \u00b7 credits';
+  setBtn(Op.near,'Nearby while stopped: '+(ui.nearOff?'Off':'On'),'eye');Op.near.classList.toggle('on',!ui.nearOff);Op.near.setAttribute('aria-pressed',ui.nearOff?'false':'true');
+  setBtn(Op.test,net.probing?'Testing\u2026':'Test connection',null);Op.test.disabled=net.probing;
+  Op.netV.textContent=n.kind==='online'?'Online':n.kind==='offline'?'Offline: this device reports no connection':n.kind==='sandbox'?'Preview sandbox: the network is blocked here':n.kind==='unreach'?'No answer from the internet':'Not tested yet';
+  Op.netV.className='adv-netv adv-net-'+n.kind;
+  Op.netS.textContent=(net.okT?'Last answer '+ftime(net.okT)+' \u00b7 ':'')+'Map data server: '+(CFG.endpoints.length>1?(hostPref===0?'main first, backup second':'backup first, main second'):'your own')+' \u00b7 Searching around: '+originName(p,false)+(s.demo?' \u00b7 the dash itself is in demo (no GPS fix)':'');
+  Op.txt.textContent='Nearby while stopped: parked for two minutes with a GPS fix, the home screen offers what is within '+core.fmtRad(core.NEAR_KM,mph())+'. Credits: places '+ATTR+' (ODbL) through the Overpass API; bucket-list coordinates from Wikipedia; town coordinates from GeoNames; weather by Open-Meteo.com; place search by Photon (komoot).';
+}
+function testNet(){probe(true).then(function(){if(ui.view==='opt')drawOpt();});drawOpt();}
 function drawStamp(){
   var it=ui.sel,sm=it?core.stampOf(stamps,String(it.id)):null,s=st();
   if(!it||!sm){show(it?'det':'home');return;}
@@ -10790,12 +11798,13 @@ function drawPack(){
   var why={moving:'Paused: the truck is moving. Resume when parked.',busy:'Paused: the map data server is busy. Try again in a few minutes.',net:'Paused: no connection. Resume when you have signal.',big:'Paused: one area keeps timing out. Try again later.',user:'Paused.'};
   if(!stopFlag||!running)P.line.textContent=running?'Area '+Math.min(jb.total,jb.done+1)+' of '+jb.total+' \u00b7 '+pct+'%'+(ready?' \u00b7 the '+core.fmtDate(meta.date)+' pack stays in use until this finishes':''):resumable?(why[jb.paused]||'Paused.')+' '+jb.done+' of '+jb.total+' areas done.':ready?'Downloaded '+core.fmtDate(meta.date)+' '+new Date(meta.date).getFullYear()+' \u00b7 '+meta.count+' places'+(meta.v>=2?' \u00b7 searches work with no connection.':' \u00b7 older pack: update to add services and winter places.'):'';
   var t;
-  if(kvKind==='memory')t='This browser will not let the dash keep data here (private mode or the sandboxed preview), so an offline pack cannot be stored. The built-in bucket list still works'+(s.demo?'.':', and so do live searches.');
-  else if(s.demo)t='Demo mode: the network is blocked, so the pack cannot be downloaded here. The built-in bucket list still works.';
+  var nk=netNow().kind;
+  if(kvKind==='memory')t='This browser will not let the dash keep data here (private mode or the sandboxed preview), so an offline pack cannot be stored. The built-in bucket list still works'+(nk==='sandbox'?'.':', and so do live searches when there is a connection.');
+  else if(nk==='sandbox')t='Preview sandbox: the network is blocked here, so the pack cannot be downloaded. The built-in bucket list still works.';
   else t='Downloads every Adventure category for all of BC and Alberta from OpenStreetMap, now with truck services (fuel, water, dump stations, toilets, showers, propane, tires, laundry), ski areas and winter trails: 49 areas, one polite request at a time (more if a busy area has to be split). Est. 30 to 90 minutes and 40 to 120 MB of data, so use Wi-Fi or a good hotspot. Parked only; it resumes where it stopped.';
   P.txt.textContent=t;
   setBtn(P.go,resumable?'Resume':ready?'Update':'Download','pack');
-  P.go.disabled=running||kvKind!=='idb'||!!s.demo;
+  P.go.disabled=running||kvKind!=='idb'||nk==='sandbox';
   P.go.style.display=running?'none':'';
   P.pause.style.display=running?'':'none';
   P.del.disabled=running||kvKind!=='idb'||(!ready&&!resumable);
@@ -10821,15 +11830,15 @@ function drawLinks(){Lk.line.textContent=ui.link||'Rules, closures and bans chan
 
 /* ---------- actions ---------- */
 function setRadius(r){ui.radius=r;sset('advRadius',r);draw();}
-function runSearch(key,radius){
+function runSearch(key,radius,o){
   var p=here();
   if(!p){
-    /* no fix yet: the built-in places of that kind can still be listed, without distances */
-    var spec=core.specFor(key),bl=spec&&key!=='all'?core.BUCKET.filter(spec.test):[];
+    /* nothing to measure from: the built-in places of that kind can still be listed, without distances */
+    var bl=key!=='all'?core.BUCKET.filter(function(b){return core.bucketIs(b,key);}):[];
     remember(bl);
-    return Promise.resolve({items:bl.map(function(b){return withDist(b,null);}),source:bl.length?'bucket':'none',date:null,note:'No GPS position yet'+(bl.length?': built-in places only, no distances.':'. Results appear once the dash has a fix.'),nopos:true});
+    return Promise.resolve({items:bl.map(function(b){return withDist(b,null);}),nearest:[],source:bl.length?'bucket':'none',date:null,note:'No position and no place picked'+(bl.length?': built-in places only, no distances.':'. Pick a place to search around.'),nopos:true});
   }
-  return kvReady.then(function(){return core.search(searchEnv(),key,p,radius);}).then(function(r){remember(r.items);return r;},function(){return {items:[],source:'none',date:null,note:'The search failed.'};});
+  return kvReady.then(function(){return core.search(searchEnv(o),key,p,radius);}).then(function(r){remember(r.items);if(r.nearest)remember(r.nearest);return r;},function(){return {items:[],nearest:[],source:'none',date:null,note:'The search failed.'};});
 }
 /* filters, scope and sort applied to the loaded list */
 function derive(){
@@ -10847,17 +11856,34 @@ function derive(){
 }
 /* (re)load the base list for the current mode, key and scope */
 function reloadList(){
-  var seq=++ui.seq,p=here(),mode=ui.mode,rt;
-  ui.page=0;ui.routeNote='';
-  function done(r){if(seq!==ui.seq)return;ui.busy=false;ui.base=r;derive();if(ui.view==='flt')drawFlt();}
+  var seq=++ui.seq,p=here(),mode=ui.mode,rt,fin=false,force=ui.force;
+  ui.page=0;ui.routeNote='';ui.force=false;ui.cancel=null;clearTimeout(ui.watch);
+  function done(r){if(seq!==ui.seq||fin)return;fin=true;clearTimeout(ui.watch);ui.cancel=null;ui.busy=false;ui.base=r;derive();if(ui.view==='flt')drawFlt();}
   if(mode==='bucket'){ui.busy=false;remember(core.BUCKET);done({items:core.bucketFilter(ui.reg,ui.btype).map(function(b){return withDist(b,p);}),source:'bucket',date:null,note:p?'':'No position yet: distances are not shown.'});return;}
   if(mode==='wish'){ui.busy=false;done({items:favs.map(function(f){return withDist(f,p);}),source:'fav',date:null,note:''});return;}
   if(mode==='stamps'){ui.busy=false;done({items:stamps.slice().sort(function(a,b){return b.t-a.t;}).map(function(s){var o=known[s.id]||(s.bl?core.bucketByName(s.id.slice(3)):null)||{id:s.id,cat:s.cat,cat2:null,kind:s.kind,name:s.name,unnamed:false,lat:s.lat,lon:s.lon,tags:{}};o=withDist(o,p);o.t=s.t;o.stampT=s.t;o.note=s.note;return o;}),source:'log',date:null,note:''});return;}
   if(mode==='trips'){ui.busy=false;done({items:core.TRIPS.map(function(t){return core.tripInfo(t);}),source:'trip',date:null,note:''});return;}
   if(mode==='trip'){ui.busy=false;remember(core.BUCKET);done({items:ui.tripView?ui.tripView.stops.map(function(b,i){var o=withDist(b,p);o.leg=ui.tripView.legs[i];return o;}):[],source:'trip',date:null,note:''});return;}
-  ui.busy=true;ui.base=null;ui.items=[];if(ui.view==='list')drawList();
+  if(mode==='near'){ui.busy=false;var gp=gpsPos()||p;done({items:ui.near?ui.near.items.map(function(x){return withDist(x,gp);}):[],nearest:[],source:ui.near?ui.near.res.source:'none',date:ui.near?ui.near.res.date:null,note:''});return;}
+  ui.busy=true;ui.stage='start';ui.base=null;ui.items=[];if(ui.view==='list')drawList();
+  /* a search can never spin for ever: the look-up has its own limits, and this stops whatever is left */
+  ui.watch=setTimeout(function(){
+    if(seq!==ui.seq||!ui.busy)return;
+    var c=ui.cancel;
+    done({items:[],nearest:[],source:'none',date:null,note:'The search took too long and was stopped.'});
+    if(c){try{c();}catch(e){}}
+  },CFG.watchMs);
+  if(mode==='wk'){
+    if(!p){done({items:[],nearest:[],source:'wk',date:null,note:'No place picked.'});return;}
+    runSearch('wk',ui.wkR,{seq:seq,force:force}).then(function(r){
+      var plan=core.planWeekend(r.items,r.source,core.BUCKET,p,ui.wk,ui.wkR);
+      remember(plan.picks);
+      done({items:plan.picks,nearest:[],source:'wk',date:r.date,note:r.source==='bucket'||r.source==='none'?r.note:'',missing:plan.missing,found:r.source});
+    });
+    return;
+  }
   rt=ui.scope==='route'?navRoute():null;
-  if(rt&&p&&!st().demo){
+  if(rt&&p){
     /* along the route: the whole corridor from the pack when there is one, otherwise what a normal search around the truck finds */
     kvReady.then(function(){return kv.get('meta');}).then(function(mt){
       var spec=core.specFor(ui.key);
@@ -10865,14 +11891,54 @@ function reloadList(){
         return core.packAlong(kv,mt.gen,rt,CFG.corridorKm,p,spec.test).then(function(items){items.forEach(function(it){it.d=core.haversine(p,it);it.b=core.bearing(p,it);});remember(items);return {items:items,source:'pack',date:mt.date,note:'',alongDone:true};});
       }
       ui.routeNote='No offline pack: only '+core.fmtRad(100,mph())+' around the truck searched';
-      return runSearch(ui.key,100);
+      return runSearch(ui.key,100,{seq:seq,force:force});
     }).then(done,function(){done({items:[],source:'none',date:null,note:'The search failed.'});});
     return;
   }
-  runSearch(ui.key,effRadius()).then(done);
+  runSearch(ui.key,effRadius(),{seq:seq,force:force}).then(done);
 }
 function openList(mode,key){ui.mode=mode;ui.key=key||null;ui.msg='';ui.items=[];ui.base=null;ui.page=0;if(ui.scope==='route'&&!navRoute())ui.scope='r';show('list');reloadList();}
-function openCat(key){ui.listFrom=ui.view==='grp'?'grp':'home';ui.scope='r';openList('osm',key);}
+/* a search needs a point to search around: without a fix and without a picked place the picker comes first */
+function openCat(key,from){
+  var f=from||(ui.view==='grp'?'grp':'home');
+  if(!here()){openOrigin(f,function(){openCat(key,f);});return;}
+  ui.listFrom=f;ui.scope='r';openList('osm',key);
+}
+function openNear(){ui.listFrom='home';ui.scope='r';openList('near',null);}
+function buildWeekend(){
+  if(!here()){openOrigin('wk',function(){show('wk');});return;}
+  ui.listFrom='wk';ui.scope='r';openList('wk','wk');
+}
+/* ---------- search around ---------- */
+function openOrigin(from,after){ui.orgFrom=from||'home';ui.after=after||null;ui.geoMsg='';show('org');}
+function orgBack(){ui.after=null;var f=ui.orgFrom;if(f==='list'){show('list');return;}show(f==='grp'||f==='wk'?f:'home');}
+function afterPick(){
+  var a=ui.after,f=ui.orgFrom;ui.after=null;
+  if(a){a();return;}
+  if(f==='list'){show('list');reloadList();return;}
+  show(f==='grp'||f==='wk'?f:'home');
+}
+function pickPlace(t){setOrigin({mode:'place',name:String(t.name),lat:t.lat,lon:t.lon,t:Date.now()});afterPick();}
+function pickGps(){if(!gpsPos()){note('There is no GPS fix on this device.','info','No GPS fix');return;}setOrigin({mode:'gps'});afterPick();}
+function pickMap(){var c=mapCentre();if(!c){note('The map centre is not available right now.','info','No map');return;}pickPlace({name:'Map centre',lat:c.lat,lon:c.lon});}
+/* one geocoder request per submitted search; typing only when parked */
+function geoSearch(){
+  var q=String(O.inp.value||'').trim(),now=Date.now(),seq;
+  if(st().moving){note('Place search works when parked.','info','Parked only');return;}
+  if(ui.geoBusy)return;
+  if(q.length<2){ui.geoMsg='Type at least two letters of a town, lake or park name.';drawOrg();return;}
+  if(now-ui.geoT<CFG.photonGap){ui.geoMsg='One search at a time: wait a moment.';drawOrg();return;}
+  if(netNow().kind==='offline'){ui.geoMsg='Offline: the place search needs a connection. The town and region buttons work without one.';drawOrg();return;}
+  seq=++ui.geoSeq;ui.geoT=now;ui.geoBusy=true;ui.geo=null;ui.geoMsg='';drawOrg();
+  timedFetch(core.photonUrl(q,here()||CALGARY),{},CFG.photonMs).then(function(res){
+    if(seq!==ui.geoSeq)return;
+    ui.geoBusy=false;resMark(res);
+    if(res&&res.status===200&&res.json){ui.geo=core.parsePhoton(res.json,6);ui.geoMsg=ui.geo.length?'':'No place found for "'+q+'". Check the spelling or try a nearby town.';}
+    else ui.geoMsg=res&&res.timeout?'The place search did not answer in time. Try again, or pick a town or region.':res&&res.status?'The place search is busy right now (code '+res.status+'). Try again in a minute.':
+      netNow().kind==='sandbox'?'Preview sandbox: the network is blocked here, so names cannot be looked up. The town and region buttons still work.':'The place search could not be reached. The town and region buttons work without a connection.';
+    if(ui.view==='org')drawOrg();
+  });
+}
 function openGroup(id){ui.grp=id;show('grp');}
 function openBucket(keep){if(!keep){ui.listFrom='home';ui.scope='r';}openList('bucket',null);}
 function openWish(){ui.listFrom=ui.view==='log'?'log':'home';ui.scope='r';openList('wish',null);}
@@ -10882,12 +11948,13 @@ function openTrip(id){var t=core.tripById(id);if(!t)return;ui.tripView=core.trip
 function listBack(){
   var f=ui.listFrom;
   if(ui.mode==='trip'){openTrips();return;}
-  if(f==='grp')show('grp');else if(f==='log')show('log');else show('home');
+  if(f==='grp')show('grp');else if(f==='log')show('log');else if(f==='wk')show('wk');else show('home');
 }
 function listBtn1(){show('flt');}
 function listBtn2(){
   if(ui.mode==='bucket'){show('reg');return;}
   if(ui.mode==='trip'){tripGo();return;}
+  if(ui.mode==='wk'){show('wk');return;}
   var i=(RADII.indexOf(ui.radius)+1)%RADII.length;ui.radius=RADII[i];sset('advRadius',ui.radius);reloadList();
 }
 function openDetail(it,from,idx){ui.sel=it;ui.from=from;ui.detSrc=ui.base;ui.tab='info';if(from==='trip')ui.tripIdx=idx;remember([it]);show('det');}
@@ -10896,13 +11963,13 @@ function pushSeen(id){seen=seen.filter(function(x){return x!==id;});seen.push(id
 var DULL={guidepost:1,tmap:1,tackle:1,slipway:1,picnic:1};
 function surprise(){
   var seq=++ui.seq,s=st(),p=here(),m=mph();
-  if(!p){ui.msg='Waiting for a GPS position';show('home');return;}
+  if(!p){openOrigin('home',function(){surprise();});return;}
   ui.msg='Finding somewhere good\u2026';show('home');
   kvReady.then(function(){
     var packOk=meta&&meta.ready,r=ui.radius,capped=false;
     /* without the pack, a live all-category search is kept to 25 km so one request stays small */
-    if(!packOk&&!s.demo&&s.online!==false&&r>25){r=25;capped=true;}
-    var env=searchEnv();if(packOk&&!s.demo)env.online=false;
+    if(!packOk&&netNow().can&&r>25){r=25;capped=true;}
+    var env=searchEnv({});if(packOk)env.online=false;
     return core.search(env,'all',p,r).then(function(res){
       if(seq!==ui.seq)return;
       var pool=res.items.filter(function(x){return !DULL[x.kind]&&x.cat!=='svc';}),ids={},i,far=false;
@@ -11023,8 +12090,8 @@ function startPack(){
   var s=st();
   if(running)return;
   if(s.moving){note('The offline pack can only be downloaded when parked.','info','Parked only');return;}
-  if(s.demo||kvKind!=='idb')return;
-  if(s.online===false){note('No connection. The pack needs Wi-Fi or a hotspot.','info','No connection');return;}
+  if(kvKind!=='idb')return;
+  if(netNow().kind==='offline'){note('No connection. The pack needs Wi-Fi or a hotspot.','info','No connection');return;}
   running=true;stopFlag=false;
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(function(){},function(){});}catch(e){}
   var env={kv:kv,cfg:{pauseMs:CFG.pauseMs,backoffMs:CFG.backoffMs,maxTries:CFG.maxTries,endpoints:CFG.packEndpoints.length,serverTimeout:CFG.serverTimeout,maxsize:CFG.maxsize},
@@ -11054,6 +12121,25 @@ function nearCheck(s){
   else note('You are at "'+c.name+'". Open it in Adventure to stamp it.','info','Stamp?');
 }
 
+/* "Nearby while stopped": parked for two minutes with a real fix, look once for what is within 5 km and offer it on the home screen.
+   Saved data and the pack are used first; a live look-up is made at most once every 20 minutes. Never while moving, never without a fix. */
+function parkTick(s,now){
+  var mv=!s||s.moving||(typeof s.speedKmh==='number'&&s.speedKmh>3),g,mine,env;
+  if(mv){parkedSince=0;if(ui.near){ui.near=null;lastSig='';}return;}
+  if(!parkedSince)parkedSince=now;
+  if(nearFor===parkedSince)return;
+  g=gpsPos();
+  if(!core.nearbyDue(parkedSince,now,!!g,ui.nearOff))return;
+  nearFor=mine=parkedSince;
+  env=searchEnv({});
+  if(env.online&&now-nearLiveT>CFG.nearLiveGap)nearLiveT=now;else env.online=false;
+  kvReady.then(function(){return core.search(env,'all',g,core.NEAR_KM);}).then(function(r){
+    if(parkedSince!==mine)return;
+    var items=core.nearbyWorth(r.items,g,core.NEAR_KM);
+    remember(items);ui.near={n:items.length,items:items,res:r,t:Date.now()};lastSig='';
+  },function(){});
+}
+
 /* ---------- voice assistant ---------- */
 function poolAll(){
   var pool=[],k;
@@ -11067,12 +12153,18 @@ function toolFind(inp){
   if(!key)return 'Unknown category. Use one of: '+core.FIND_IDS.join(', ')+'.';
   if(isNaN(r))r=ui.radius;r=Math.max(1,Math.min(100,r));
   var lab=core.findLabel(key).toLowerCase();
-  return runSearch(key,r).then(function(res){
-    var n=res.items.length,any=res.source==='sample'||(res.source==='bucket'&&st().demo),where=res.nopos?' in the built-in bucket list (no GPS position yet, so no distances)':any?' in the built-in bucket list (demo position, any distance)':' within '+core.fmtRad(r,m),out;
-    if(!n)return 'No '+lab+where+' ('+srcLabel(res)+'). '+(res.note||'');
-    out=n+' '+lab+' result'+(n===1?'':'s')+where+', straight-line distances. Source: '+srcLabel(res)+'. Nearest: '+res.items.slice(0,5).map(function(it,i){var fl=it.bl?'':core.factLine(it,2,m);return (i+1)+') '+core.describe(it,m)+(fl?' ('+fl+')':'');}).join('; ')+'.';
+  var p0=here();
+  if(!p0)return 'There is no GPS fix and no place has been picked to search around. Ask the driver to pick one in Adventure (Search around), or use bucket_list_nearby with a region name.';
+  return runSearch(key,r,{}).then(function(res){
+    var n=res.items.length,where=' within '+core.fmtRad(r,m)+' '+core.ofText(p0),out;
+    if(!n){
+      out='No '+lab+where+' ('+srcLabel(res)+'). '+(res.note||'');
+      if(res.nearest&&res.nearest.length)out+=' Nearest in the built-in bucket list, outside that radius: '+res.nearest.map(function(it){return core.describe(it,m);}).join('; ')+'.';
+      return out;
+    }
+    out=n+' '+lab+' result'+(n===1?'':'s')+where+', straight-line distances '+core.fromText(p0)+'. Source: '+srcLabel(res)+'. Nearest: '+res.items.slice(0,5).map(function(it,i){var fl=it.bl?'':core.factLine(it,2,m);return (i+1)+') '+core.describe(it,m)+(fl?' ('+fl+')':'');}).join('; ')+'.';
     if(fishyKey(key))out+=' '+FISH_SHORT;
-    if(res.source==='bucket'&&!st().demo)out+=' Only the built-in bucket list was available.';
+    if(res.source==='bucket')out+=' Only the built-in bucket list was available.';
     return out;
   });
 }
@@ -11101,7 +12193,7 @@ function toolBucket(inp){
   if(!isNaN(r)&&p)items=items.filter(function(x){return x.d<=r*1000;});
   if(p)items.sort(function(a,b){return a.d-b.d;});
   if(!items.length)return 'No bucket-list place matches'+(!isNaN(r)?' within '+core.fmtRad(Math.round(r),m):'')+'. The list has '+core.BUCKET.length+' places across Alberta and BC.';
-  return items.length+' bucket-list place'+(items.length===1?'':'s')+(reg>=0?' in '+core.REGIONS[reg]:'')+(!isNaN(r)?' within '+core.fmtRad(Math.round(r),m):'')+(st().demo?' (demo position)':'')+'. Nearest: '+items.slice(0,5).map(function(it,k){return (k+1)+') '+core.describe(it,m)+(it.d!=null?', '+core.driveText(it.d)+' drive':'')+': '+it.line;}).join(' ')+' Distances are straight-line; drive times are rough estimates.';
+  return items.length+' bucket-list place'+(items.length===1?'':'s')+(reg>=0?' in '+core.REGIONS[reg]:'')+(!isNaN(r)?' within '+core.fmtRad(Math.round(r),m):'')+(p?', measured '+core.fromText(p):'')+'. Nearest: '+items.slice(0,5).map(function(it,k){return (k+1)+') '+core.describe(it,m)+(it.d!=null?', '+core.driveText(it.d)+' drive':'')+': '+it.line;}).join(' ')+' Distances are straight-line; drive times are rough estimates.';
 }
 function namedPlace(inp){var name=String((inp&&inp.name)||'').trim();return name?core.findByName(poolAll(),name):null;}
 function toolWish(inp){
@@ -11132,6 +12224,8 @@ function liveData(){
   var o={adventure:{
     nearest_saved_places:near.slice(0,3).map(function(it){return {name:it.name,type:core.kindLabel(it).toLowerCase(),distance:it.d!=null?core.fmtDist(it.d,m):null,direction:it.d!=null?core.compassName(it.b):null};}),
     saved_places:favs.length,logbook_stamps:stamps.length,
+    searching_around:p?(p.src==='gps'?'the truck':p.src==='last'?'the last known fix':p.name):'nothing picked and no GPS fix',
+    nearby_while_stopped:ui.near&&ui.near.n?ui.near.n+' places within '+core.fmtRad(core.NEAR_KM,m)+' of the truck':null,
     offline_pack:meta&&meta.ready?'ready, downloaded '+core.fmtDate(meta.date):running?'downloading':'not downloaded'
   }};
   if(ui.trip){var t=core.tripById(ui.trip.id);if(t)o.adventure.trip={name:t.name,next_stop:t.stops[ui.trip.i]||null};}
@@ -11141,28 +12235,36 @@ function liveData(){
 /* ---------- module registration ---------- */
 function sig(s){
   var p=s&&s.pos;
-  return [ui.view,s&&s.units,s&&s.online,s&&s.moving,s&&s.demo,p?Math.round(p.lat*2000)+','+Math.round(p.lon*1300):'-',Math.floor(Date.now()/60000),kvKind,running?1:0].join('|');
+  return [ui.view,s&&s.units,s&&s.online,s&&s.moving,s&&s.demo,p?Math.round(p.lat*2000)+','+Math.round(p.lon*1300):'-',Math.floor(Date.now()/60000),kvKind,running?1:0,
+    origin.mode==='place'?origin.name+origin.lat:'g',netNow().kind,ui.near?ui.near.n:0,net.probing?1:0,typeof RD.openInGoogleMaps].join('|');
 }
 var mod={id:'adv',
   tick:function(s){
     var now=Date.now();
-    if(s&&s.pos&&!s.demo&&now-lastPosSave>60000){lastPosSave=now;sset('advLastPos',{lat:s.pos.lat,lon:s.pos.lon,t:now});}
+    if(s&&s.pos&&!s.demo&&now-lastPosSave>60000){lastPosSave=now;lastPos={lat:s.pos.lat,lon:s.pos.lon,t:now};sset('advLastPos',lastPos);}
     if(now-lastNear>CFG.nearMs){lastNear=now;nearCheck(s);}
+    parkTick(s,now);
     if(RD.curApp&&RD.curApp()!=='adv')return;
+    /* the connection check: only while Adventure is open, only when the answer is not known, at most once a minute */
+    if(!net.probing&&now-net.probeT>CFG.probeGap){var nn=netNow();if(nn.can&&nn.kind!=='online')probe(false);}
     /* redraw only when something that is on screen can have changed */
     var g=sig(s);if(g===lastSig)return;lastSig=g;
     if(ui.view==='list'&&!ui.busy&&ui.base){
-      var p=here();if(p&&ui.mode!=='trips')(ui.base.items||[]).forEach(function(it){it.d=core.haversine(p,it);it.b=core.bearing(p,it);});
+      var p=ui.mode==='near'?gpsPos():here();if(p&&ui.mode!=='trips')(ui.base.items||[]).forEach(function(it){it.d=core.haversine(p,it);it.b=core.bearing(p,it);});
       if(ui.mode==='trips')drawList();else derive();
     }else if(ui.view==='det')drawDet();
     else if(ui.view==='home')drawHome();
     else if(ui.view==='flt')drawFlt();
     else if(ui.view==='stamp')drawStamp();
     else if(ui.view==='pack'&&!running)drawPack();
+    else if(ui.view==='org')drawOrg();
+    else if(ui.view==='pic')drawPic();
+    else if(ui.view==='wk')drawWk();
+    else if(ui.view==='opt')drawOpt();
   },
-  open:function(id){if(id==='adv'){favs=core.cleanWish(sget('advFavs',favs));stamps=core.cleanStamps(sget('advStamps',stamps));setTimeout(draw,0);}},
+  open:function(id){if(id==='adv'){favs=core.cleanWish(sget('advFavs',favs));stamps=core.cleanStamps(sget('advStamps',stamps));setTimeout(draw,0);if(netNow().kind!=='online')probe(false);}},
   tools:[
-    {def:{name:'find_nearby',description:'Find outdoor places and truck services near the truck from OpenStreetMap (live, or the offline BC and Alberta pack; in demo or with no data, the built-in bucket list). Broad categories: fish, trail, camp, view, water, hist, ohv, svc (services), snow (winter). Narrow ones: fishing, launch (boat launches), lakes, swim, falls, hot (hot springs), hikes, viewpt, peak, glacier, hide, tracks (4x4), campground, bcamp, picnic, historic, ghost (ghost towns and mines), cave, ski, nordic, dark (stargazing), fuel, h2o (drinking water), dump, toilets, shower, propane, tire, laundry. Distances are straight-line. Never states fishing rules.',input_schema:{type:'object',properties:{category:{type:'string','enum':core.FIND_IDS,description:'One of the category ids in the description'},radius_km:{type:'number',description:'Search radius in km, 1 to 100. Default: the radius chosen on screen.'}},required:['category']}},run:toolFind},
+    {def:{name:'find_nearby',description:'Find outdoor places and truck services near the truck from OpenStreetMap (live, or the offline BC and Alberta pack; with no connection and no saved data, the built-in bucket list). Distances are measured from the place chosen under Search around: the truck by default, or a picked town or region. Broad categories: fish, trail, camp, view, water, hist, ohv, svc (services), snow (winter). Narrow ones: fishing, launch (boat launches), lakes, swim, falls, hot (hot springs), hikes, viewpt, peak, glacier, hide, tracks (4x4), campground, bcamp, picnic, historic, ghost (ghost towns and mines), cave, ski, nordic, dark (stargazing), fuel, h2o (drinking water), dump, toilets, shower, propane, tire, laundry. Distances are straight-line. Never states fishing rules.',input_schema:{type:'object',properties:{category:{type:'string','enum':core.FIND_IDS,description:'One of the category ids in the description'},radius_km:{type:'number',description:'Search radius in km, 1 to 100. Default: the radius chosen on screen.'}},required:['category']}},run:toolFind},
     {def:{name:'adventure_details',description:'Details the data has for one named place from the recent Adventure results, the wishlist, the built-in bucket list or the offline pack: type, distance and direction, facts such as fee, water, toilets, elevation, season, and coordinates.',input_schema:{type:'object',properties:{name:{type:'string'}},required:['name']}},run:toolDetails},
     {def:{name:'bucket_list_nearby',description:'The built-in bucket list of notable real places in Alberta and BC (works with no signal): nearest first, optionally limited by radius, type (fall, hot, lake, peak, park, hist, odd, ski, dark, camp) or region name. Drive times are rough estimates.',input_schema:{type:'object',properties:{radius_km:{type:'number'},type:{type:'string','enum':core.BTYPES.map(function(b){return b.id;}).filter(Boolean)},region:{type:'string',description:'Part of a region name, e.g. Kananaskis, Jasper, Okanagan, Vancouver Island'}}}},run:toolBucket},
     {def:{name:'add_to_wishlist',description:'Put a named place (from the bucket list or recent Adventure results) on the Adventure wishlist.',input_schema:{type:'object',properties:{name:{type:'string'}},required:['name']}},run:toolWish},
@@ -11173,9 +12275,13 @@ var mod={id:'adv',
 };
 if(!Array.isArray(RD.mods))RD.mods=[];
 RD.mods.push(mod);
-window.RDAdv={core:core,cfg:CFG,_state:function(){return {ui:ui,meta:meta,job:job,running:running,kv:kvKind,favs:favs,stamps:stamps,seen:seen};},_openCat:openCat,_startPack:startPack,_draws:function(){return lastSig;}};
+window.RDAdv={core:core,cfg:CFG,_state:function(){return {ui:ui,meta:meta,job:job,running:running,kv:kvKind,favs:favs,stamps:stamps,seen:seen,net:net,netNow:netNow(),origin:origin,here:here(),sandbox:SANDBOX,host:hostPref,parkedSince:parkedSince};},_probe:probe,_setParked:function(ms){parkedSince=ms;nearFor=0;},_openCat:openCat,_startPack:startPack,_draws:function(){return lastSig;}};
 show('home');
-if(typeof window.addEventListener==='function')window.addEventListener('resize',function(){setTimeout(draw,50);});
+if(typeof window.addEventListener==='function'){
+  window.addEventListener('resize',function(){setTimeout(draw,50);});
+  window.addEventListener('online',function(){lastSig='';if(RD.curApp&&RD.curApp()==='adv')probe(true);});
+  window.addEventListener('offline',function(){lastSig='';});
+}
 })();
 
 }catch(e){try{window.RD_MOD_FAIL=(window.RD_MOD_FAIL||[]).concat(["adv"]);console.error("Ridgeline Dash module adv did not load:",e);}catch(x){}}
