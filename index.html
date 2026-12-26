@@ -1682,7 +1682,7 @@ body.moving .adv-spin{animation:none}
         </div>
         <div class="tabp" data-p="b">
           <div class="setg" id="abGrid">
-            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-26 19:15 UTC</div></div>
+            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-26 19:30 UTC</div></div>
             <div class="tile"><div class="lab">Offline copy</div><div class="val" id="abSw">–</div><div class="sub" id="abSwS"></div></div>
             <button class="btn pri" id="btnWel">Run setup</button>
             <button class="btn" id="btnUpd">Check update</button>
@@ -4287,7 +4287,7 @@ $('btnErase').onclick=function(){
    part3d.js: launch pieces (still inside the core's one IIFE): theme gallery, diagnostics list, Status page,
    Welcome flow, install help, update prompt, ?app= shortcuts.
    ==================================================================================================================== */
-var RD_VERSION='3.5.0',RD_BUILD='2026-12-26 19:15 UTC';
+var RD_VERSION='3.5.0',RD_BUILD='2026-12-26 19:30 UTC';
 var isTopWin=false;try{isTopWin=window.top===window;}catch(e){}
 /* navigator.serviceWorker throws inside a sandboxed frame (the preview), so it is only ever read through this */
 function swc(){try{return navigator.serviceWorker||null;}catch(e){return null;}}
@@ -7388,7 +7388,7 @@ function isNight(st){
 }
 function isLite(){return set.engine==='2d'||(set.engine==='auto'&&(GL.weak||GL.autoLite));}
 function mapInputs(st){
-  return {gKey:!!gkey,gAuthFail:G.auth==='fail',gErr:G.err,gLibFail:G.lib==='fail',gKeyChanged:!!(G.loadedKey&&G.loadedKey!==gkey),engine:set.engine==='auto'?'3d':set.engine,offline:set.offline,online:netOk(st),haveOffline:!!(off.file&&!off.bad&&(!offMeta||offMeta.schemaOk!==false)),
+  return {gKey:!!gkey,gAuthFail:G.auth==='fail',gErr:G.err,gLibFail:G.lib==='fail',gKeyChanged:!!(G.loadedKey&&G.loadedKey!==gkey),engine:(set.sat&&set.engine!=='google')?'classic':(set.engine==='auto'?'3d':set.engine),offline:set.offline,online:netOk(st),haveOffline:!!(off.file&&!off.bad&&(!offMeta||offMeta.schemaOk!==false)),
     tilesFailing:GL.tilesFailing,styleFail:GL.styleFail>0,webgl:webglOk(),lib:libs.ml!=='fail',glBroken:GL.broken};
 }
 function buildStyle(source,night,lite){
