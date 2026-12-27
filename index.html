@@ -1059,6 +1059,34 @@ body.app #nvSatCtl,body.night #nvSatCtl{display:none!important}
 .nv-more{display:flex;gap:8px;flex-wrap:wrap}
 .nv-more .nv-half{flex:1 1 220px;width:auto}
 
+/* ---- demo drive: control strip on the map (hazard stripes: it can never be read as real navigation) and the picker ---- */
+.nv-dd{display:flex;flex-direction:column;gap:4px;max-width:100%;padding:4px 8px 6px 10px;border-radius:16px;border:2px solid var(--warn,#f5b83d);color:var(--text,#f4f5f6);
+  background:repeating-linear-gradient(135deg,rgba(245,184,61,.22) 0 14px,transparent 14px 28px),var(--panel,#17191c);box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.nv-ddlab{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;line-height:1.15}
+.nv-ddt{font-size:18px;font-weight:800;letter-spacing:.06em;color:var(--warn,#f5b83d);white-space:nowrap}
+.nv-dds{font-size:18px;font-weight:600}
+.nv-ddrow{display:flex;flex-wrap:wrap;gap:6px}
+.nv-dd .nv-bb{flex:0 0 auto}
+.nv-ddr{padding:0 6px}
+.nv-ddr.on{background:var(--warn,#f5b83d);border-color:var(--warn,#f5b83d);color:#111}
+.nv-dd .nv-bb:disabled{opacity:.45}
+.nv-demo{display:flex;flex-direction:column;gap:10px}
+.nv-ddgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nv-ddgrid .nv-btn{min-height:64px;min-width:0}
+@media (orientation:portrait),(max-width:720px){.nv-ddgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nv-ddcyc,.nv-ddeta{display:none}
+@media (orientation:portrait),(max-width:720px){
+  .nv-dd .nv-ddr{display:none}
+  .nv-dd .nv-ddcyc{display:block}
+  .nv-dd .nv-bb{padding:0 8px}
+  .nv-dds{display:none}
+  .nv-dds.nv-ddeta{display:inline}
+  /* a short map: the strip carries the DEMO label and the ETA, so the banner keeps only its main line */
+  .nv-ddon .nv-bot,.nv-ddon .nv-then,.nv-ddon .nv-stat,.nv-ddon .nv-lanes{display:none!important}
+  .nv-ddlab{flex:1 1 100%}
+  .nv-dd{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px}
+}
+
 /* ===== module: adv ===== */
 /* Ridgeline Dash 3 - Adventure module (round 3). Everything is scoped to #p-adv / .adv-*; colours come from the theme variables only. */
 #p-adv{padding:0;overflow:hidden}
@@ -1822,7 +1850,7 @@ body.moving .adv-spin{animation:none}
         </div>
         <div class="tabp" data-p="b">
           <div class="setg" id="abGrid">
-            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-26 19:49 UTC</div></div>
+            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-27 04:43 UTC</div></div>
             <div class="tile"><div class="lab">Offline copy</div><div class="val" id="abSw">–</div><div class="sub" id="abSwS"></div></div>
             <button class="btn pri" id="btnWel">Run setup</button>
             <button class="btn" id="btnUpd">Check update</button>
@@ -2389,7 +2417,7 @@ function coldTipText(tempC,night){
   if(typeof tempC!=='number'||!isFinite(tempC)||tempC>-5)return '';
   return (night?'Cold night ahead':'Cold out')+' ('+Math.round(tempC)+'°C): leave the heater on defrost + high before you shut off.';
 }
-if(typeof module!=='undefined'&&module.exports){module.exports={frameSize:frameSize,imageBlock:imageBlock,toolResultBlock:toolResultBlock,dropOldImages:dropOldImages,hasImage:hasImage,camToolDefs:camToolDefs,coldTipText:coldTipText,FRAME_GONE:FRAME_GONE,haversine:haversine,bearing:bearing,compassName:compassName,angDiff:angDiff,sunTimes:sunTimes,nightLevel:nightLevel,fmtDur:fmtDur,fmtTime:fmtTime,fmtDist:fmtDist,clip:clip,
+if(typeof module!=='undefined'&&module.exports){module.exports={frameSize:frameSize,imageBlock:imageBlock,toolResultBlock:toolResultBlock,dropOldImages:dropOldImages,hasImage:hasImage,camToolDefs:camToolDefs,coldTipText:coldTipText,FRAME_GONE:FRAME_GONE,haversine:haversine,bearing:bearing,compassName:compassName,angDiff:angDiff,sunTimes:sunTimes,nightLevel:nightLevel,fmtDur:fmtDur,fmtTime:fmtTime,fmtDist:fmtDist,clip:clip,ddPlan:ddPlan,ddStep:ddStep,ddAt:ddAt,ddTarget:ddTarget,ddBendKmh:ddBendKmh,
   obdBytes:obdBytes,PID:PID,obdSupport:obdSupport,parseDtc:parseDtc,fuelRate:fuelRate,airFlowSD:airFlowSD,parseMax:parseMax,
   roadQuery:roadQuery,nearestOnWay:nearestOnWay,parseMaxVal:parseMaxVal,parseMaxspeed:parseMaxspeed,roadBadges:roadBadges,pickRoad:pickRoad,
   fuelSeries:fuelSeries,tiltFrom:tiltFrom,lifePct:lifePct,gpxString:gpxString,newData:newData,fixData:fixData,
@@ -2764,7 +2792,11 @@ function onPos(p){
   var c=p.coords,rx=Date.now(),now=p.timestamp>0?p.timestamp:rx,cur={lat:c.latitude,lon:c.longitude,t:now,rx:rx,acc:c.accuracy||0,alt:typeof c.altitude==='number'&&!isNaN(c.altitude)?c.altitude:null};
   if(typeof cur.lat!=='number'||typeof cur.lon!=='number'||isNaN(cur.lat)||isNaN(cur.lon))return;
   gpsOk=true;gpsErr=false;gpsMsg='GPS ok';everFix=true;
-  if(demo&&S.demo!=='on')demoOff();
+  if(demoForce){                                  /* a trip preview is running over real GPS: it ends the moment the truck really moves */
+    if(!demoForceFrom)demoForceFrom=cur;
+    if((typeof c.speed==='number'&&c.speed>=2.2)||(cur.acc<50&&haversine(demoForceFrom,cur)>60)){demoPreview(false);banner('The truck is moving, so the trip preview has ended. Real GPS is back.','info','Preview ended');}
+  }
+  if(demo&&!demoWanted())demoOff();
   if(demo)return;
   /* receipt time (rx) decides staleness; the fix's own timestamp is only used for fix-to-fix differences */
   var v=null,dop=typeof c.speed==='number'&&!isNaN(c.speed)&&c.speed>=0,gap=!prevFix||rx-prevFix.rx>3000,still=false;
@@ -2868,6 +2900,7 @@ function demoOn(){
 }
 function demoOff(){
   if(!demo)return;demo=false;
+  ddHold=0;if(dd)ddEnd('off');
   if(realD){D=realD;realD=null;lastHistKm=D.hist.length?D.hist[D.hist.length-1][0]:-1;}
   if(realT){trailPts=realT.trailPts;gpx=realT.gpx;altProf=realT.altProf;startPos=realT.startPos;lastAltKm=realT.lastAltKm;wx=realT.wx;realT=null;}
   speedKmh=0;prevSpeed=0;rawKmh=0;heading=null;pos=null;lastFix=null;prevFix=null;pk={a:0,b:0,l:0,r:0};
@@ -2880,20 +2913,128 @@ function demoOff(){
   if(!obd.connected)for(var k in eng)eng[k]=null;
   if(curApp==='garage')drawGarage();
 }
+/* ---------- demo drive along a real route: the path follower (pure parts, exported for the tests) ----------
+   plan = {pts:[{lat,lon}], len:[m per segment], cum:[m], brg:[deg], spd:[km/h per segment], cap:[km/h at each vertex], total,
+           along, seg, kmh, head, done}. Nothing here touches the dash: demoStep() below feeds the result into the demo position. */
+function ddBendKmh(a){a=Math.abs(a);if(!(a>=12))return Infinity;if(a>=90)return 14;return 80-(a-12)*66/78;}
+function ddSegAt(d,along,from){var i=from||0;while(i>0&&d.cum[i]>along)i--;while(i<d.len.length-1&&d.cum[i+1]<=along)i++;return i;}
+function ddPlan(coords,speeds){
+  var pts=[],spd=[],i,p,q,v;
+  for(i=0;i<(coords?coords.length:0);i++){
+    p=coords[i];
+    if(!p||typeof p[0]!=='number'||typeof p[1]!=='number'||!isFinite(p[0])||!isFinite(p[1])||Math.abs(p[0])>90||Math.abs(p[1])>180)continue;
+    q={lat:p[0],lon:p[1]};
+    if(pts.length&&haversine(pts[pts.length-1],q)<0.5)continue;                 /* a repeated point makes no segment */
+    if(pts.length){v=speeds&&typeof speeds[i-1]==='number'&&speeds[i-1]>0?speeds[i-1]:50;spd.push(Math.max(8,Math.min(130,v)));}
+    pts.push(q);
+  }
+  if(pts.length<2)return null;
+  var d={pts:pts,len:[],cum:[0],brg:[],spd:spd,cap:[Infinity],total:0,along:0,seg:0,kmh:0,head:0,done:false};
+  for(i=0;i<pts.length-1;i++){d.len.push(haversine(pts[i],pts[i+1]));d.cum.push(d.cum[i]+d.len[i]);d.brg.push(bearing(pts[i],pts[i+1]));}
+  d.total=d.cum[d.cum.length-1];d.head=d.brg[0];
+  /* a bend is judged over 20 m either side of the corner, so a corner drawn as several short pieces still counts as one */
+  for(i=1;i<pts.length-1;i++)d.cap.push(ddBendKmh(angDiff(d.brg[ddSegAt(d,Math.min(d.total,d.cum[i]+20),i)],d.brg[ddSegAt(d,Math.max(0,d.cum[i]-20),i-1)])));
+  return d;
+}
+/* the speed to aim for now: the segment's own speed, less whatever is needed to make the bends, slower stretches and the end ahead */
+function ddTarget(d){
+  var A=2,v=d.spd[d.seg],i,dist,c;
+  v=Math.min(v,Math.max(5,Math.sqrt(2*A*Math.max(0,d.total-d.along))*3.6));
+  for(i=d.seg+1;i<d.len.length;i++){
+    dist=d.cum[i]-d.along;if(dist>280)break;
+    c=Math.min(d.cap[i],d.spd[i]);
+    if(c<v)v=Math.min(v,Math.sqrt(c*c/12.96+2*A*dist)*3.6);
+  }
+  return v;
+}
+function ddAt(d){
+  var i=d.seg,t=d.len[i]>0?Math.max(0,Math.min(1,(d.along-d.cum[i])/d.len[i])):0,a=d.pts[i],b=d.pts[i+1];
+  return {lat:a.lat+(b.lat-a.lat)*t,lon:a.lon+(b.lon-a.lon)*t,brg:d.brg[i]};
+}
+/* advance by dt simulated seconds (in steps of at most 0.25 s, so fast-forward stays on the same curve); returns the metres covered */
+function ddStep(d,dt){
+  var moved=0,n,h,k,m,left;
+  if(!(dt>0)||d.done)return 0;
+  n=Math.max(1,Math.ceil(dt/0.25));h=dt/n;
+  for(k=0;k<n&&!d.done;k++){
+    d.kmh+=Math.max(-9*h,Math.min(6*h,ddTarget(d)-d.kmh));if(d.kmh<0)d.kmh=0;
+    m=d.kmh/3.6*h;left=d.total-d.along;
+    if(m>=left||left<0.3){m=Math.max(0,left);d.along=d.total;d.kmh=0;d.done=true;}else d.along+=m;
+    moved+=m;
+    d.seg=ddSegAt(d,d.along,d.seg);
+    d.head=(d.head+angDiff(d.brg[d.seg],d.head)*Math.min(1,h*4)+360)%360;
+  }
+  return moved;
+}
+var dd=null,ddRate=1,ddPaused=false,ddHold=0,demoForce=false,demoForceFrom=null;
+function demoWanted(){return S.demo==='on'||demoForce;}
+function ddEnd(why){
+  var d=dd;if(!d)return;
+  dd=null;ddPaused=false;ddRate=1;kinReset();
+  if(why==='arrived')ddHold=Date.now()+20000;                                  /* parked at the destination for a moment, not straight off again */
+  if(d.onEnd){try{d.onEnd(why);}catch(e){}}
+}
+/* drive the demo truck along a line of [lat,lon] points. Only in demo mode: with a real position this does nothing. */
+function demoDrive(o){
+  if(!demo||!o)return false;
+  var p=ddPlan(o.coords,o.speeds);if(!p)return false;
+  if(dd)ddEnd('replaced');
+  p.loop=!!o.loop;p.onEnd=typeof o.onEnd==='function'?o.onEnd:null;
+  dd=p;ddPaused=false;ddHold=0;ddRate=[1,2,4,8].indexOf(+o.rate)>=0?+o.rate:1;
+  speedKmh=0;prevSpeed=0;rawKmh=0;kinReset();
+  /* the truck is put at the start of the line: the demo trail starts again there instead of drawing a jump across the map */
+  trailPts=[];gpx=[];altProf=[];trailReset=true;startPos=null;lastFix=null;prevFix=null;lastAltKm=-1;
+  demoPos={lat:p.pts[0].lat,lon:p.pts[0].lon};demoHead=p.brg[0];heading=demoHead;
+  var cur={lat:demoPos.lat,lon:demoPos.lon,t:Date.now(),rx:Date.now(),acc:5,alt:1045};
+  pos=cur;setPos(cur);
+  return true;
+}
+/* a trip preview while parked with real GPS: demo mode is forced on for the preview and handed back afterwards.
+   Not a setting (nothing is saved), and it ends by itself the moment the real fixes show the truck moving. */
+function demoPreview(on){
+  if(on){
+    if(demo)return true;
+    if(movingLock||speedKmh>=3)return false;
+    var rp=pos?{lat:pos.lat,lon:pos.lon}:null;
+    demoForce=true;demoForceFrom=null;
+    demoOn();
+    if(rp)demoPos=rp;
+    ddHold=Date.now()+600000;                                                    /* stand still until a trip is chosen */
+    speedKmh=0;rawKmh=0;
+    return true;
+  }
+  if(!demoForce)return false;
+  demoForce=false;demoForceFrom=null;
+  if(S.demo!=='on'){demoOff();loadedAt=Date.now();}
+  return true;
+}
 function demoStep(dt){
-  demoT+=dt;
-  var target=58+48*Math.sin(demoT/19)+16*Math.sin(demoT/5.3);
-  if(Math.floor(demoT/50)%4===3)target=0;
-  if(target<0)target=0;
-  speedKmh+=Math.max(-9*dt,Math.min(6*dt,target-speedKmh));
-  if(speedKmh<0.5)speedKmh=0;
-  rawKmh=speedKmh;spdAt=Date.now();
-  demoHead=(demoHead+dt*5*Math.sin(demoT/23)+360)%360;
-  var m=speedKmh/3.6*dt;
-  demoPos={lat:demoPos.lat+m*Math.cos(demoHead*RAD)/111320,lon:demoPos.lon+m*Math.sin(demoHead*RAD)/(111320*Math.cos(demoPos.lat*RAD))};
-  var cur={lat:demoPos.lat,lon:demoPos.lon,t:Date.now(),rx:Date.now(),acc:5,alt:1045+70*Math.sin(demoT/37)+18*Math.sin(demoT/9)};
+  var now=Date.now(),m=0;
+  if(dd){
+    var sdt=ddPaused?0:dt*ddRate;
+    demoT+=sdt;
+    m=ddStep(dd,sdt);
+    speedKmh=ddPaused?0:dd.kmh;
+    var q=ddAt(dd);demoPos={lat:q.lat,lon:q.lon};demoHead=dd.head;
+    if(ddRate>1||ddPaused)kinReset();                                            /* fast-forward and pause are not accelerations: no g-forces, no timers */
+  }else if(now<ddHold){
+    demoT+=dt;speedKmh=0;
+  }else{
+    demoT+=dt;
+    var target=58+48*Math.sin(demoT/19)+16*Math.sin(demoT/5.3);
+    if(Math.floor(demoT/50)%4===3)target=0;
+    if(target<0)target=0;
+    speedKmh+=Math.max(-9*dt,Math.min(6*dt,target-speedKmh));
+    if(speedKmh<0.5)speedKmh=0;
+    demoHead=(demoHead+dt*5*Math.sin(demoT/23)+360)%360;
+    m=speedKmh/3.6*dt;
+    demoPos={lat:demoPos.lat+m*Math.cos(demoHead*RAD)/111320,lon:demoPos.lon+m*Math.sin(demoHead*RAD)/(111320*Math.cos(demoPos.lat*RAD))};
+  }
+  rawKmh=speedKmh;spdAt=now;
+  var cur={lat:demoPos.lat,lon:demoPos.lon,t:now,rx:now,acc:5,alt:1045+70*Math.sin(demoT/37)+18*Math.sin(demoT/9)};
   pos=cur;
   if(m>0){addDistance(m);heading=demoHead;}
+  else if(dd)heading=demoHead;
   setPos(cur);
   if(!obd.connected){
     eng.rpm=speedKmh<1?760+20*Math.sin(demoT*3):900+speedKmh*24+60*Math.sin(demoT*2);
@@ -2901,7 +3042,11 @@ function demoStep(dt){
     eng.maf=3.2+speedKmh*0.24;eng.map=null;eng.fuel=62;eng.volt=14.1;eng.spd=Math.round(speedKmh);
   }
   if(!tilt.sensor){tilt.ok=true;tilt.p=6*Math.sin(demoT/11);tilt.r=4*Math.sin(demoT/7+1);}
-  limit.v=speedKmh>70?110:80;limit.est=false;limit.name='Sample Road';limit.road=null;
+  limit.v=speedKmh>70?110:80;limit.est=false;limit.name=dd?'Demo drive':'Sample Road';limit.road=null;
+  if(dd&&dd.done){
+    if(dd.loop){dd.along=0;dd.seg=0;dd.kmh=0;dd.head=dd.brg[0];dd.done=false;trailPts=[];gpx=[];trailReset=true;lastFix=null;}
+    else ddEnd('arrived');
+  }
 }
 
 /* ---------- weather and speed limit ---------- */
@@ -3120,7 +3265,7 @@ async function obdOpen(dev){
   if(!obd.tx)throw new Error('The adapter disconnected while starting. Try again.');
   obd.connected=true;obd.want=true;
   if(dev.id)store.set('obdId',dev.id);
-  if(demo&&S.demo!=='on')demoOff();
+  if(demo&&!demoWanted())demoOff();
   obdStatus('Connected to '+(dev.name||'adapter')+(obd.sup['10']?'.':obd.sup['0B']?'. Fuel use is estimated from manifold pressure.':'. This engine reports no air-flow data, so fuel use cannot be shown.'));
   txt('btnObd','Disconnect');
   obdLoop(obd.gen);
@@ -3863,7 +4008,7 @@ bind('sTank','tank','num',function(){if(!(S.tank>=10&&S.tank<=400)){S.tank=83;sa
 /* segmented settings (data-set="<key>" on the group, data-v on each button) and the theme swatches */
 var SEG_SET={
   units:function(){if(S.units!=='mph')S.units='kmh';drawTicks();if(curApp==='garage')drawGarage();},
-  demo:function(){if(['auto','on','off'].indexOf(S.demo)<0)S.demo='auto';demoStopped=false;if(S.demo==='on')demoOn();else{demoOff();loadedAt=Date.now();}},
+  demo:function(){if(['auto','on','off'].indexOf(S.demo)<0)S.demo='auto';demoStopped=false;demoForce=false;if(S.demo==='on')demoOn();else{demoOff();loadedAt=Date.now();}},
   dim:function(){if(['auto','on','off'].indexOf(S.dim)<0)S.dim='auto';applyDim(Date.now());},
   view:function(){if(S.view!=='dial')S.view='digital';S.viewBy='';applyView();}
 };
@@ -3950,6 +4095,7 @@ function pickHint(now){
 }
 /* the demo drive starts by itself only when there is no GPS; the first time it says so, in words, with the way out */
 function demoWhy(){
+  if(demoForce)return 'This is a trip preview you started: the drive and every number are made up, and real GPS is ignored until it ends.';
   var framed=false;try{framed=window.top!==window;}catch(e){framed=true;}
   if(framed||window.claude)return 'This preview has no GPS, so this is a demo drive: every number is made up.';
   if(gpsErr)return 'Location is blocked for this page, so this is a demo drive: every number is made up.';
@@ -3962,7 +4108,7 @@ function demoNote(){
 function demoInfo(){
   var how=gpsErr?' To use real GPS: tap the icon left of the address, open Permissions, allow Location, then reload the page.':' Real GPS takes over by itself as soon as it has a fix (it needs a view of the sky).';
   ask(demoWhy()+how+' Tap OK to stop the demo now.',function(){
-    demoStopped=true;if(S.demo==='on'){S.demo='auto';saveS();}
+    demoStopped=true;demoForce=false;if(S.demo==='on'){S.demo='auto';saveS();}
     demoOff();fillSettings();
   });
 }
@@ -4000,7 +4146,7 @@ function tick(){
     if(gapMs>600000){breakMs=0;breakWarned=false;}
   }
   /* the demo drive may only start by itself when there has never been a fix in this session */
-  if(S.demo==='on')demoOn();
+  if(demoWanted())demoOn();
   else if(S.demo==='auto'&&!demo&&!demoStopped&&!everFix&&!gpsOk&&!obd.connected&&now-loadedAt>(gpsErr?3000:25000)){demoOn();demoNote();}
   var stale=isStale(now);
   if(demo)demoStep(dt);
@@ -4252,6 +4398,12 @@ RD={
   state:rdState,
   mods:[],
   map:null,
+  /* demo drive along a real route (see CONTRACT.md, "Demo drive"): only ever moves the simulated truck */
+  demoDrive:demoDrive,demoDriveStop:function(){if(!dd)return false;ddEnd('stopped');return true;},
+  demoDriving:function(){return dd?{along:dd.along,total:dd.total,kmh:dd.kmh,rate:ddRate,paused:ddPaused}:null;},
+  demoRate:function(r){if(dd&&r!==undefined&&[1,2,4,8].indexOf(+r)>=0){ddRate=+r;kinReset();}return ddRate;},
+  demoPause:function(p){if(dd){ddPaused=p===undefined?!ddPaused:!!p;kinReset();}return ddPaused;},
+  demoPreview:demoPreview,demoPreviewing:function(){return demoForce;},
   isNight:function(){return dimShown>=0.15||S.view==='night';},themes:themeList,setTheme:setTheme,
   camp:campOn,askMotion:askMotion,setLevel:setLevel,          /* extras beyond the contract: camp screen, motion-sensor permission, zero the tilt */
   _cam:function(){return {open:!!(cam.stream&&cam.stream.active),sent:cam.sent,preview:cam.prev,found:cam.list.length};},
@@ -4427,7 +4579,7 @@ $('btnErase').onclick=function(){
    part3d.js: launch pieces (still inside the core's one IIFE): theme gallery, diagnostics list, Status page,
    Welcome flow, install help, update prompt, ?app= shortcuts.
    ==================================================================================================================== */
-var RD_VERSION='3.5.0',RD_BUILD='2026-12-26 19:49 UTC';
+var RD_VERSION='3.5.0',RD_BUILD='2026-12-27 04:43 UTC';
 var isTopWin=false;try{isTopWin=window.top===window;}catch(e){}
 /* navigator.serviceWorker throws inside a sandboxed frame (the preview), so it is only ever read through this */
 function swc(){try{return navigator.serviceWorker||null;}catch(e){return null;}}
@@ -5817,7 +5969,8 @@ function logic(st,dt){
     if(gradeV!=null){pitch=Math.atan(gradeV/100)/RAD;pitchSrc='gps';lvP=rawLevel(Math.abs(pitch),TILT.pitchTh);}else{pitch=null;pitchSrc='';lvP=0;}
   }
   /* tyres */
-  if(airStep(air,P.preset!=='road',kmh,now)){banner('Tyres are still aired down. Slow down, and re-inflate to 32 psi before pavement.',undefined,'Tyres aired down');say('Tyres are still aired down.');}
+  /* never in demo mode: the speed there is made up, so a real warning (banner and voice) about it would be false */
+  if(airStep(air,P.preset!=='road'&&!st.demo,kmh,now)){banner('Tyres are still aired down. Slow down, and re-inflate to 32 psi before pavement.',undefined,'Tyres aired down');say('Tyres are still aired down.');}
   /* slip hint and gear (OBD only) */
   gear=st.obd?estGear(e.rpm,e.spd!=null?e.spd:kmh):null;
   var wasSlip=slip.on;
@@ -5914,7 +6067,7 @@ function rDrive(st){
   put(D.vtmLab,slipping?'Wheel-slip hint \u00b7 OBD vs GPS, may lag':'VTM-4 Lock \u00b7 advice, not status');
   put(D.vtmTxt,slipping?'Wheels '+Math.round(e.spd)+' \u00b7 ground '+spd(kmh)+' \u2014 slipping?':kmh<30?'Can engage: under '+(mph?'18 mph':'30 km/h')+' in 1, 2 or R':'Drops out above '+(mph?'18 mph':'30 km/h'));
   var aired=P.preset!=='road';
-  cls(D.air,'tr-chip tr-airchip'+(aired?(kmh>60?' warn':' on'):''));
+  cls(D.air,'tr-chip tr-airchip'+(aired?(kmh>60&&!st.demo?' warn':' on'):''));
   put(D.airTxt,aired?'Aired down':'Road 32 psi');
 }
 function rFind(st){
@@ -6861,7 +7014,33 @@ var Core=(function(){
     return finishRoute({coords:c,steps:steps,dist:0,dur:190,summary:'sample',provider:'DEMO',demo:true});
   }
 
-  return {hav:hav,bearing:bearing,angDiff:angDiff,compass:compass,compassShort:compassShort,decodePolyline:decodePolyline,encodePolyline:encodePolyline,
+  /* speeds for a demo drive along a route: one km/h figure per line segment, from each step's own distance and time
+     (so a highway step drives like a highway and a side street like a side street), held between 15 and the cap */
+  function ddSpeeds(r,cap){
+    var n=r&&r.coords?r.coords.length-1:0,out=[],st=(r&&r.steps)||[],i,k;
+    cap=cap>0?cap:110;
+    for(i=0;i<n;i++)out.push(Math.min(cap,50));
+    for(k=0;k<st.length;k++){
+      var a=Math.max(0,Math.min(n,st[k].i0)),b=k+1<st.length?Math.max(a,Math.min(n,st[k+1].i0)):n;
+      var len=st[k].dist>0?st[k].dist:(r.cum[b]-r.cum[a]),dur=st[k].dur,v=(dur>0&&len>0)?len/dur*3.6:50;
+      v=Math.max(15,Math.min(cap,v));
+      for(i=a;i<b;i++)out[i]=v;
+    }
+    return out;
+  }
+  /* the demo trips offered from the picker (positions checked against published coordinates, Dec 2026; the router snaps each to the nearest road) */
+  var DD_PLACES=[{id:'cop',name:'Canada Olympic Park',lat:51.07972,lon:-114.21583,keys:['olympic','winsport','cop']},
+    {id:'yyc',name:'Calgary Airport (YYC)',lat:51.1215,lon:-114.00781,keys:['airport','yyc']},
+    {id:'canmore',name:'Canmore',lat:51.0835,lon:-115.3675,keys:['canmore']},
+    {id:'banff',name:'Banff',lat:51.17806,lon:-115.57194,keys:['banff']},
+    {id:'calgary',name:'Downtown Calgary',lat:51.0447,lon:-114.0719,keys:['downtown','calgary']}];
+  function ddFind(q){
+    q=String(q||'').toLowerCase();if(!q)return null;
+    for(var i=0;i<DD_PLACES.length;i++){for(var k=0;k<DD_PLACES[i].keys.length;k++){if(q.indexOf(DD_PLACES[i].keys[k])>=0)return DD_PLACES[i];}}
+    return null;
+  }
+
+  return {ddSpeeds:ddSpeeds,DD_PLACES:DD_PLACES,ddFind:ddFind,hav:hav,bearing:bearing,angDiff:angDiff,compass:compass,compassShort:compassShort,decodePolyline:decodePolyline,encodePolyline:encodePolyline,
     cumDist:cumDist,project:project,pointAt:pointAt,progress:progress,osrmLanes:osrmLanes,valhallaLanes:valhallaLanes,lanesUseful:lanesUseful,
     fromOsrm:fromOsrm,fromValhalla:fromValhalla,osrmUrl:osrmUrl,valhallaUrl:valhallaUrl,finishRoute:finishRoute,
     fmtDist:fmtDist,fmtDur:fmtDur,ordinal:ordinal,instruction:instruction,speakName:speakName,speakInstr:speakInstr,spoken:spoken,
@@ -7752,11 +7931,13 @@ function glFollow(st,dt){
     var lite=isLite(),pitch=(GL.pick&&GL.pick.pitch&&!lite)?(spd>4||nav.active?55:40):0;
     var z=Core.zoomForSpeed(spd,nav.active&&nav.pg?nav.pg.toTurn:undefined);
     if(Math.abs(z-camState.z)>0.25)camState.z=z;
-    var key=p.lat.toFixed(6)+','+p.lon.toFixed(6)+','+Math.round(camState.h)+','+camState.z+','+pitch+','+(set.north?1:0);
+    var key=p.lat.toFixed(6)+','+p.lon.toFixed(6)+','+Math.round(camState.h)+','+camState.z+','+pitch+','+(set.north?1:0)+(DD.on?',dd':'');
     if(key===GL.lastKey)return;
     GL.lastKey=key;
-    var hgt=GL.box.clientHeight||400;
-    var cam={center:[p.lon,p.lat],zoom:camState.z,bearing:set.north?0:camState.h,pitch:pitch,padding:{top:Math.round(hgt*(pitch?0.42:0.25)),bottom:0,left:0,right:0}};
+    var hgt=GL.box.clientHeight||400,pt=Math.round(hgt*(pitch?0.42:0.25)),pb=0;
+    /* a demo drive puts its control strip over the lower map: the truck is kept in the clear band above it */
+    if(DD.on&&B.dd){try{pb=Math.round(GL.box.getBoundingClientRect().bottom-B.dd.getBoundingClientRect().top);}catch(e){pb=0;}pb=Math.max(0,Math.min(pb,hgt-pt-70));}
+    var cam={center:[p.lon,p.lat],zoom:camState.z,bearing:set.north?0:camState.h,pitch:pitch,padding:{top:pt,bottom:pb,left:0,right:0}};
     var first=!GL.lastCam;GL.lastCam=Date.now();
     if(lite||first){m.jumpTo(cam);}
     else{cam.duration=1000;cam.easing=function(t){return t;};cam.essential=true;m.easeTo(cam);}
@@ -7891,7 +8072,7 @@ function fetchRoutes(a,b,o){
 }
 function cacheRoute(){
   try{
-    if(!nav.active||!nav.dest||(nav.route&&nav.route.demo)){RD.store.set('nav_route',null);return;}
+    if(!nav.active||!nav.dest||(nav.route&&(nav.route.demo||nav.route.dd))){RD.store.set('nav_route',null);return;}
     var c={v:1,t:Date.now(),dest:nav.dest,mode:nav.mode,why:nav.why,wantRoute:nav.wantRoute};
     if(nav.mode==='route'&&nav.route){c.route={poly:Core.encodePolyline(nav.route.coords,6),steps:nav.route.steps,dur:nav.route.dur,summary:nav.route.summary,provider:nav.route.provider};}
     RD.store.set('nav_route',c);
@@ -7952,6 +8133,7 @@ function startBeeline(dest,why,o){
 }
 function endNav(silent){
   var was=nav.active||nav.previewing;
+  if(DD.on||DD.preview)ddClean();
   nav.active=false;nav.mode='';nav.route=null;nav.routes=null;nav.previewing=false;nav.dest=null;nav.sim=null;nav.busy=false;nav.rerouting=false;nav.arrivedAt=0;nav.pending=null;
   resetGuide();
   RD.store.set('nav_route',null);
@@ -7997,7 +8179,7 @@ function reroute(st,now){
 }
 function arrive(st){
   /* the road ends but the place is further on (off-road): say so and point the way instead of claiming arrival */
-  if(nav.mode==='route'&&nav.gap&&nav.gap.m>80&&!(nav.route&&nav.route.demo)&&nav.dest){
+  if(nav.mode==='route'&&nav.gap&&nav.gap.m>80&&!(nav.route&&(nav.route.demo||nav.route.dd))&&nav.dest){
     var d0=nav.dest,g=nav.gap;
     say('The road route ends here. '+d0.name+' is about '+Core.fmtDist(g.m,units(st)).say+' to the '+Core.compass(g.brg)+', off the road.','alert');
     startBeeline(d0,'The road route ended; the place is off the road.',{chosen:true,quiet:true,keepRecent:true,stay:true});
@@ -8067,7 +8249,7 @@ function guide(st,dt){
   if(Core.arrived(pg.remain,spd,pr.off)){arrive(st);return;}
   var hdg=curHeading(st);
   var o=Core.offRoute(nav.offS,{off:pr.off,acc:p.acc,speedKmh:spd,now:now,align:(typeof hdg==='number'&&spd>=15)?Core.angDiff(hdg,pr.brg):undefined});
-  if(o.off&&!nav.sim){
+  if(o.off&&!nav.sim&&!nav.route.dd){
     if(!nav.rerouting){
       if(netOk(st)){if(o.reroute)reroute(st,now);else if(!nav.status)nav.status='Off route';}
       else{
@@ -8101,12 +8283,133 @@ function resumePending(){
   if(c.route)begin([c.route],0,{prefix:'Resuming. ',resume:true,keepRecent:true,stay:true});
   else{startBeeline(c.dest,c.why||'',{chosen:!c.wantRoute,keepRecent:true,stay:true});}
 }
-function startDemo(){
-  var st=ST(),p=curPos(st)||{lat:51.0447,lon:-114.0719};
-  var r=Core.demoRoute(p);
-  nav.dest={name:'Demo destination (sample)',lat:r.coords[r.coords.length-1][0],lon:r.coords[r.coords.length-1][1],kind:'demo'};
+/* the old built-in sample (kept as the fallback when no real route can be fetched): clearly labelled, not real roads */
+function startDemo(from){
+  var st=ST(),p=from||curPos(st)||{lat:51.0447,lon:-114.0719};
+  var r=Core.demoRoute(p),d={name:'Demo destination (sample)',lat:r.coords[r.coords.length-1][0],lon:r.coords[r.coords.length-1][1]};
+  if(st.demo&&typeof RD.demoDrive==='function'&&ddBegin(r,d,true))return;
+  nav.dest={name:d.name,lat:d.lat,lon:d.lon,kind:'demo'};
   nav.sim={along:0,kmh:50,pos:null,done:false};
   begin([r],0,{keepRecent:true,prefix:'Demo. '});
+}
+
+/* ---------- demo drive on real roads ----------
+   Only in demo mode. A real route is fetched from the usual routing services, normal guidance starts on it, and the core's
+   demo driver (RD.demoDrive) moves the simulated truck along the route's own line. Nothing here ever moves a real position. */
+var DD={on:false,sample:false,from:'cur',pick:false,busy:false,msg:'',dest:null,route:null,rate:1,paused:false,preview:false,ended:false};
+function ddStartPos(st){
+  var P0=Core.DD_PLACES,c=P0[4];
+  if(DD.from==='calgary')return {name:'Calgary',lat:c.lat,lon:c.lon};
+  if(DD.from==='banff')return {name:'Banff',lat:P0[3].lat,lon:P0[3].lon};
+  if(DD.from==='home'&&fav.home)return {name:'Home',lat:fav.home.lat,lon:fav.home.lon};
+  var p=st&&st.pos?st.pos:null;
+  return p?{name:'the demo truck',lat:p.lat,lon:p.lon}:{name:'Calgary',lat:c.lat,lon:c.lon};
+}
+function ddClean(){
+  var was=DD.on,pv=DD.preview;
+  DD.on=false;DD.busy=false;DD.paused=false;DD.route=null;DD.ended=false;DD.preview=false;DD.pick=false;
+  if(was){try{if(RD.demoDriveStop)RD.demoDriveStop();}catch(e){}}
+  if(pv){try{if(RD.demoPreview)RD.demoPreview(false);}catch(e){}}
+}
+/* the core tells us why its drive ended */
+function ddEnded(why){
+  if(why==='arrived'){DD.ended=true;return;}                 /* guidance says "arrived" by itself on its next tick */
+  if(why==='off'&&DD.on){                                     /* demo mode itself ended (real GPS arrived, or it was switched off) */
+    DD.on=false;DD.preview=false;
+    if(nav.active&&nav.route&&nav.route.dd)endNav(true);
+    note('Demo mode ended, so the demo drive stopped.','info','Demo drive ended');
+  }
+}
+function ddBegin(r,dest,sample){
+  var ok=false;
+  if(DD.on&&nav.active)nav.active=false;                      /* a restart: the old guidance is replaced quietly */
+  r.dd=true;
+  try{ok=RD.demoDrive({coords:r.coords,speeds:Core.ddSpeeds(r,110),rate:DD.rate,onEnd:ddEnded});}catch(e){ok=false;}
+  if(!ok){DD.on=false;return false;}
+  DD.on=true;DD.sample=!!sample;DD.route=r;DD.dest=dest;DD.paused=false;DD.ended=false;DD.pick=false;
+  nav.sim=null;
+  nav.dest={name:dest.name,detail:'',lat:dest.lat,lon:dest.lon,kind:'demo'};
+  begin([r],0,{keepRecent:true,prefix:sample?'Demo, on a sample route, not real roads. ':'Demo drive. '});
+  return true;
+}
+function ddSample(why,from){
+  var msg=why+' Playing the built-in sample instead: a sample route, not real roads.';
+  DD.msg=msg;P.view='main';
+  note(msg,'info','Sample route, not real roads');
+  startDemo(from);
+  return msg;
+}
+/* fetch a real route to dest and drive it. o.from = {lat,lon} to start somewhere other than the "Start from" choice */
+function ddGo(dest,o){
+  o=o||{};
+  var st=ST();
+  if(!dest||typeof dest.lat!=='number'||typeof dest.lon!=='number')return Promise.resolve('That place has no position.');
+  if(!st.demo)return Promise.resolve('The dash is on real GPS, not in demo mode, so no demo drive was started. While parked: Navigate, Map settings, More, Preview a trip.');
+  if(DD.busy||nav.busy)return Promise.resolve('A route is already being fetched.');
+  var a=o.from||ddStartPos(st);
+  if(Core.hav(a,dest)<300){DD.msg=dest.name+' is where the drive would start. Choose another place, or another start.';paintPane();return Promise.resolve(DD.msg);}
+  if(nav.active||nav.previewing||DD.on){var pv=DD.preview;DD.preview=false;endNav(true);DD.preview=pv;}
+  DD.msg='';DD.pick=false;P.view='main';
+  if(typeof RD.demoDrive!=='function'||!netOk(st))return Promise.resolve(ddSample(netOk(st)?'This dash version cannot drive a route.':'There is no connection, so a real route cannot be fetched.',a));
+  DD.busy=true;nav.busy=true;nav.sim=null;nav.status='Fetching a real route for the demo drive\u2026';paintAll();
+  return fetchRoutes(a,dest,{alternatives:false}).then(function(routes){
+    DD.busy=false;nav.busy=false;nav.status='';
+    if(!ST().demo){paintAll();return 'Demo mode ended before the route arrived, so no demo drive was started.';}
+    if(!ddBegin(routes[0],dest,false)){paintAll();return 'The demo drive could not be started.';}
+    return 'Demo drive started to '+dest.name+' on a real road route: '+Core.fmtDist(routes[0].dist,units(st)).say+', about '+Core.fmtDur(routes[0].dur).say+' at normal speed. The truck on the map is simulated.';
+  },function(){
+    DD.busy=false;nav.busy=false;nav.status='';
+    if(!ST().demo){paintAll();return 'Demo mode ended, so no demo drive was started.';}
+    return ddSample('The routing services could not be reached from here.',a);
+  });
+}
+function ddRate(r){DD.rate=r;try{if(RD.demoRate)RD.demoRate(r);}catch(e){}paintAll();}
+function ddPause(){try{DD.paused=!!RD.demoPause(!DD.paused);}catch(e){}paintAll();}
+function ddRestart(){if(DD.on&&DD.route&&DD.dest){nav.arrivedAt=0;ddBegin(DD.route,DD.dest,DD.sample);}}
+function ddOpenPicker(){
+  try{if(RD.curApp&&RD.curApp()!=='nav')RD.openApp('nav');}catch(e){}
+  P.view='demo';DD.pick=false;DD.msg='';
+  if(DD.from==='home'&&!fav.home)DD.from='cur';
+  paintPane();
+  try{var sc=P.root&&P.root.parentNode;while(sc&&sc.nodeType===1){if(sc.scrollTop)sc.scrollTop=0;sc=sc.parentNode;}}catch(e){}
+}
+function ddClosePicker(){P.view='main';DD.pick=false;if(DD.preview&&!DD.on&&!DD.busy)ddClean();paintPane();}
+/* parked with real GPS: offer to switch to demo mode for a preview, and switch back when it ends */
+function ddPreviewAsk(){
+  var st=ST();
+  if(st.demo){DD.from='cur';ddOpenPicker();return;}
+  if(st.moving||(st.speedKmh||0)>=3){note('Stop first: a trip preview is only for a parked truck.','info','Stop to preview');return;}
+  if(typeof RD.demoPreview!=='function'){note('This dash version has no trip preview.','info');return;}
+  try{RD.ask('Preview a trip? The dash switches to DEMO mode: real GPS is ignored and every number is made up until the preview ends, then it switches back. Your real trip data is kept as it is.',function(){
+    var ok=false;try{ok=RD.demoPreview(true);}catch(e){}
+    if(!ok){note('The preview was not started: the truck is moving.','info','Stop to preview');return;}
+    DD.preview=true;DD.from='cur';ddOpenPicker();
+  });}catch(e){}
+}
+function paintDemo(st,inDemo){
+  if(!P.demo)return;
+  clear(P.demo);show(P.demo,inDemo);
+  if(!inDemo)return;
+  var hd=el('div','nv-shead'),back=el('button','nv-btn nv-back','\u2039 Back');back.type='button';back.id='nvDdBack';back.onclick=ddClosePicker;
+  hd.appendChild(back);hd.appendChild(el('div','nv-big','Demo drive on real roads'));P.demo.appendChild(hd);
+  P.demo.appendChild(el('div','nv-sub',DD.msg||'A real route is fetched and the simulated truck drives it on the map. It is a demo: nothing shown is your position.'));
+  var opts=[['cur',DD.preview?'Here':'Demo truck'],['calgary','Calgary'],['banff','Banff']];if(fav.home)opts.push(['home','Home']);
+  var f=el('div','nv-field nv-ddfrom');f.appendChild(el('div','nv-fl','Start from'));
+  var sg=seg(opts,DD.from,function(v){DD.from=v;DD.msg='';paintPane();});sg.id='nvDdFrom';f.appendChild(sg);P.demo.appendChild(f);
+  var g=el('div','nv-ddgrid'),a=ddStartPos(st),PL=Core.DD_PLACES,n=0,i,u=units(st);
+  function add(label,sub,id,fn){var b=bigBtn(label,sub,'nv-ddb',fn);b.id=id;g.appendChild(b);n++;}
+  for(i=0;i<PL.length&&n<4;i++){(function(d){
+    var m=Core.hav(a,d);if(m<1500)return;
+    add(d.name,'about '+Core.fmtDist(m,u).text+' (straight line)','nvDd_'+d.id,function(){ddGo(d);});
+  })(PL[i]);}
+  if(fav.home&&fav.work)add('From Home to Work','your saved places','nvDd_hw',function(){ddGo({name:'Work',lat:fav.work.lat,lon:fav.work.lon},{from:{lat:fav.home.lat,lon:fav.home.lon}});});
+  else if(fav.home&&DD.from!=='home')add('To Home','your saved place','nvDd_home',function(){ddGo({name:'Home',lat:fav.home.lat,lon:fav.home.lon});});
+  else if(fav.work)add('To Work','your saved place','nvDd_work',function(){ddGo({name:'Work',lat:fav.work.lat,lon:fav.work.lon});});
+  add('Pick any place','search for it','nvDd_pick',function(){
+    DD.pick=true;P.view='main';geo.res=null;geo.msg='Search for a place, or tap a saved one: the demo drive goes there.';paintPane();
+    try{if(P.q)P.q.focus();}catch(e){}
+  });
+  P.demo.appendChild(g);
 }
 
 /* ---------- drawing arrows ---------- */
@@ -8232,9 +8535,21 @@ function buildBar(){
   B.voiceT=el('span','','Full');B.voice.appendChild(sp);B.voice.appendChild(B.voiceT);
   B.end=el('button','nv-bb nv-endb','End');B.end.type='button';B.end.setAttribute('aria-label','End navigation');B.end.onclick=function(){endNav();};
   B.bot.appendChild(e1);B.bot.appendChild(e2);B.bot.appendChild(B.voice);B.bot.appendChild(B.end);
-  B.foot=el('div','nv-foot');B.chip=el('div','nv-mapchip');B.chip.id='nvMapChip';B.foot.appendChild(B.chip);B.foot.appendChild(B.bot);
+  /* demo-drive controls: hazard-striped, always says DEMO; only shown while a demo drive runs */
+  B.dd=el('div','nv-dd');B.dd.id='nvDd';B.dd.setAttribute('role','group');B.dd.setAttribute('aria-label','Demo drive controls');
+  var dl=el('div','nv-ddlab');B.ddL=el('span','nv-ddt','DEMO DRIVE');B.ddS=el('span','nv-dds','simulated');B.ddEta=el('span','nv-dds nv-ddeta','');dl.appendChild(B.ddL);dl.appendChild(B.ddS);dl.appendChild(B.ddEta);B.dd.appendChild(dl);
+  B.ddR={};
+  var rs2=el('div','nv-ddrow');
+  [1,2,4,8].forEach(function(r){var rb=el('button','nv-bb nv-ddr','\u00d7'+r);rb.type='button';rb.id='nvDdR'+r;rb.setAttribute('aria-label','Demo speed times '+r);rb.onclick=function(){ddRate(r);};B.ddR[r]=rb;rs2.appendChild(rb);});
+  /* narrow screens: one button that steps through the four speeds instead of four buttons */
+  B.ddC=el('button','nv-bb nv-ddr nv-ddcyc on','\u00d71');B.ddC.type='button';B.ddC.id='nvDdCyc';B.ddC.setAttribute('aria-label','Demo speed, tap to change');B.ddC.onclick=function(){ddRate(DD.rate===1?2:DD.rate===2?4:DD.rate===4?8:1);};rs2.appendChild(B.ddC);
+  B.ddP=el('button','nv-bb','Pause');B.ddP.type='button';B.ddP.id='nvDdPause';B.ddP.onclick=function(){ddPause();};
+  B.ddRe=el('button','nv-bb','Restart');B.ddRe.type='button';B.ddRe.id='nvDdRestart';B.ddRe.onclick=function(){ddRestart();};
+  B.ddE=el('button','nv-bb nv-endb','End');B.ddE.type='button';B.ddE.id='nvDdEnd';B.ddE.setAttribute('aria-label','End the demo drive');B.ddE.onclick=function(){endNav();};
+  rs2.appendChild(B.ddP);rs2.appendChild(B.ddRe);rs2.appendChild(B.ddE);B.dd.appendChild(rs2);
+  B.foot=el('div','nv-foot');B.chip=el('div','nv-mapchip');B.chip.id='nvMapChip';B.foot.appendChild(B.chip);B.foot.appendChild(B.dd);B.foot.appendChild(B.bot);
   bar.appendChild(B.top);bar.appendChild(B.foot);
-  show(B.top,false);show(B.bot,false);show(B.chip,false);
+  show(B.top,false);show(B.bot,false);show(B.chip,false);show(B.dd,false);
   var bf=$('btnFollow');if(bf)bf.addEventListener('click',function(){recentre();});
   fitScale();
   paintCtl();
@@ -8267,6 +8582,18 @@ function paintBar(st){
   var bar=$('navBar');if(!bar||!B.top)return;
   var on=nav.active;
   show(B.top,on);show(B.bot,on);
+  if(B.dd){
+    var ddOn=on&&DD.on;show(B.dd,ddOn);
+    if(B.end)show(B.end,!ddOn);                      /* one End button: while a demo drive runs it is the strip's "End demo" */
+    if(ddOn){
+      var arr=nav.mode==='arrived';
+      put(B.ddL,'DEMO DRIVE'+(DD.sample?' \u00b7 SAMPLE ROUTE, NOT REAL ROADS':'')+(arr?' \u00b7 ARRIVED':DD.paused?' \u00b7 PAUSED':''));put(B.ddS,DD.sample?'simulated truck':'simulated truck, real route');
+      for(var rk in B.ddR){if(B.ddR.hasOwnProperty(rk)){var rc='nv-bb nv-ddr'+(String(DD.rate)===rk?' on':'');if(B.ddR[rk].className!==rc){B.ddR[rk].className=rc;B.ddR[rk].setAttribute('aria-pressed',String(DD.rate)===rk?'true':'false');}}}
+      /* narrow screens have no room for the ETA strip under this one: the estimate goes in the caption there */
+      put(B.ddEta,nav.mode==='route'&&nav.pg?'ETA est. '+fmtClock(nowOf(st)+remSec(st)*1000)+' \u00b7 '+Core.fmtDist(nav.pg.remain,units(st)).text:'');
+      put(B.ddC,'\u00d7'+DD.rate);put(B.ddP,DD.paused?'Resume':'Pause');B.ddP.disabled=arr;
+    }
+  }
   if(B.chip){
     var chip='';
     if(GL.shown){chip=GL.src==='offline'?Core.offlineLabel(offMeta&&offMeta.bounds):'';
@@ -8282,8 +8609,8 @@ function paintBar(st){
   if(!on)return;
   var u=units(st),compact=false;
   try{compact=!!(RD.curApp&&RD.curApp());}catch(e){}
-  var bcl='nv-bar'+(compact?' nv-compact':'');if(bar.className!==bcl)bar.className=bcl;
-  var status=nav.status,demo=(nav.route&&nav.route.demo)?'DEMO ROUTE \u00b7 sample, not real roads':(st.demo?'DEMO position':'');
+  var bcl='nv-bar'+(compact?' nv-compact':'')+(DD.on?' nv-ddon':'');if(bar.className!==bcl)bar.className=bcl;
+  var status=nav.status,demo=(nav.route&&nav.route.demo)?'DEMO ROUTE \u00b7 sample, not real roads':((nav.route&&nav.route.dd)?'DEMO DRIVE \u00b7 the truck is simulated, this is not your position':(st.demo?'DEMO position':''));
   if(nav.mode==='beeline'){
     var bl=nav.bl,d=bl?Core.fmtDist(bl.dist,u):null;
     clear(B.arrow);
@@ -8321,14 +8648,14 @@ function paintBar(st){
         put(B.thenT,thenWords(n2));put(B.thenD,Core.fmtDist(gap,u).text);
       }else show(B.then,false);
       var rsec=remSec(st);
-      put(B.eta,fmtClock(nowOf(st)+rsec*1000));put(B.etaL,'ETA est.');
+      put(B.eta,fmtClock(nowOf(st)+rsec*1000));put(B.etaL,DD.on?'demo ETA est.':'ETA est.');
       put(B.rem,Core.fmtDur(rsec).text+' \u00b7 '+Core.fmtDist(pg.remain,u).text);put(B.remL,'');
       if(!status&&!netOk(st))status='No connection \u00b7 guidance continues on the saved route';
     }
   }
   var stxt=[];if(demo)stxt.push(demo);if(status)stxt.push(status);
   put(B.stat,stxt.join(' \u00b7 '));show(B.stat,!!stxt.length);
-  var scl='nv-stat'+((nav.offS.off||nav.rerouting)?' warn':'');if(B.stat.className!==scl)B.stat.className=scl;
+  var scl='nv-stat'+((nav.offS.off||nav.rerouting||DD.on)?' warn':'');if(B.stat.className!==scl)B.stat.className=scl;
   put(B.voiceT,set.voice==='full'?'Full':(set.voice==='alerts'?'Alerts':'Off'));
   var vcl='nv-bb nv-vb'+(set.voice==='off'?' nv-muted':'');if(B.voice.className!==vcl){B.voice.className=vcl;B.voice.setAttribute('aria-label','Voice mode, now '+set.voice);}
 }
@@ -8367,6 +8694,7 @@ function buildPane(){
   P.voiceRow=el('div','nv-vrow');w.appendChild(P.voiceRow);
   P.more=el('div','nv-more');w.appendChild(P.more);
   P.setup=el('div','nv-setup');w.appendChild(P.setup);
+  P.demo=el('div','nv-demo');w.appendChild(P.demo);
   P.view='main';P.tab='map';
   pane.appendChild(w);
   paintPane();
@@ -8379,6 +8707,7 @@ function destSub(d,st){
 function choose(d){
   var st=ST();
   geo.sel=d;
+  if(DD.pick&&st.demo){geo.res=null;geo.msg='';ddGo(d);return;}
   if(st.moving){go(d,{auto:true});return;}
   go(d,{});
 }
@@ -8388,6 +8717,7 @@ function nowSubText(st){
   if(nav.mode==='route'&&nav.pg)sub=Core.instruction(nav.pg.step,nav.dest.name)+' in '+Core.fmtDist(nav.pg.toTurn,units(st)).text+' \u00b7 arrival about '+fmtClock(nowOf(st)+remSec(st)*1000)+' \u00b7 '+Core.fmtDist(nav.pg.remain,units(st)).text+' left';
   else if(nav.mode==='beeline'&&nav.bl)sub=Core.fmtDist(nav.bl.dist,units(st)).text+' '+nav.bl.compass+' in a straight line. No turn-by-turn: '+(nav.why||'straight-line mode was chosen.');
   if(nav.route&&nav.route.demo)sub='DEMO ROUTE (sample, not real roads). '+sub;
+  else if(nav.route&&nav.route.dd)sub='DEMO DRIVE (simulated truck on a real route). '+sub;
   if(nav.status)sub=nav.status+' \u00b7 '+sub;
   return sub;
 }
@@ -8626,7 +8956,7 @@ function paintMore(st,inSet){
   b.onclick=function(){openSettings();};
   P.more.appendChild(b);
   /* demo mode only (never while really driving): the sample guidance stays one tap away, beside the settings button */
-  if(st.demo&&!nav.active){b.className+=' nv-half';var dm=bigBtn('Play demo guidance','Sample route, not real roads','nv-half',function(){startDemo();});dm.id='nvDemo';P.more.appendChild(dm);}
+  if(st.demo&&!nav.active&&!nav.busy){b.className+=' nv-half';var dm=bigBtn('Demo drive on real roads','Real route, simulated truck','nv-half',function(){ddOpenPicker();});dm.id='nvDemo';P.more.appendChild(dm);}
 }
 var SET_TABS=[['map','Map'],['voice','Voice'],['google','Google'],['offline','Offline'],['more','More']];
 function paintSetup(st,inSet){
@@ -8674,6 +9004,7 @@ function paintSetup(st,inSet){
     paintOffline();
   }else{
     var r=el('div','nv-row');
+    var pvb=bigBtn('Preview a trip',st.demo?'Demo drive on real roads':'Switches to demo mode while parked, and back afterwards','',function(){ddPreviewAsk();});pvb.id='nvPreview';r.appendChild(pvb);
     if(recents.length)r.appendChild(bigBtn('Clear recent places',recents.length+' saved','',function(){try{RD.ask('Clear the recent destinations?',function(){recents=[];RD.store.set('nav_recent',recents);paintPane();});}catch(e){}}));
     if(r.firstChild)c.appendChild(r);
     c.appendChild(el('div','nv-fl','Credits'));
@@ -8684,8 +9015,8 @@ function paintPane(){
   if(!P.root)return;
   var st=ST(),moving=!!st.moving;
   P.root.className='nv-pane'+(moving?' nv-drive':'');
-  if(moving||nav.previewing||nav.busy)P.view='main';
-  var inSet=P.view==='settings';
+  if(moving||nav.previewing||nav.busy||(P.view==='demo'&&!st.demo))P.view='main';
+  var inDemo=P.view==='demo',inSet=P.view==='settings'||inDemo;
   show(P.now,!inSet);show(P.prev,!inSet);
   paintNow(st);paintPrev(st);
   /* search */
@@ -8708,7 +9039,8 @@ function paintPane(){
   P.voiceRow.appendChild(seg([['full','Full'],['alerts','Turns + alerts'],['off','Off']],set.voice,function(v){set.voice=v;saveSet();paintAll();}));
   if(RD.S&&RD.S.speak===false)P.voiceRow.appendChild(el('span','nv-sub','Speech is switched off in the dash settings.'));
   paintMore(st,inSet);
-  paintSetup(st,inSet);
+  paintSetup(st,inSet&&!inDemo);
+  paintDemo(st,inDemo);
 }
 function paintAll(){var st=ST();paintBar(st);paintCtl();if(P.root)paintPane();}
 
@@ -8716,6 +9048,10 @@ function paintAll(){var st=ST();paintBar(st);paintCtl();if(P.root)paintPane();}
 var tickN=0,paneAt=0,paneSig='';
 function tick(st,dt){
   st=st||ST();dt=dt||0.25;tickN++;
+  /* a demo drive exists only while its own route is being guided in demo mode; a preview only while its picker or drive is up */
+  if(DD.on&&(!st.demo||!nav.active||nav.route!==DD.route)){var keepNav=nav.active&&nav.route!==DD.route;ddClean();if(!keepNav&&nav.active&&nav.route&&nav.route.dd)endNav(true);}
+  if(DD.preview&&!DD.on&&!DD.busy){var po=false;try{po=RD.curApp&&RD.curApp()==='nav';}catch(e){}if(!st.demo||!(po&&(P.view==='demo'||DD.pick)))ddClean();}
+  if(DD.on){try{var dv=RD.demoDriving();if(dv){DD.paused=!!dv.paused;DD.rate=dv.rate;}}catch(e){}}
   guide(st,dt);
   mapEval(st,false);
   if(tickN%8===0)satApply(st);
@@ -8731,7 +9067,7 @@ function tick(st,dt){
   var open=false;try{open=RD.curApp&&RD.curApp()==='nav';}catch(e){}
   if(open){
     /* rebuild the pane only when something structural changed (a rebuild under a finger would swallow the tap) */
-    var sig=[set.sat,SV.fail,P.view,P.tab,recents.length,!!fav.home,!!fav.work,G.shown,G.reason,G.msg,G.testing,!!hand.pending,nav.active,nav.mode,nav.busy,!!nav.pending,nav.previewing,!!st.moving,GL.shown,GL.src,GL.reason,off.busy,!!off.file,!!st.demo,!!curPos(st)].join('|');
+    var sig=[set.sat,SV.fail,P.view,P.tab,recents.length,!!fav.home,!!fav.work,G.shown,G.reason,G.msg,G.testing,!!hand.pending,nav.active,nav.mode,nav.busy,!!nav.pending,nav.previewing,!!st.moving,GL.shown,GL.src,GL.reason,off.busy,!!off.file,!!st.demo,!!curPos(st),DD.on,DD.from,DD.msg,DD.pick,DD.preview].join('|');
     var typing=false;try{typing=!!(doc.activeElement&&doc.activeElement.id==='nvGKey'&&!st.moving);}catch(e){}      /* never rebuild the pane under a key being typed or pasted */
     if(typing){}
     else if(sig!==paneSig||t-paneAt>30000){paneSig=sig;paneAt=t;paintPane();}
@@ -8740,7 +9076,7 @@ function tick(st,dt){
 }
 function onOpen(id){
   if(id!=='nav')return;
-  P.view='main';
+  P.view='main';if(DD.pick){DD.pick=false;geo.msg='';}
   Off.est().then(function(e){offEst=e;paintOffline();},function(){});
   libsSaved().then(function(v){libSavedFlag=v;paintOffline();});
   paintPane();
@@ -8792,6 +9128,20 @@ var mod={
          return openGmaps({name:r[0].name,lat:r[0].lat,lon:r[0].lon},{voice:true}).msg;
        },function(){return 'The search services did not answer.';});
      }},
+    {def:{name:'demo_drive',description:'DEMO MODE ONLY: play a demonstration drive on the map. A real road route is fetched and the simulated truck drives it with normal turn-by-turn guidance, so the owner can see what navigation looks like. destination is a place name or address; known short trips from Calgary: "Canada Olympic Park", "Calgary airport", "Canmore", "Banff". It never works while the dash is on real GPS: the answer then says how to preview a trip while parked. Everything it shows is simulated; say so.',
+      input_schema:{type:'object',properties:{destination:{type:'string',description:'Where the demo drive should go'}}}},
+     run:function(input){
+       var q=input&&input.destination?String(input.destination).trim():'',st=ST();
+       if(!st.demo)return 'The dash is on real GPS, not in demo mode, so no demo drive was started. While parked, a trip can be previewed from Navigate, Map settings, More, Preview a trip.';
+       var d=q?Core.ddFind(q):Core.DD_PLACES[0],f=null;
+       if(!d&&q){f=findPlace(q);if(f&&!f.missing)d=f;}
+       if(d)return ddGo({name:d.name,lat:d.lat,lon:d.lon}).then(function(m){return m;},function(){return 'The demo drive could not be started.';});
+       if(!netOk(st))return 'There is no connection, so I cannot look up "'+q+'".';
+       return geocode(q).then(function(r){
+         if(!r.length)return 'I could not find "'+q+'".';
+         return ddGo({name:r[0].name,lat:r[0].lat,lon:r[0].lon});
+       },function(){return 'The search services did not answer.';});
+     }},
     {def:{name:'where_next',description:'Say the next navigation manoeuvre, the distance to it, the remaining distance and the estimated arrival time.',input_schema:{type:'object',properties:{}}},
      run:function(){return whereNext();}},
     {def:{name:'nav_voice_mode',description:'Set spoken navigation prompts: full, alerts (turns and warnings only) or off.',
@@ -8805,6 +9155,7 @@ var mod={
       if(nav.mode==='route'&&nav.pg){o.next_instruction=Core.instruction(nav.pg.step,nav.dest.name);o.distance_to_turn_m=Math.round(nav.pg.toTurn);o.remaining_km=Math.round(nav.pg.remain/100)/10;o.eta_estimate=fmtClock(nowOf(st)+remSec(st)*1000);o.position_estimated=!!nav.est;o.off_route=!!nav.offS.off;}
       if(nav.mode==='beeline'&&nav.bl){o.straight_line_km=Math.round(nav.bl.dist/100)/10;o.bearing=nav.bl.compass;}
       if(nav.route&&nav.route.demo)o.demo_route=true;
+      if(DD.on)o.demo_drive='simulated truck'+(DD.sample?' on a sample route (not real roads)':' on a real road route')+', speed x'+DD.rate+(DD.paused?', paused':'');
     }
     return o;
   }
@@ -8820,7 +9171,7 @@ RD.navTo=function(d){
 RD.navNext=function(){
   if(!nav.active||nav.mode!=='route'||!nav.pg||!nav.pg.step||!nav.dest)return null;
   var d=Core.fmtDist(nav.pg.toTurn,units(ST()));
-  return {text:Core.instruction(nav.pg.step,nav.dest.name),dist:Math.round(nav.pg.toTurn),distText:d.text,demo:!!(nav.route&&nav.route.demo)};
+  return {text:Core.instruction(nav.pg.step,nav.dest.name),dist:Math.round(nav.pg.toTurn),distText:d.text,demo:!!(nav.route&&(nav.route.demo||nav.route.dd))};
 };
 /* the active road route for other modules (Adventure: places along the way): array of [lat,lon], or null when no road route is being followed */
 RD.navRoute=function(){
@@ -8829,7 +9180,7 @@ RD.navRoute=function(){
   for(var i=0;i<c.length;i++)o.push([c[i][0],c[i][1]]);
   return o;
 };
-root.RDNav={sat:function(){return {on:satNow(),why:SV.why,fail:SV.fail,errs:SV.errs,leaflet:!!SV.layer,gl:!!(GL.map&&GL.ready&&GL.map.getLayer('rd-sat'))};},satToggle:satToggle,openGmaps:openGmaps,google:function(){return {shown:G.shown,ready:G.ready,auth:G.auth,err:G.err,lib:G.lib,reason:G.reason,follow:G.follow,night:G.night,lines:G.lines.length,pts:G.pts.length,msg:G.msg,hasKey:!!gkey};},core:Core,navigateTo:navigateTo,end:endNav,state:function(){return {nav:nav,GL:GL,off:off,set:set,libs:libs,offMeta:offMeta};},importFile:offImport,evalMap:function(){mapEval(ST(),true);}};
+root.RDNav={demoDrive:function(){return {on:DD.on,sample:DD.sample,rate:DD.rate,paused:DD.paused,preview:DD.preview,busy:DD.busy,from:DD.from,msg:DD.msg,pick:DD.pick,ended:DD.ended};},demoGo:ddGo,demoPicker:ddOpenPicker,demoPreview:ddPreviewAsk,sat:function(){return {on:satNow(),why:SV.why,fail:SV.fail,errs:SV.errs,leaflet:!!SV.layer,gl:!!(GL.map&&GL.ready&&GL.map.getLayer('rd-sat'))};},satToggle:satToggle,openGmaps:openGmaps,google:function(){return {shown:G.shown,ready:G.ready,auth:G.auth,err:G.err,lib:G.lib,reason:G.reason,follow:G.follow,night:G.night,lines:G.lines.length,pts:G.pts.length,msg:G.msg,hasKey:!!gkey};},core:Core,navigateTo:navigateTo,end:endNav,state:function(){return {nav:nav,GL:GL,off:off,set:set,libs:libs,offMeta:offMeta};},importFile:offImport,evalMap:function(){mapEval(ST(),true);}};
 
 try{
   buildBar();buildPane();
