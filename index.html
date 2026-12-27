@@ -1850,7 +1850,7 @@ body.moving .adv-spin{animation:none}
         </div>
         <div class="tabp" data-p="b">
           <div class="setg" id="abGrid">
-            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-27 04:43 UTC</div></div>
+            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-27 05:00 UTC</div></div>
             <div class="tile"><div class="lab">Offline copy</div><div class="val" id="abSw">–</div><div class="sub" id="abSwS"></div></div>
             <button class="btn pri" id="btnWel">Run setup</button>
             <button class="btn" id="btnUpd">Check update</button>
@@ -4579,7 +4579,7 @@ $('btnErase').onclick=function(){
    part3d.js: launch pieces (still inside the core's one IIFE): theme gallery, diagnostics list, Status page,
    Welcome flow, install help, update prompt, ?app= shortcuts.
    ==================================================================================================================== */
-var RD_VERSION='3.5.0',RD_BUILD='2026-12-27 04:43 UTC';
+var RD_VERSION='3.5.0',RD_BUILD='2026-12-27 05:00 UTC';
 var isTopWin=false;try{isTopWin=window.top===window;}catch(e){}
 /* navigator.serviceWorker throws inside a sandboxed frame (the preview), so it is only ever read through this */
 function swc(){try{return navigator.serviceWorker||null;}catch(e){return null;}}
@@ -8956,7 +8956,7 @@ function paintMore(st,inSet){
   b.onclick=function(){openSettings();};
   P.more.appendChild(b);
   /* demo mode only (never while really driving): the sample guidance stays one tap away, beside the settings button */
-  if(st.demo&&!nav.active&&!nav.busy){b.className+=' nv-half';var dm=bigBtn('Demo drive on real roads','Real route, simulated truck','nv-half',function(){ddOpenPicker();});dm.id='nvDemo';P.more.appendChild(dm);}
+  if((st.demo||!st.moving)&&!nav.active&&!nav.busy){b.className+=' nv-half';var dm=bigBtn('Demo drive on real roads',st.demo?'Real route, simulated truck':'Preview a trip · simulated truck','nv-half',function(){if(RD.state().demo)ddOpenPicker();else ddPreviewAsk();});dm.id='nvDemo';P.more.appendChild(dm);}
 }
 var SET_TABS=[['map','Map'],['voice','Voice'],['google','Google'],['offline','Offline'],['more','More']];
 function paintSetup(st,inSet){

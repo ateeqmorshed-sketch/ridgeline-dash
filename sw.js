@@ -3,7 +3,7 @@
    What it keeps: the app page (so the dash starts with no internet), the CDN libraries and fonts,
    and map tiles the driver has already looked at (never prefetched: OpenStreetMap tile policy).
    What it never touches: POSTs (Claude), weather, Overpass and routing requests. */
-var V='v3.5.0-202612270443',SHELL='rd3-shell-'+V,LIBS='rd3-libs-'+V,TILES='rd3-tiles',MAX_TILES=1500,WEEK=7*24*3600*1000;
+var V='v3.5.0-202612270500',SHELL='rd3-shell-'+V,LIBS='rd3-libs-'+V,TILES='rd3-tiles',MAX_TILES=1500,WEEK=7*24*3600*1000;
 var LIB_HOSTS={'cdnjs.cloudflare.com':1,'cdn.jsdelivr.net':1,'unpkg.com':1,'fonts.googleapis.com':1,'fonts.gstatic.com':1};
 var PRECACHE_LIBS=[
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
