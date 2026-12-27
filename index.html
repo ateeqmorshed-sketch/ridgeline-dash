@@ -240,7 +240,7 @@ body.over #spdSeg,body.night.over #spdSeg{color:var(--danger)} body.night #spdSe
 #dial .tick{stroke:var(--dim);stroke-width:2} #dial .tick.maj{stroke:var(--text);stroke-width:3}
 body.v-dial #dial{display:block} body.v-dial #spd,body.v-dial #unit{display:none}
 body.v-dial #speedRow{height:13rem} body.v-dial #pbar{margin:.25rem 0 .5rem}
-body.v-dial #glance{flex:0 0 6.25rem;grid-template-rows:minmax(0,1fr)} body.v-dial #glance .gt:nth-child(n+3){display:none}
+body.v-dial #glance,body.v-dial #nvGlance{flex:0 0 6.25rem;grid-template-rows:minmax(0,1fr)} body.v-dial #glance .gt:nth-child(n+3),body.v-dial #nvGlance .gt:nth-child(n+3){display:none}
 body.over #spd,body.over #dial #dspd{color:var(--danger);fill:var(--danger)} body.over #dial .arc{stroke:var(--danger)}
 body.rainbow #dial .arc{stroke:url(#rb)} body.rainbow #pbar i{background:linear-gradient(90deg,#ff3b30,#ff9500,#ffcc00,#34c759,#32ade6,#af52de)}
 body.rainbow.over #dial .arc{stroke:var(--danger)}
@@ -262,8 +262,11 @@ body.rainbow.over #dial .arc{stroke:var(--danger)}
 body.camp #alert{position:fixed;top:.5rem;left:.5rem;right:.5rem;z-index:950}
 
 /* four fixed glance tiles (nothing here swipes or scrolls) */
-#glance,#pkGrid{flex:1 1 0;min-height:0;margin-top:.75rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:var(--gap);gap:var(--gap)}
-#glance{grid-template-rows:repeat(2,minmax(0,1fr))}
+#glance,#nvGlance,#pkGrid{flex:1 1 0;min-height:0;margin-top:.75rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:var(--gap);gap:var(--gap)}
+#glance,#nvGlance{grid-template-rows:repeat(2,minmax(0,1fr))}
+/* while guidance runs the nav module shows its own four tiles here (next turn, what is left, two the owner picks) */
+#nvGlance{display:none} body.nv-guide:not(.parked) #glance{display:none} body.nv-guide:not(.parked) #nvGlance{display:grid}
+#nvGlance .gt{position:relative} #nvGlance .gs{font-size:1.125rem;color:var(--text);min-height:1.35rem} #nvGlance .nv-garrow{position:absolute;right:.5rem;top:.5rem;width:2.5rem;height:2.5rem;color:var(--accent)}
 .gt{background:var(--tile);border:var(--tileBw) var(--tileLine) var(--tileEdge);border-radius:var(--rT);padding:var(--tilePad);min-width:0;min-height:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--tileShadow);color:var(--text)}
 .gt:active{filter:brightness(var(--pressB));transform:scale(.985)} .gt.on{box-shadow:inset 0 0 0 .125rem var(--accent)}
 .gt .gl{font-size:.875rem;color:var(--dim);font-weight:var(--labW);text-transform:var(--labCase);font-family:var(--fontHead);letter-spacing:var(--labTrack);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -533,7 +536,7 @@ body.moving #snow{display:none}
 /* ===== night panel: only the speed, the limit, the road and alerts stay lit; dimmed areas cannot be tapped ===== */
 body.night{background:#000;--bg:#000;--top:#000;--topInk:#d6cfc2;--topDim:#8f8778;--topLine:none;--stat:#000;--sheet:#000;--head:#0d0d0d;--headInk:#d6cfc2;--headLine:none;--tile:#0d0d0d;--tileEdge:#2a2622;--tileShadow:none;--ctl:#161616;--ctlInk:#d6cfc2;--ctlEdge:#2a2622;--ctlShadow:none;--dock:#0d0d0d;--dockInk:#8f8778;--dockLine:none;--spdInk:#ff8a3d;--spdShadow:none;--glass:#0d0d0d;--panel:#0d0d0d;--panel2:#161616;--line:#2a2622;--edge:#6a6250;--text:#d6cfc2;--dim:#8f8778;--accent:#ff8a3d;--accentFill:#ff8a3d;--onaccent:#1c0d00;--warn:#ffc93c;--danger:#ff7f72;--hi:rgba(0,0,0,0);color:var(--text)}
 body.night #status{background:#000}
-body.night #glance,body.night #hint,body.night #chips,body.night #wxTop,body.night #pbar,body.night #mapBtns{visibility:hidden}
+body.night #glance,body.night #nvGlance,body.night #hint,body.night #chips,body.night #wxTop,body.night #pbar,body.night #mapBtns{visibility:hidden}
 body.night #right,body.night #dock{opacity:.14;pointer-events:none}
 body.night #map{pointer-events:none} body.night .leaflet-control-container{visibility:hidden}
 body.night #spd{color:#ff8a3d} body.night.over #spd{color:var(--danger)}
@@ -588,9 +591,9 @@ body.snow #snow{display:block}
   #status{flex:0 0 auto;width:auto;padding:.5rem .875rem .75rem}
   #speedRow{height:5.75rem} #spd{font-size:calc(5.5rem*var(--spdK))} #spdSeg{height:5rem} #spdBox{min-width:9rem} #limit{margin-top:0;height:5.5rem;width:5.25rem}
   #pbar{margin:.5rem 0}
-  #glance{flex:0 0 auto;grid-template-rows:4.75rem 4.75rem;margin-top:.5rem}
+  #glance,#nvGlance{flex:0 0 auto;grid-template-rows:4.75rem 4.75rem;margin-top:.5rem}
   #parked{flex:0 0 8rem;height:8rem} #pkTruck{width:12rem} #pkGrid{flex:0 0 auto;grid-template-rows:4.75rem 3.5rem 3.5rem;margin-top:.5rem}
-  body.v-dial #dial{width:11rem} body.v-dial #speedRow{height:9.5rem} body.v-dial #glance{flex:0 0 4.75rem;grid-template-rows:4.75rem}
+  body.v-dial #dial{width:11rem} body.v-dial #speedRow{height:9.5rem} body.v-dial #glance,body.v-dial #nvGlance{flex:0 0 4.75rem;grid-template-rows:4.75rem}
   #right{min-height:9rem} #right::before{display:none}
   .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
   #p-sport .spTop{display:block} #p-sport .spTop>*+*{margin-top:.75rem} #p-sport .spFoot{display:block} #p-sport .spFoot>*+*{margin:.625rem 0 0}
@@ -618,10 +621,10 @@ body.snow #snow{display:block}
   #status{flex-basis:20rem;width:20rem;padding:.375rem .75rem .5rem;overflow-y:auto}
   #speedRow{height:5rem} #spd{font-size:5rem} #spdSeg{height:4.5rem} #unit{margin-top:0;font-size:.875rem} #spdBox{min-width:9rem} #limit{margin-top:0;width:4.75rem;height:4.75rem;padding-top:.375rem} #limit small{font-size:.8125rem} #limit b{font-size:1.875rem}
   #pbar{margin:.5rem 0 .375rem} #road{font-size:1.25rem}
-  #glance,#pkGrid{margin-top:.375rem;grid-gap:.5rem;gap:.5rem} .gt{padding:.25rem .75rem;border-radius:.875rem} .gt .gv{font-size:1.625rem}
+  #glance,#nvGlance,#pkGrid{margin-top:.375rem;grid-gap:.5rem;gap:.5rem} .gt{padding:.25rem .75rem;border-radius:.875rem} .gt .gv{font-size:1.625rem}
   #parked{flex-basis:5.75rem;height:5.75rem} #pkTruck{width:9.5rem} #pkHero{top:.375rem} #pkHeroV{font-size:2rem} #pkHeroS{display:none}
   #pkGrid{grid-template-rows:minmax(3rem,1fr) 3.25rem 3.25rem} #pkGrid .btn{min-height:3.25rem;font-size:1rem} #pkGrid .gt .bar{margin-top:.125rem} #pkOilS{display:none} .pkTop b{font-size:1.375rem} .pkTop .gl{margin-right:.25rem;flex:0 0 auto;overflow:visible}
-  body.v-dial #dial{width:9.5rem} body.v-dial #speedRow{height:8.25rem} body.v-dial #glance{flex:1 1 0}
+  body.v-dial #dial{width:9.5rem} body.v-dial #speedRow{height:8.25rem} body.v-dial #glance,body.v-dial #nvGlance{flex:1 1 0}
   #dock{height:var(--dockH);height:calc(var(--dockH) + env(safe-area-inset-bottom))} #dock button{flex-direction:row;font-size:.9375rem;border-top-width:.1875rem;padding:0} #dock button svg{width:1.5rem;height:1.5rem;margin:0 .375rem 0 0}
   #dockAsst .pill{height:2.75rem;font-size:.9375rem;padding:0 1rem} #dockAsst .pill svg{margin-right:.375rem}
   #appHead{flex-basis:3rem;height:3rem} #appBack,#appClose{height:3rem}
@@ -631,7 +634,7 @@ body.snow #snow{display:block}
   .leaflet-touch .leaflet-bar a,.leaflet-bar a{width:3rem;height:3rem;line-height:3rem}
 }
 /* on-screen keyboard on head units whose browser shrinks the page: give the field the room (phones on their side are this short all the time) */
-@media (orientation:landscape) and (max-height:340px) and (min-width:1000px),(orientation:landscape) and (max-height:200px){#dock,#top,#pbar,#glance,#pkGrid,#parked,#msg{display:none!important}}
+@media (orientation:landscape) and (max-height:340px) and (min-width:1000px),(orientation:landscape) and (max-height:200px){#dock,#top,#pbar,#glance,#nvGlance,#pkGrid,#parked,#msg{display:none!important}}
 
 /* ===== module: trail ===== */
 /* Ridgeline Dash 3 — Trail module. Everything is scoped to #p-trail / .tr-*; uses only the shared theme variables. */
@@ -872,12 +875,6 @@ body.snow #snow{display:block}
 #map3d{position:absolute;top:0;left:0;right:0;bottom:0;z-index:1;display:none;background:var(--map,#1b1e22)}
 /* the id keeps this ahead of MapLibre's own .maplibregl-map{position:relative}, which would collapse the box to zero height */
 #map3d .nv-glbox{position:absolute;top:0;left:0;width:100%;height:100%}
-/* --nvz is the dash scale (1 on a 1024x600 screen), set by mod_nav.js: the px sizes below are for that screen */
-.nv-ctl{position:absolute;right:10px;top:112px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px;zoom:var(--nvz,1)}
-.nv-cb{min-width:56px;min-height:56px;border-radius:14px;border:1px solid var(--line,#2c3036);background:var(--panel,#17191c);color:var(--text,#f4f5f6);font:inherit;font-size:24px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-/* re-centre: a square icon button like the others, so it can never reach under the guidance card */
-.nv-rec{width:56px;height:56px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--accent,#3e8bff);border-color:var(--accent,#3e8bff);color:var(--onaccent,#fff)}
-.nv-rec svg{width:30px;height:30px;display:block}
 .nv-truck{width:48px;height:48px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 .nv-pin{width:30px;height:40px;position:relative}
 .nv-pin::after{content:"";position:absolute;left:1px;top:2px;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e11d48;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
@@ -891,68 +888,131 @@ body.snow #snow{display:block}
 #map3d .maplibregl-ctrl-attrib{pointer-events:auto;padding:0 5px}
 #map3d .maplibregl-ctrl-attrib a{color:#222}
 
-/* ---- guidance overlay ---- */
+/* ---- the map overlay (#navBar): turn card top-left, pill slot top-right, one button column, one slim bar.
+   Everything here is laid out in px for a 1024x600 screen and zoomed by the dash scale (--nvz, set by mod_nav.js).
+   The map is the hero: during guidance these pieces together stay under about a quarter of the map. ---- */
 #navBar{position:absolute;top:0;left:0;right:0;bottom:0;z-index:6;pointer-events:none;color:var(--text,#f4f5f6)}
 #navBar>*{pointer-events:auto}
-.nv-top{position:absolute;left:8px;top:8px;right:150px;max-width:600px;zoom:var(--nvz,1);background:var(--panel,#17191c);border:1px solid var(--line,#2c3036);border-radius:16px;padding:10px 12px;box-shadow:0 6px 22px rgba(0,0,0,.45)}
-.nv-main{display:flex;align-items:center;gap:10px}
-.nv-arrow{width:78px;height:78px;flex:0 0 78px;color:var(--accent,#3e8bff)}
-.nv-dcol{flex:0 0 auto;text-align:center;min-width:64px}
-.nv-dist{font-size:42px;font-weight:700;line-height:1}
-.nv-unit{font-size:18px;font-weight:600;color:var(--dim,#8d949e)}
-.nv-tcol{flex:1 1 0;min-width:0}
-.nv-ins{font-size:24px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nv-road{font-size:18px;color:var(--dim,#8d949e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* lanes: one quiet strip, lanes divided by hairlines; the lanes to use are filled, the rest only outlined arrows */
-.nv-lanes{display:inline-flex;margin-top:8px;border-radius:10px;overflow:hidden;background:var(--panel2,#202327);box-shadow:inset 0 0 0 1px var(--line,#2c3036)}
-.nv-lane{width:44px;height:48px;flex:0 1 44px;color:var(--dim,#8d949e)}
+/* turn card: arrow, distance, where to. 84 px high at most in the clean layout */
+.nv-top{position:absolute;left:8px;top:8px;zoom:var(--nvz,1);box-sizing:border-box;min-width:236px;max-width:410px;max-width:min(410px,calc(100% - 164px));background:var(--panel,#17191c);border:1px solid var(--line,#2c3036);border-radius:16px;padding:7px 12px 7px 8px;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+.nv-main{display:flex;align-items:center;gap:10px;height:68px}
+.nv-arrow{width:62px;height:62px;flex:0 0 62px;color:var(--accent,#3e8bff)}
+.nv-dcol{flex:0 0 auto;text-align:center;min-width:60px}
+.nv-dist{font-size:36px;font-weight:700;line-height:1;white-space:nowrap}
+.nv-unit{font-size:18px;font-weight:600;line-height:1.15;color:var(--dim,#8d949e)}
+.nv-tcol{flex:1 1 auto;min-width:0}
+.nv-ins{font-size:23px;font-weight:700;line-height:1.14;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.nv-has2 .nv-ins{-webkit-line-clamp:1}
+.nv-road{font-size:18px;font-weight:600;line-height:1.25;color:var(--dim,#8d949e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-road:empty{display:none}
+.nv-road.warn{color:var(--warn,#f5b83d)}
+/* the manoeuvre after this one, only when the two come close together: a small chip at the card's edge */
+.nv-thenc{flex:0 0 auto;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:2px 0;padding-left:10px;border-left:1px solid var(--line,#2c3036);font-size:18px;font-weight:600;line-height:1;color:var(--dim,#8d949e)}
+.nv-thenc svg{width:36px;height:36px;color:var(--accent,#3e8bff)}
+/* lanes: one slim strip hanging under the card, only when the turn is near; lanes to use are filled */
+.nv-lanes{position:absolute;left:14px;top:100%;margin-top:1px;display:flex;border-radius:0 0 12px 12px;overflow:hidden;background:var(--panel,#17191c);border:1px solid var(--line,#2c3036);border-top:0;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.nv-lanes:empty{display:none!important}
+.nv-lane{width:40px;height:40px;flex:0 0 40px;color:var(--dim,#8d949e)}
 .nv-lane+.nv-lane{border-left:1px solid var(--line,#2c3036)}
 .nv-lane.on{background:var(--accentFill,#2a6fe0);color:var(--onaccent,#fff)}
 .nv-lane.on+.nv-lane.on{border-left-color:rgba(255,255,255,.35)}
 .nv-lane svg{width:100%;height:100%;display:block}
-/* the manoeuvre after next: one compact row, arrow under the main arrow, the gap at the right in tabular digits */
-.nv-then{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line,#2c3036);font-size:18px;white-space:nowrap;overflow:hidden}
-.nv-then-l{flex:0 0 auto;color:var(--dim,#8d949e);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em;width:44px}
+/* "Detailed" layout only: the full sentence and a row for the manoeuvre after next */
+.nv-then{display:none;align-items:center;gap:10px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line,#2c3036);font-size:18px;white-space:nowrap;overflow:hidden}
+.nv-detail .nv-then.on{display:flex}
+.nv-then-l{flex:0 0 auto;color:var(--dim,#8d949e);font-weight:600;width:44px}
 .nv-then-a{width:30px;height:30px;flex:0 0 30px;color:var(--accent,#3e8bff)}
 .nv-then-a+span{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .nv-then-d{flex:0 0 auto;color:var(--dim,#8d949e);font-weight:600}
-.nv-stat{margin-top:6px;font-size:18px;font-weight:600;color:var(--dim,#8d949e)}
-.nv-stat.warn{color:var(--warn,#f5b83d)}
-.nv-foot{position:absolute;left:8px;right:70px;bottom:30px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none;zoom:var(--nvz,1)}
+.nv-detail .nv-main{height:auto;min-height:68px}
+.nv-detail .nv-thenc{display:none!important}
+/* pill slot, top-right: the demo-drive pill (opens the controls), a plain DEMO tag, or the compass chip */
+.nv-pillbox{position:absolute;right:8px;top:8px;zoom:var(--nvz,1);display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+.nv-pillbox>*{pointer-events:auto}
+.nv-dd{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.nv-pill{min-height:56px;min-width:56px;box-sizing:border-box;display:inline-flex;align-items:center;padding:7px 0;border:0;background:none;color:var(--text,#f4f5f6);font:inherit}
+.nv-pillin{display:inline-flex;align-items:center;gap:8px;height:42px;box-sizing:border-box;padding:0 14px 0 12px;border-radius:21px;font-size:18px;font-weight:800;white-space:nowrap;background:var(--panel,#17191c);border:1px solid var(--line,#2c3036);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.nv-ddpill .nv-pillin,.nv-demotag .nv-pillin{border:2px solid var(--warn,#f5b83d);background:repeating-linear-gradient(135deg,rgba(245,184,61,.26) 0 10px,transparent 10px 20px),var(--panel,#17191c)}
+.nv-ddt{letter-spacing:.06em}
+.nv-ddic{width:18px;height:18px;flex:0 0 18px}
+.nv-ddic .pa{display:none} .nv-paused .nv-ddic .pa{display:inline} .nv-paused .nv-ddic .pl{display:none}
+.nv-ddx{display:none;flex-direction:column;gap:6px;padding:8px;border-radius:16px;border:2px solid var(--warn,#f5b83d);color:var(--text,#f4f5f6);
+  background:repeating-linear-gradient(135deg,rgba(245,184,61,.2) 0 14px,transparent 14px 28px),var(--panel,#17191c);box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.nv-ddopen .nv-ddx{display:flex}
+.nv-ddopen .nv-col{visibility:hidden}
+.nv-dds{font-size:18px;font-weight:700;line-height:1.15;max-width:242px}
+.nv-ddrow{display:flex;gap:6px}
+.nv-ddrow .nv-bb{flex:1 1 0;padding:0 6px}
+.nv-ddr.on{background:var(--warn,#f5b83d);border-color:var(--warn,#f5b83d);color:#111}
+.nv-dd .nv-bb:disabled{opacity:.45}
+.nv-comp .nv-pillin{font-weight:700}
+/* map buttons: one column. They fade after a few seconds without a touch and come back on any tap of the map;
+   the re-centre button exists only while the map is off the truck, and never fades */
+.nv-col{position:absolute;right:8px;top:8px;zoom:var(--nvz,1);display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.nv-pilled .nv-col{top:70px}
+.nv-cb{min-width:56px;min-height:56px;border-radius:14px;border:1px solid var(--line,#2c3036);background:var(--panel,#17191c);color:var(--text,#f4f5f6);font:inherit;font-size:24px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.nv-col .nv-cb{width:56px;height:56px;padding:0;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
+.nv-col .nv-cb svg{width:28px;height:28px;display:block}
+.nv-col.nv-fade .nv-cb:not(.nv-rec){opacity:.35}
+.nv-rec{background:var(--accent,#3e8bff);border-color:var(--accent,#3e8bff);color:var(--onaccent,#fff)}
+.nv-satb{font-size:18px}
+.nv-satb.on{background:var(--accent,#3e8bff);color:var(--onaccent,#fff);border-color:transparent}
+/* the Google map keeps its own column (it must stay clear of Google's logo and terms line) */
+.nv-ctl{position:absolute;right:10px;top:112px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px;zoom:var(--nvz,1)}
+/* with this module running, its column replaces the classic map's own +/- and re-centre buttons */
+body.nv-ui #mapBtns{display:none!important}
+body.nv-ui #map .leaflet-control-zoom{display:none}
+/* bottom: a toast line that goes away by itself, and the one slim bar (arrival time, what is left, voice, end) */
+.nv-foot{position:absolute;left:8px;right:72px;bottom:26px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none;zoom:var(--nvz,1)}
 .nv-foot>*{pointer-events:auto}
-/* the chip wraps inside the left part of the map, so it never covers the truck arrow in the middle */
-.nv-mapchip{font-size:18px;font-weight:600;line-height:1.25;background:var(--panel,#17191c);border:1px solid var(--line,#2c3036);border-radius:12px;padding:5px 12px;max-width:250px;max-width:min(250px,42%);box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.nv-bot{display:flex;align-items:center;gap:10px;max-width:100%;background:var(--panel,#17191c);border:1px solid var(--line,#2c3036);border-radius:16px;padding:6px 8px 6px 14px;box-shadow:0 6px 22px rgba(0,0,0,.45)}
-.nv-e{display:flex;align-items:baseline;gap:6px;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden}
-.nv-bot .nv-bb{flex:0 0 auto}
-.nv-eta,.nv-rem{font-size:22px;font-weight:700}
+.nv-toast{font-size:18px;font-weight:600;line-height:1.25;background:var(--panel,#17191c);border:1px solid var(--line,#2c3036);border-radius:12px;padding:6px 12px;max-width:420px;max-width:min(420px,100%);box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+.nv-bot{display:flex;align-items:center;height:56px;box-sizing:border-box;max-width:100%;background:var(--panel,#17191c);border:1px solid var(--line,#2c3036);border-radius:16px;padding:0 0 0 14px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+.nv-ebox{display:flex;align-items:baseline;gap:6px 12px;min-width:0;flex:0 1 auto;padding-right:12px;white-space:nowrap;overflow:hidden}
+.nv-e{display:flex;align-items:baseline;gap:5px;white-space:nowrap;flex:0 0 auto}
+.nv-eta{font-size:28px;font-weight:700;line-height:1}
 .nv-el{font-size:18px;color:var(--dim,#8d949e)}
+.nv-rem{font-size:20px;font-weight:600;line-height:1;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .nv-bb{min-height:56px;min-width:56px;padding:0 14px;border-radius:12px;border:1px solid var(--line,#2c3036);background:var(--panel2,#202327);color:var(--text,#f4f5f6);font:inherit;font-size:18px;font-weight:700;white-space:nowrap}
+.nv-bot .nv-bb{flex:0 0 56px;width:56px;height:56px;padding:0;border:0;border-left:1px solid var(--line,#2c3036);border-radius:0;background:none;display:flex;align-items:center;justify-content:center}
+.nv-bot .nv-bb svg{width:28px;height:28px;display:block}
 .nv-endb{border-color:var(--danger,#ff5d55);color:var(--danger,#ff5d55)}
-.nv-vb{display:flex;align-items:center;gap:6px}
-.nv-spk{width:26px;height:26px;flex:0 0 26px}
-.nv-muted .nv-spk-w{display:none}
-.nv-muted{color:var(--dim,#8d949e)}
-/* an app sheet is open over the map: one-line strip in the gap above the sheet */
+.nv-bot .nv-endb{border-left-color:var(--line,#2c3036)}
+.nv-vb .w2,.nv-vb .x{display:none}
+.nv-v-full .w2{display:inline}
+.nv-v-off .w1{display:none} .nv-v-off .x{display:inline} .nv-v-off{color:var(--dim,#8d949e)}
+/* an app sheet is open over the map: only a one-line strip of the card stays, in the gap above the sheet */
 #navBar.nv-compact{z-index:11}
+.nv-compact .nv-col,.nv-compact .nv-pillbox,.nv-compact .nv-foot,.nv-compact .nv-lanes,.nv-compact .nv-then,.nv-compact .nv-thenc,.nv-compact .nv-road{display:none!important}
 /* the strip is sized in rem like the sheet under it (1 rem = 16 px on a 1024x600 screen), so it is not zoomed */
 .nv-compact .nv-top{left:0;top:0;right:60px;max-width:none;height:8%;min-height:34px;padding:0 10px;border-radius:0 0 14px 0;border-top:0;border-left:0;overflow:hidden;display:flex;align-items:center;zoom:1}
-.nv-compact .nv-main{flex:1 1 0;min-width:0}
+.nv-compact .nv-main{flex:1 1 0;min-width:0;height:auto;min-height:0}
 .nv-compact .nv-arrow{width:2rem;height:2rem;flex-basis:2rem}
 .nv-compact .nv-dcol{display:flex;align-items:baseline;gap:4px;min-width:0}
 .nv-compact .nv-dist{font-size:1.5rem}
 .nv-compact .nv-unit{font-size:1.125rem}
 .nv-compact .nv-ins{font-size:1.1875rem;-webkit-line-clamp:1}
-.nv-compact .nv-road,.nv-compact .nv-lanes,.nv-compact .nv-then,.nv-compact .nv-stat,.nv-compact .nv-foot{display:none!important}
 @media (orientation:portrait),(max-width:720px){
   .nv-compact .nv-top{display:none}
-  .nv-top{right:8px}
 }
-/* portrait: the map area is short, so the +/- buttons go (pinch still zooms) and the ETA strip may wrap instead of being cut */
+/* a short map (a phone on its side): no +/- (pinch zooms), and the bar gives way while the demo controls are open */
+@media (orientation:landscape) and (max-height:479px){
+  .nv-col .nv-zb{display:none}
+  .nv-ddopen .nv-foot{display:none}
+  .nv-ddx{margin-top:24px}
+  .nv-ebox{flex-direction:column;align-items:flex-start;gap:3px}
+  .nv-eta{font-size:22px} .nv-rem{font-size:18px}
+}
+/* portrait phone: while guiding the left-panel tiles give their room to the map (see body.nv-guide below); the card runs
+   across the top of the map, the pill hangs under it at the right, the bar sits at the bottom with the buttons beside it */
 @media (orientation:portrait){
-  .nv-ctl .nv-zb{display:none}
-  .nv-bot{flex-wrap:wrap;row-gap:4px}
-  .nv-e{overflow:visible}
+  .nv-top{right:8px;max-width:none}
+  .nv-pilled .nv-pillbox{top:var(--nvcb,98px)}
+  .nv-idle.nv-pilled .nv-pillbox{top:8px}
+  .nv-col,.nv-pilled .nv-col{top:auto;bottom:var(--nvfb,26px);flex-direction:column-reverse}
+  .nv-col .nv-zb{display:none}
+  .nv-ebox{flex-direction:column;align-items:flex-start;gap:3px}
+  .nv-eta{font-size:22px} .nv-rem{font-size:18px}
+  body.nv-guide:not(.parked) #nvGlance{display:none!important}
 }
 
 /* ---- Navigation pane ---- */
@@ -1051,41 +1111,14 @@ body.night #mapG .ng-ctl{visibility:hidden}
 }
 body.ng-on #mapNote{display:none!important}
 
-/* ---- satellite switch ---- */
-.nv-satb{font-size:18px;padding:0 10px}
-.nv-satb.on{background:var(--accent,#3e8bff);color:var(--onaccent,#fff);border-color:transparent}
-#nvSatCtl{z-index:5}
-body.app #nvSatCtl,body.night #nvSatCtl{display:none!important}
 .nv-more{display:flex;gap:8px;flex-wrap:wrap}
 .nv-more .nv-half{flex:1 1 220px;width:auto}
 
-/* ---- demo drive: control strip on the map (hazard stripes: it can never be read as real navigation) and the picker ---- */
-.nv-dd{display:flex;flex-direction:column;gap:4px;max-width:100%;padding:4px 8px 6px 10px;border-radius:16px;border:2px solid var(--warn,#f5b83d);color:var(--text,#f4f5f6);
-  background:repeating-linear-gradient(135deg,rgba(245,184,61,.22) 0 14px,transparent 14px 28px),var(--panel,#17191c);box-shadow:0 6px 22px rgba(0,0,0,.45)}
-.nv-ddlab{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;line-height:1.15}
-.nv-ddt{font-size:18px;font-weight:800;letter-spacing:.06em;color:var(--warn,#f5b83d);white-space:nowrap}
-.nv-dds{font-size:18px;font-weight:600}
-.nv-ddrow{display:flex;flex-wrap:wrap;gap:6px}
-.nv-dd .nv-bb{flex:0 0 auto}
-.nv-ddr{padding:0 6px}
-.nv-ddr.on{background:var(--warn,#f5b83d);border-color:var(--warn,#f5b83d);color:#111}
-.nv-dd .nv-bb:disabled{opacity:.45}
+/* ---- demo drive: the picker (the controls on the map are in the overlay section) ---- */
 .nv-demo{display:flex;flex-direction:column;gap:10px}
 .nv-ddgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .nv-ddgrid .nv-btn{min-height:64px;min-width:0}
 @media (orientation:portrait),(max-width:720px){.nv-ddgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.nv-ddcyc,.nv-ddeta{display:none}
-@media (orientation:portrait),(max-width:720px){
-  .nv-dd .nv-ddr{display:none}
-  .nv-dd .nv-ddcyc{display:block}
-  .nv-dd .nv-bb{padding:0 8px}
-  .nv-dds{display:none}
-  .nv-dds.nv-ddeta{display:inline}
-  /* a short map: the strip carries the DEMO label and the ETA, so the banner keeps only its main line */
-  .nv-ddon .nv-bot,.nv-ddon .nv-then,.nv-ddon .nv-stat,.nv-ddon .nv-lanes{display:none!important}
-  .nv-ddlab{flex:1 1 100%}
-  .nv-dd{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px}
-}
 
 /* ===== module: adv ===== */
 /* Ridgeline Dash 3 - Adventure module (round 3). Everything is scoped to #p-adv / .adv-*; colours come from the theme variables only. */
@@ -1475,7 +1508,7 @@ body.app #nvSatCtl,body.night #nvSatCtl{display:none!important}
 #p-nav.on{display:block}
 /* map controls of the 3D map sit under the single re-centre button; the guidance card stops short of that column.
    px, not rem: both are zoomed by the dash scale (--nvz, see mod_nav.css), so they keep clear of each other at every screen size */
-.nv-ctl{top:84px} .nv-top{right:74px}
+.nv-ctl{top:84px}
 /* an app sheet is open while guidance runs: the sheet starts under a one-line guidance strip */
 @media (orientation:landscape){
   body.navon.app #app{top:3rem}
@@ -1489,7 +1522,7 @@ body.app #nvSatCtl,body.night #nvSatCtl{display:none!important}
   /* a dismissible start-up note must not sit on the guidance card: same treatment as while an app is open */
   body.navon #compat:not(.hard){display:none!important}
 }
-body.night #navBar .nv-foot,body.night .nv-ctl{visibility:hidden}
+body.night #navBar .nv-foot,body.night #navBar .nv-pillbox,body.night .nv-col,body.night .nv-ctl{visibility:hidden}
 
 /* ===== one product: the modules take the core's control language ===== */
 /* radii: 12 px controls, 16 px tiles (the core's .75rem / 1rem) */
@@ -1850,7 +1883,7 @@ body.moving .adv-spin{animation:none}
         </div>
         <div class="tabp" data-p="b">
           <div class="setg" id="abGrid">
-            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-27 05:00 UTC</div></div>
+            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.5.0</div><div class="sub" id="abBuild">2026-12-27 06:24 UTC</div></div>
             <div class="tile"><div class="lab">Offline copy</div><div class="val" id="abSw">–</div><div class="sub" id="abSwS"></div></div>
             <button class="btn pri" id="btnWel">Run setup</button>
             <button class="btn" id="btnUpd">Check update</button>
@@ -4579,7 +4612,7 @@ $('btnErase').onclick=function(){
    part3d.js: launch pieces (still inside the core's one IIFE): theme gallery, diagnostics list, Status page,
    Welcome flow, install help, update prompt, ?app= shortcuts.
    ==================================================================================================================== */
-var RD_VERSION='3.5.0',RD_BUILD='2026-12-27 05:00 UTC';
+var RD_VERSION='3.5.0',RD_BUILD='2026-12-27 06:24 UTC';
 var isTopWin=false;try{isTopWin=window.top===window;}catch(e){}
 /* navigator.serviceWorker throws inside a sandboxed frame (the preview), so it is only ever read through this */
 function swc(){try{return navigator.serviceWorker||null;}catch(e){return null;}}
@@ -6586,7 +6619,7 @@ var Core=(function(){
         t='Take '+(s.exitNo?'exit '+s.exitNo.split(/[;,]/)[0]:'the exit')+(sd?' on the '+sd:'');
         return t+(s.dest?' toward '+s.dest.split(',')[0]:onto(s));
       case 'fork':return 'Keep '+(sd||'straight')+' at the fork'+(s.dest?' toward '+s.dest.split(',')[0]:onto(s));
-      case 'end_of_road':return 'At the end of the road, turn '+(sd||'')+onto(s);
+      case 'end_of_road':return 'At the end of the road, '+(sd?'turn '+sd:'continue')+onto(s);
       case 'roundabout':return 'At the roundabout, take the '+(s.rbExit?ordinal(s.rbExit)+' exit':'exit')+onto(s);
       case 'exit_roundabout':return 'Leave the roundabout'+onto(s);
       case 'ferry':return 'Take the ferry'+(roadName(s)?' ('+roadName(s)+')':'');
@@ -6618,11 +6651,12 @@ var Core=(function(){
     var ins=speakInstr(s,destName);
     if(stage==='near'){
       var t=ins+'.';
+      if(s.type==='arrive'){var sdw=sideWord(s.mod||'');return 'Your destination'+(destName?', '+destName+',':'')+' is just ahead'+(sdw?' on the '+sdw:'')+'.';}
       if(next&&typeof gap==='number'&&gap<=200&&next.type!=='arrive')t+=(gap<=80?' Then immediately ':' Then ')+lc(speakInstr(next,destName))+'.';
       else if(next&&next.type==='arrive'&&typeof gap==='number'&&gap<=200)t+=' Then you will arrive.';
       return t;
     }
-    if(s.type==='arrive')return 'In '+fmtDist(dist,units).say+', you will arrive at '+(destName||'your destination')+'.';
+    if(s.type==='arrive')return 'In '+fmtDist(dist,units).say+', you will arrive at '+(destName||'your destination')+(sideWord(s.mod||'')?', on the '+sideWord(s.mod||''):'')+'.';
     return 'In '+fmtDist(dist,units).say+', '+lc(ins)+'.';
   }
   /* speed-aware prompt distances (metres) */
@@ -6699,9 +6733,10 @@ var Core=(function(){
   }
   function cleanFav(f){f=(f&&typeof f==='object')?f:{};return {home:cleanPlace(f.home,'home'),work:cleanPlace(f.work,'work')};}
   function cleanRecents(a){var o=[];if(a&&a.length&&typeof a!=='string'){for(var i=0;i<a.length&&i<50&&o.length<6;i++){var p=cleanPlace(a[i],'recent');if(p)o.push(p);}}return o;}
-  var SET_DEF={engine:'auto',style:'auto',north:false,voice:'full',offline:'auto',provider:'osrm',gtype:'roadmap',gtraffic:true,gack:false,handoff:'url',sat:false};
-  var SET_BOOL={north:1,gtraffic:1,gack:1,sat:1};
-  var SET_ENUM={gtype:['roadmap','satellite','terrain'],handoff:['url','intent'],engine:['auto','3d','2d','classic','google'],style:['auto','day','night'],voice:['full','alerts','off'],offline:['auto','always','never'],provider:['osrm','valhalla']};
+  var SET_DEF={engine:'auto',style:'auto',north:false,voice:'full',offline:'auto',provider:'osrm',gtype:'roadmap',gtraffic:true,gack:false,handoff:'url',sat:false,layout:'clean',autohide:true,hidePoi:true,tileA:'range',tileB:'temp'};
+  var SET_BOOL={north:1,gtraffic:1,gack:1,sat:1,autohide:1,hidePoi:1};
+  var TILE_OPTS=['range','temp','alt','drive','cool','fuel','clock'];
+  var SET_ENUM={gtype:['roadmap','satellite','terrain'],handoff:['url','intent'],engine:['auto','3d','2d','classic','google'],style:['auto','day','night'],voice:['full','alerts','off'],offline:['auto','always','never'],provider:['osrm','valhalla'],layout:['clean','detail'],tileA:TILE_OPTS,tileB:TILE_OPTS};
   function cleanSet(s){
     var o={},k;s=(s&&typeof s==='object')?s:{};
     for(k in SET_DEF){if(SET_DEF.hasOwnProperty(k)){o[k]=SET_BOOL[k]?(typeof s[k]==='boolean'?s[k]:SET_DEF[k]):(SET_ENUM[k].indexOf(s[k])>=0?s[k]:SET_DEF[k]);}}
@@ -6734,6 +6769,136 @@ var Core=(function(){
     var v=kmh||0,z=v<20?17:(v<50?16.5:(v<80?15.8:(v<105?15.1:14.4)));
     if(typeof toTurn==='number'&&toTurn<250)z=Math.min(17.3,z+0.6);
     return z;
+  }
+
+  /* ---- camera: continuous zoom and pitch from speed (closer and flatter in town, further and more tilted on a highway),
+     eased in for the junction as a manoeuvre comes up. kmh, metres to the turn -> {zoom, pitch, boost 0..1} */
+  function lerpTab(t,x){
+    if(x<=t[0][0])return t[0][1];
+    for(var i=1;i<t.length;i++){if(x<=t[i][0]){var a=t[i-1],b=t[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}}
+    return t[t.length-1][1];
+  }
+  var CAM_Z=[[0,17.2],[30,16.9],[60,16.2],[90,15.4],[120,14.8]],CAM_P=[[0,38],[40,44],[100,60]];
+  function camFor(kmh,toTurn){
+    var v=Math.max(0,kmh||0),z=lerpTab(CAM_Z,v),p=lerpTab(CAM_P,v),f=0;
+    if(typeof toTurn==='number'&&isFinite(toTurn)){
+      var near=v>=80?1200:(v>=50?600:350);
+      f=Math.max(0,Math.min(1,(near-toTurn)/(near-60)));f=f*f*(3-2*f);
+      z=z+f*(Math.max(z,17.3)-z);p=p-f*(p-42)*0.7;
+    }
+    return {zoom:Math.round(z*100)/100,pitch:Math.round(p),boost:f};
+  }
+  /* one smoothing step for the camera: bearing by the shortest way with a turn-rate limit, zoom and pitch eased */
+  function camStep(c,t,dt){
+    dt=Math.max(0.02,Math.min(1,dt||0.25));
+    var k=1-Math.exp(-dt/0.45),sd=angDiff(c.h,t.h),d=Math.abs(sd),lim=120*dt,sgn=sd<0?-1:1,step=Math.min(d*k*1.6,lim);
+    if(d<0.4)step=d;
+    var h=((c.h+sgn*step)%360+360)%360,kz=1-Math.exp(-dt/0.9),dz=(t.z-c.z)*kz,zl=0.6*dt;
+    if(dz>zl)dz=zl;if(dz<-zl)dz=-zl;
+    if(Math.abs(t.z-c.z)<0.01)dz=t.z-c.z;
+    var dp=(t.p-c.p)*kz,pl=12*dt;if(dp>pl)dp=pl;if(dp<-pl)dp=-pl;if(Math.abs(t.p-c.p)<0.5)dp=t.p-c.p;
+    return {h:h,z:c.z+dz,p:c.p+dp};
+  }
+  /* where the truck sits on the map box: lower third, centred in the part no overlay covers.
+     box {w,h}; clear = px taken by overlays at each edge {top,bottom,left,right}. -> MapLibre padding */
+  function camPad(box,clear,flat){
+    var w=box.w||0,h=box.h||0,c=clear||{},cb=Math.max(0,c.bottom||0),ct=Math.max(0,c.top||0),cl=Math.max(0,c.left||0),cr=Math.max(0,c.right||0);
+    var y=Math.round(h*(flat?0.6:0.68)),lo=ct+40,hi=h-cb-44;
+    if(hi<lo){y=Math.round((ct+h-cb)/2);}else{if(y>hi)y=hi;if(y<lo)y=lo;}
+    if(cl+cr>w-120){cl=0;cr=0;}
+    /* a point sits at the centre of the padded box: top - bottom = 2y - h */
+    var d=2*y-h,pt=d>0?d:0,pb=d<0?-d:0;
+    return {top:pt,bottom:pb,left:cl,right:cr,x:Math.round(cl+(w-cl-cr)/2),y:y};
+  }
+  /* cumulative length in web-mercator units (what the map's line-progress measures): fraction of the route already driven */
+  function mercY(lat){var s=Math.sin(lat*D2R);return 0.5-Math.log((1+s)/(1-s))/(4*Math.PI);}
+  function mercCum(coords){
+    var cum=[0],px=0,py=0,x,y;
+    for(var i=0;i<coords.length;i++){x=(coords[i][1]+180)/360;y=mercY(coords[i][0]);if(i)cum.push(cum[i-1]+Math.sqrt((x-px)*(x-px)+(y-py)*(y-py)));px=x;py=y;}
+    return cum;
+  }
+  function doneFrac(route,pr){
+    if(!route||!pr||!route.coords||route.coords.length<2)return 0;
+    if(!route.merc)route.merc=mercCum(route.coords);
+    var m=route.merc,i=Math.max(0,Math.min(m.length-2,pr.i||0)),tot=m[m.length-1];
+    if(!(tot>0))return 0;
+    return Math.max(0,Math.min(1,(m[i]+(m[i+1]-m[i])*(pr.t||0))/tot));
+  }
+  /* the piece of the route between two distances along it, as [lat,lon] points */
+  function subPath(route,a0,a1){
+    var c=route.coords,cum=route.cum,n=c.length,o=[],i;
+    a0=Math.max(0,a0);a1=Math.min(cum[n-1],a1);
+    if(!(a1>a0))return o;
+    var p0=pointAt(route,a0);o.push([p0.lat,p0.lon]);
+    for(i=1;i<n-1;i++){if(cum[i]>a0+0.01&&cum[i]<a1-0.01)o.push([c[i][0],c[i][1]]);if(cum[i]>=a1)break;}
+    var p1=pointAt(route,a1);o.push([p1.lat,p1.lon]);
+    return o;
+  }
+  /* the arrow drawn on the map through the next manoeuvre: a shaft along the route's own geometry and a head at its end.
+     before/after = metres of shaft either side of the manoeuvre point; hw/hl = head half-width and length in metres */
+  function manArrow(route,along,before,after,hw,hl){
+    if(!route||!route.coords||route.coords.length<2)return null;
+    var tot=route.cum[route.cum.length-1],a0=Math.max(0,along-before),a1=Math.min(tot,along+after);
+    if(a1-a0<2)return null;
+    var line=subPath(route,a0,a1);
+    if(line.length<2)return null;
+    var e=line[line.length-1],q=line[line.length-2],k=line.length-2;
+    while(k>0&&hav({lat:q[0],lon:q[1]},{lat:e[0],lon:e[1]})<1){k--;q=line[k];}
+    var b=bearing({lat:q[0],lon:q[1]},{lat:e[0],lon:e[1]})*D2R,ky=1/110540,kx=1/(111320*Math.cos(e[0]*D2R));
+    var fx=Math.sin(b),fy=Math.cos(b),sx=fy,sy=-fx;
+    var tip=[e[0]+fy*hl*ky,e[1]+fx*hl*kx],l=[e[0]+sy*hw*ky,e[1]+sx*hw*kx],r=[e[0]-sy*hw*ky,e[1]-sx*hw*kx];
+    return {line:line,head:[tip,l,r,tip],brg:(b/D2R+360)%360};
+  }
+  /* metres per screen pixel at a zoom (512 px tiles, as the 3D map counts them) */
+  function mPerPx(lat,zoom){return 78271.517*Math.cos(lat*D2R)/Math.pow(2,zoom);}
+  /* ---- the turn card: what to print beside the arrow. The arrow says the manoeuvre, the words say where to.
+     -> {main, sub}: main is the road / exit / place, sub an optional short second line */
+  function cardText(s,destName){
+    var n=roadName(s),m=s.mod||'',sd=sideWord(m),d=s.dest?String(s.dest).split(',')[0]:'';
+    switch(s.type){
+      case 'arrive':return {main:destName||'Destination',sub:sd?'on the '+sd:'arriving'};
+      case 'depart':return {main:n||'Start',sub:''};
+      case 'roundabout':return {main:n||(s.rbExit?ordinal(s.rbExit)+' exit':'Roundabout'),sub:n&&s.rbExit?ordinal(s.rbExit)+' exit':''};
+      case 'ramp_off':return {main:(s.exitNo?'Exit '+String(s.exitNo).split(/[;,]/)[0]:'Exit')+(d?' \u00b7 '+d:(n?' \u00b7 '+n:'')),sub:''};
+      case 'ramp_on':case 'fork':case 'merge':
+        return {main:d?'toward '+d:(n||(s.type==='fork'?'Keep '+(sd||'straight'):(s.type==='merge'?'Merge':'Ramp'))),sub:d&&n?n:''};
+      case 'ferry':return {main:n?'Ferry \u00b7 '+n:'Ferry',sub:''};
+      case 'uturn':return {main:'U-turn',sub:n};
+      default:
+        if(m==='uturn')return {main:'U-turn',sub:n};
+        return {main:n||(d?'toward '+d:instruction(s,destName)),sub:''};
+    }
+  }
+  /* when the slim extras of the card show: lanes only near the turn, the "then" chip only when two turns come close together */
+  function lanesNear(toTurn,kmh){return typeof toTurn==='number'&&toTurn<((kmh||0)>=80?1500:500);}
+  function thenNear(gap,kmh){return typeof gap==='number'&&gap>=0&&gap<=Math.max(250,Math.min(600,(kmh||0)/3.6*12));}
+  /* ---- cartography while guiding: which style layers to hide (places, house numbers, minor labels) and which road-name
+     labels to enlarge. layers = the style's layer list -> [{id, hide:true} | {id, size:<bigger text-size>}] */
+  var HIDE_SL={poi:1,pois:1,housenumber:1,aerodrome_label:1,mountain_peak:1,water_name:1,waterway:1,park:1};
+  function scaleSize(v,k){
+    if(typeof v==='number')return Math.round(v*k*10)/10;
+    if(v&&typeof v==='object'&&!Array.isArray(v)&&v.stops){var o={},q;for(q in v){if(v.hasOwnProperty(q))o[q]=v[q];}o.stops=v.stops.map(function(s){return [s[0],typeof s[1]==='number'?Math.round(s[1]*k*10)/10:s[1]];});return o;}
+    if(Array.isArray(v)&&(v[0]==='interpolate'||v[0]==='step')){
+      var a=v.slice(),i=v[0]==='interpolate'?4:2,st=v[0]==='interpolate'?2:2;
+      if(v[0]==='step'&&typeof a[2]==='number')a[2]=Math.round(a[2]*k*10)/10;
+      for(i=v[0]==='interpolate'?4:4;i<a.length;i+=st){if(typeof a[i]==='number')a[i]=Math.round(a[i]*k*10)/10;else return null;}
+      return a;
+    }
+    return null;
+  }
+  function cartoPlan(layers,o){
+    var out=[],i,L,sl,id,lay,sz;o=o||{};
+    for(i=0;i<(layers?layers.length:0);i++){
+      L=layers[i];if(!L||L.type!=='symbol'||!L.id||String(L.id).indexOf('rd-')===0)continue;
+      sl=L['source-layer']||'';id=String(L.id).toLowerCase();lay=L.layout||{};
+      if(o.hide!==false&&(HIDE_SL[sl]||/(^|[_-])poi|housenum|transit|aerodrome|airport|peak|water[_-]?name|waterway/.test(id)||
+        ((sl==='place'||sl==='places')&&/other|village|hamlet|suburb|neighbou?rhood|quarter|isolated|locality/.test(id)))){out.push({id:L.id,hide:true});continue;}
+      if((sl==='transportation_name'||sl==='roads'||/road[_-]?label|highway[_-]?name|roads?[_-]?labels?/.test(id))&&lay['text-field']){
+        sz=scaleSize(lay['text-size']===undefined?16:lay['text-size'],o.scale||1.3);
+        if(sz!==null)out.push({id:L.id,size:sz,was:lay['text-size']===undefined?16:lay['text-size']});
+      }
+    }
+    return out;
   }
 
   /* ---- which map engine and which tile source
@@ -7046,7 +7211,7 @@ var Core=(function(){
     fmtDist:fmtDist,fmtDur:fmtDur,ordinal:ordinal,instruction:instruction,speakName:speakName,speakInstr:speakInstr,spoken:spoken,
     promptDistances:promptDistances,duePrompt:duePrompt,voiceAllows:voiceAllows,offThreshold:offThreshold,offRoute:offRoute,arrived:arrived,
     destGap:destGap,deadReckon:deadReckon,etaAdapt:etaAdapt,cleanPlace:cleanPlace,cleanFav:cleanFav,cleanRecents:cleanRecents,cleanSet:cleanSet,cleanSteps:cleanSteps,cleanLanes:cleanLanes,
-    zoomForSpeed:zoomForSpeed,pickMap:pickMap,SAT:SAT,satUrl:satUrl,satState:satState,satBefore:satBefore,satLimited:satLimited,googleBlock:googleBlock,gErrCode:gErrCode,gErrText:gErrText,gKeyCheck:gKeyCheck,gMask:gMask,gScriptUrl:gScriptUrl,gmapsUrl:gmapsUrl,gmapsIntent:gmapsIntent,offlineLabel:offlineLabel,inBounds:inBounds,beeline:beeline,relWords:relWords,
+    zoomForSpeed:zoomForSpeed,camFor:camFor,camStep:camStep,camPad:camPad,mercCum:mercCum,doneFrac:doneFrac,subPath:subPath,manArrow:manArrow,mPerPx:mPerPx,cardText:cardText,lanesNear:lanesNear,thenNear:thenNear,cartoPlan:cartoPlan,scaleSize:scaleSize,TILE_OPTS:TILE_OPTS,pickMap:pickMap,SAT:SAT,satUrl:satUrl,satState:satState,satBefore:satBefore,satLimited:satLimited,googleBlock:googleBlock,gErrCode:gErrCode,gErrText:gErrText,gKeyCheck:gKeyCheck,gMask:gMask,gScriptUrl:gScriptUrl,gmapsUrl:gmapsUrl,gmapsIntent:gmapsIntent,offlineLabel:offlineLabel,inBounds:inBounds,beeline:beeline,relWords:relWords,
     fromPhoton:fromPhoton,fromNominatim:fromNominatim,photonUrl:photonUrl,nominatimUrl:nominatimUrl,
     prepOnlineStyle:prepOnlineStyle,offlineStyle:offlineStyle,demoRoute:demoRoute,OFM_ATTR:OFM_ATTR,PM_ATTR:PM_ATTR};
 })();
@@ -7415,10 +7580,8 @@ function satToggle(v){
   if(P.root)paintPane();
 }
 function paintSat(){
-  var on=satNow(),lab=on?'Map':'Sat',aria=on?'Show the normal map':'Show satellite pictures';
-  if(B.sat){put(B.sat,lab);B.sat.setAttribute('aria-label',aria);B.sat.className='nv-cb nv-satb'+(on?' on':'');}
-  if(B.sat2){put(B.sat2,lab);B.sat2.setAttribute('aria-label',aria);B.sat2.className='nv-cb nv-satb'+(on?' on':'');}
-  if(B.satCtl)show(B.satCtl,!GL.shown&&!G.shown&&!!lfMap());
+  var on=satNow(),lab=on?'Map':'Sat',aria=(on?'Show the normal map':'Show satellite pictures')+'. Hold to switch north up or heading up';
+  if(B.sat){put(B.sat,lab);setAttr(B.sat,'aria-label',aria);setCls(B.sat,'nv-cb nv-satb'+(on?' on':''));}
 }
 
 /* ---------- Google Maps (optional engine; needs the owner's own key) ----------
@@ -7532,9 +7695,9 @@ function gFollow(st){
   var m=G.map,M=gm();if(!m||!G.ready||!M)return;
   var p=curPos(st);if(!p)return;
   var spd=curSpeed(st),h=curHeading(st);
-  if(typeof h==='number'&&(spd>4||nav.sim))camState.h=h;
+  if(typeof h==='number'&&(spd>4||nav.sim))camState.th=h;
   try{
-    var hd=Math.round(camState.h/3)*3;
+    var hd=Math.round(camState.th/3)*3;
     if(!G.marker&&M.Marker){G.marker=new M.Marker({map:m,position:gLL(p.lat,p.lon),clickable:false,zIndex:999,title:'Truck'});}
     if(G.marker){
       G.marker.setPosition(gLL(p.lat,p.lon));
@@ -7732,15 +7895,21 @@ function glOverlays(){
     if(!m.getSource('rd-route')){
       m.addSource('rd-crumb',{type:'geojson',data:fc([])});
       m.addSource('rd-alt',{type:'geojson',data:fc([])});
-      m.addSource('rd-route',{type:'geojson',data:fc([])});
+      m.addSource('rd-route',{type:'geojson',lineMetrics:true,data:fc([])});
+      m.addSource('rd-man',{type:'geojson',data:fc([])});
       m.addSource('rd-line',{type:'geojson',data:fc([])});
       var lay={'line-cap':'round','line-join':'round'};
       m.addLayer({id:'rd-crumb',type:'line',source:'rd-crumb',layout:lay,paint:{'line-color':'#3ecf8e','line-width':3,'line-opacity':0.8}});
       m.addLayer({id:'rd-alt-c',type:'line',source:'rd-alt',layout:lay,paint:{'line-color':'#10151c','line-width':9,'line-opacity':0.7}});
       m.addLayer({id:'rd-alt',type:'line',source:'rd-alt',layout:lay,paint:{'line-color':'#9cc0ff','line-width':5,'line-dasharray':[1.5,1.5]}});
-      m.addLayer({id:'rd-route-c',type:'line',source:'rd-route',layout:lay,paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],8,6,16,13]}});
+      m.addLayer({id:'rd-route-c',type:'line',source:'rd-route',layout:lay,paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],8,6,16,14]}});
       m.addLayer({id:'rd-route',type:'line',source:'rd-route',layout:lay,paint:{'line-color':'#2f7bff','line-width':['interpolate',['linear'],['zoom'],8,3.5,16,9]}});
       m.addLayer({id:'rd-line',type:'line',source:'rd-line',layout:lay,paint:{'line-color':'#f59e0b','line-width':4,'line-dasharray':[2,2]}});
+      /* the arrow through the next manoeuvre: white on a dark edge, over the route line */
+      m.addLayer({id:'rd-man-c',type:'line',source:'rd-man',layout:lay,paint:{'line-color':'#0b1220','line-width':['case',['==',['geometry-type'],'Polygon'],5,13]}});
+      m.addLayer({id:'rd-man',type:'line',source:'rd-man',filter:['==',['geometry-type'],'LineString'],layout:lay,paint:{'line-color':'#ffffff','line-width':8}});
+      m.addLayer({id:'rd-man-h',type:'fill',source:'rd-man',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':'#ffffff'}});
+      UI.frac=-1;UI.man='';UI.carto=null;
     }
   }catch(e){}
   satApply(ST());
@@ -7758,7 +7927,8 @@ function glDraw(){
     if(m.getSource('rd-alt'))m.getSource('rd-alt').setData(fc(alt));
     if(m.getSource('rd-route'))m.getSource('rd-route').setData(fc(main));
     if(m.getSource('rd-line'))m.getSource('rd-line').setData(fc(line));
-    GL.drawn={main:main.length,alt:alt.length,line:line.length};
+    GL.drawn={main:main.length,alt:alt.length,line:line.length};UI.frac=-1;UI.man='';UI.manN=0;
+    if(m.getSource('rd-man'))m.getSource('rd-man').setData(fc([]));
     if(nav.dest&&(nav.active||nav.previewing)){
       if(!GL.destMk){var d=el('div','nv-pin');GL.destMk=new root.maplibregl.Marker({element:d,anchor:'bottom'});}
       GL.destMk.setLngLat([nav.dest.lon,nav.dest.lat]).addTo(m);
@@ -7785,7 +7955,7 @@ function glShow(on){
   if(a)a.style.display=on?'block':'none';
   if(G.shown&&!on)return;                        /* the Google map is up: the classic map stays hidden */
   if(b)b.style.visibility=on?'hidden':'';
-  var mb=$('nvCtl');if(mb)show(mb,on);
+  UI.clr=null;paintCtl();
   lfTiles(!on);
   if(!on)lfDraw();
 }
@@ -7821,7 +7991,10 @@ function glStart(pick,st){
     });
     m.on('data',function(e){if(e&&e.dataType==='source'&&e.tile&&e.sourceId==='rd-sat'){satOk();return;}if(e&&e.dataType==='source'&&e.tile&&e.sourceId&&e.sourceId.indexOf('rd-')!==0){GL.lastOk=Date.now();GL.errs=0;}});
     m.on('render',function(){GL.frames++;});
-    m.on('dragstart',function(){GL.follow=false;paintCtl();});
+    m.on('dragstart',function(){unfollow();});
+    m.on('zoomstart',function(e){if(e&&e.originalEvent&&GL.follow)unfollow();});
+    /* an icon the style names but its sprite does not have: an empty picture instead of a warning per tile */
+    m.on('styleimagemissing',function(e){try{if(e&&e.id&&!m.hasImage(e.id))m.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)});GL.imgMiss=(GL.imgMiss||0)+1;}catch(x){}});
     m.on('style.load',function(){glOverlays();});
     /* long-press (or right-click) drops a pin and offers to navigate there: one press, one yes/no */
     m.on('contextmenu',function(e){if(e&&e.lngLat)dropPin(e.lngLat.lat,e.lngLat.lng);});
@@ -7918,26 +8091,97 @@ function mapEval(st,force){
     glRestyle(pick,st);
   }
 }
-var camState={h:0,z:15};
+var camState={h:0,th:0,z:15,p:0,init:false};
+/* px of the map box that the overlays take at each edge (measured about once a second) */
+function overlayClear(){
+  var t=Date.now();if(UI.clr&&t-UI.clrAt<1000)return UI.clr;
+  var c={top:0,bottom:0,left:0,right:0};
+  try{
+    var box=GL.box.getBoundingClientRect(),r,vis=function(n){return !!(n&&n.style.display!=='none'&&n.offsetParent!==null);};
+    if(nav.active&&!(RD.curApp&&RD.curApp())){
+      if(vis(B.top)){r=B.top.getBoundingClientRect();c.top=Math.max(0,r.bottom-box.top);
+        if(vis(B.lanes)&&B.lanes.firstChild){r=B.lanes.getBoundingClientRect();c.top=Math.max(c.top,r.bottom-box.top);}}
+      if(vis(B.bot)){r=B.bot.getBoundingClientRect();c.bottom=Math.max(0,box.bottom-r.top);}
+    }
+    if(vis(B.ctl)&&box.width>box.height*1.2){r=B.ctl.getBoundingClientRect();if(r.width>0)c.right=Math.max(0,box.right-r.left);}
+  }catch(e){}
+  UI.clr=c;UI.clrAt=t;return c;
+}
+/* the travelled part of the route dimmed, and the arrow through the next manoeuvre */
+var ROUTE_BLUE='#2f7bff',ROUTE_DONE='rgba(126,140,160,0.6)',CASE_DONE='rgba(255,255,255,0.35)';
+function glProgress(st,p){
+  var m=GL.map;if(!m||!m.getLayer('rd-route'))return;
+  var guiding=nav.active&&nav.mode==='route'&&nav.route&&nav.proj&&nav.pg;
+  var f=guiding?Math.round(Core.doneFrac(nav.route,nav.proj)*100000)/100000:0;
+  if(f>=1)f=0.99999;
+  if(f!==UI.frac){
+    UI.frac=f;
+    try{
+      m.setPaintProperty('rd-route','line-gradient',['step',['line-progress'],ROUTE_DONE,f,ROUTE_BLUE]);
+      m.setPaintProperty('rd-route-c','line-gradient',['step',['line-progress'],CASE_DONE,f,'#ffffff']);
+    }catch(e){}
+  }
+  var key='',s=guiding?nav.pg.step:null;
+  if(s&&s.type!=='arrive'&&s.type!=='depart'){
+    var zq=Math.round(m.getZoom()*2)/2;
+    key=nav.stepIdx+'|'+zq+'|'+Math.round(nav.route.dist);
+    if(key!==UI.man){
+      var mpp=Core.mPerPx(p.lat,zq),a=Core.manArrow(nav.route,s.along,Math.max(28,64*mpp),Math.max(24,52*mpp),13*mpp,21*mpp),fs=[];
+      if(a){
+        var ln=[],hd=[],i;for(i=0;i<a.line.length;i++)ln.push([a.line[i][1],a.line[i][0]]);for(i=0;i<a.head.length;i++)hd.push([a.head[i][1],a.head[i][0]]);
+        fs.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:ln}});fs.push({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[hd]}});
+      }
+      try{m.getSource('rd-man').setData({type:'FeatureCollection',features:fs});UI.man=key;UI.manN=fs.length;}catch(e){}
+    }
+  }else if(UI.man!==''){
+    try{m.getSource('rd-man').setData({type:'FeatureCollection',features:[]});UI.man='';UI.manN=0;}catch(e){}
+  }
+}
+/* calmer map while driving: places, house numbers and minor labels off, road names larger. Put back when parked. */
+function glCarto(st){
+  var m=GL.map;if(!m||!GL.ready)return;
+  var spd=curSpeed(st),t=Date.now();
+  if(spd>15){UI.drv=true;UI.slowAt=0;}else if(UI.drv&&spd<2){if(!UI.slowAt)UI.slowAt=t;else if(t-UI.slowAt>30000)UI.drv=false;}
+  var want=(nav.active||UI.drv)?(set.hidePoi?'hide':'big'):'';
+  if(UI.carto&&UI.carto.mode===want)return;
+  try{
+    var i,c;
+    if(UI.carto){for(i=0;i<UI.carto.list.length;i++){c=UI.carto.list[i];if(!m.getLayer(c.id))continue;if(c.hide)m.setLayoutProperty(c.id,'visibility',c.vis);else m.setLayoutProperty(c.id,'text-size',c.was);}}
+    UI.carto={mode:want,list:[]};
+    if(!want)return;
+    var layers=(m.getStyle()||{}).layers||[],plan=Core.cartoPlan(layers,{hide:want==='hide',scale:1.3}),byId={};
+    for(i=0;i<layers.length;i++)byId[layers[i].id]=layers[i];
+    for(i=0;i<plan.length;i++){
+      c=plan[i];
+      if(c.hide){c.vis=(byId[c.id].layout&&byId[c.id].layout.visibility)||'visible';if(c.vis==='none')continue;m.setLayoutProperty(c.id,'visibility','none');}
+      else m.setLayoutProperty(c.id,'text-size',c.size);
+      UI.carto.list.push(c);
+    }
+  }catch(e){}
+}
 function glFollow(st,dt){
   var m=GL.map;if(!m||!GL.ready)return;
   var p=curPos(st);if(!p)return;
   var spd=curSpeed(st),h=curHeading(st);
-  if(typeof h==='number'&&(spd>4||nav.sim))camState.h=h;
+  if(typeof h==='number'&&(spd>4||nav.sim))camState.th=h;
   try{
-    GL.marker.setLngLat([p.lon,p.lat]);GL.marker.setRotation(camState.h);
+    GL.marker.setLngLat([p.lon,p.lat]);GL.marker.setRotation(camState.th);
     var mke=GL.marker.getElement?GL.marker.getElement():null;if(mke&&mke.style.visibility)mke.style.visibility='';
+    glProgress(st,p);
     if(!GL.follow)return;
-    var lite=isLite(),pitch=(GL.pick&&GL.pick.pitch&&!lite)?(spd>4||nav.active?55:40):0;
-    var z=Core.zoomForSpeed(spd,nav.active&&nav.pg?nav.pg.toTurn:undefined);
-    if(Math.abs(z-camState.z)>0.25)camState.z=z;
-    var key=p.lat.toFixed(6)+','+p.lon.toFixed(6)+','+Math.round(camState.h)+','+camState.z+','+pitch+','+(set.north?1:0)+(DD.on?',dd':'');
+    /* a finger is on the map: the camera waits (a new camera move would cancel the drag before it starts) */
+    if(UI.touching&&Date.now()-UI.touchAt<8000)return;
+    var lite=isLite(),tilt=!!(GL.pick&&GL.pick.pitch&&!lite),guiding=nav.active&&nav.mode==='route'&&nav.pg;
+    var cf=Core.camFor(spd,guiding?nav.pg.toTurn:undefined);
+    if(nav.active&&nav.mode==='arrived')cf={zoom:17.2,pitch:40};
+    var tgt={h:set.north?0:camState.th,z:Math.max(4,Math.min(19,cf.zoom+UI.zOff)),p:tilt?((spd>4||nav.active)?cf.pitch:40):0};
+    if(!camState.init||lite||!GL.lastCam){camState.h=tgt.h;camState.z=tgt.z;camState.p=tgt.p;camState.init=true;}
+    else{var c=Core.camStep(camState,tgt,dt);camState.h=c.h;camState.z=c.z;camState.p=c.p;}
+    var pad=Core.camPad({w:GL.box.clientWidth||600,h:GL.box.clientHeight||400},overlayClear(),!tgt.p);
+    var key=p.lat.toFixed(6)+','+p.lon.toFixed(6)+','+camState.h.toFixed(1)+','+camState.z.toFixed(2)+','+Math.round(camState.p)+','+pad.top+','+pad.bottom+','+pad.right;
     if(key===GL.lastKey)return;
-    GL.lastKey=key;
-    var hgt=GL.box.clientHeight||400,pt=Math.round(hgt*(pitch?0.42:0.25)),pb=0;
-    /* a demo drive puts its control strip over the lower map: the truck is kept in the clear band above it */
-    if(DD.on&&B.dd){try{pb=Math.round(GL.box.getBoundingClientRect().bottom-B.dd.getBoundingClientRect().top);}catch(e){pb=0;}pb=Math.max(0,Math.min(pb,hgt-pt-70));}
-    var cam={center:[p.lon,p.lat],zoom:camState.z,bearing:set.north?0:camState.h,pitch:pitch,padding:{top:pt,bottom:pb,left:0,right:0}};
+    GL.lastKey=key;GL.pad=pad;
+    var cam={center:[p.lon,p.lat],zoom:camState.z,bearing:camState.h,pitch:camState.p,padding:{top:pad.top,bottom:pad.bottom,left:pad.left,right:pad.right}};
     var first=!GL.lastCam;GL.lastCam=Date.now();
     if(lite||first){m.jumpTo(cam);}
     else{cam.duration=1000;cam.easing=function(t){return t;};cam.essential=true;m.easeTo(cam);}
@@ -7953,13 +8197,20 @@ function glFollow(st,dt){
     }
   }else{GL.frameAt=0;}
 }
-/* the bottom strip must never cover the provider credit: sit just above it, however many lines it wraps to */
+/* the bottom bar must never cover the provider credit: sit just above it, however many lines it wraps to.
+   The distance is kept in --nvfb on #navBar so the portrait button column can stand on the same line. */
 function fitFoot(){
   if(!B.foot)return;
-  var a=null,hgt=0;
-  if(G.shown){B.foot.style.bottom=Math.round(58/navScale()+8)+'px';return;}      /* clear of the Google logo and of the routing credit above it */
-  try{a=GL.shown?doc.querySelector('#map3d .maplibregl-ctrl-attrib'):doc.querySelector('#map .leaflet-control-attribution');if(a)hgt=a.offsetHeight||0;}catch(e){}
-  B.foot.style.bottom=Math.round(Math.max(18,hgt)/navScale()+8)+'px';      /* the strip is zoomed by navScale(), the credit line is not */
+  var a=null,hgt=0,v;
+  if(G.shown){v=Math.round(58/navScale()+8);}      /* clear of the Google logo and of the routing credit above it */
+  else{
+    try{a=GL.shown?doc.querySelector('#map3d .maplibregl-ctrl-attrib'):doc.querySelector('#map .leaflet-control-attribution');if(a)hgt=a.offsetHeight||0;}catch(e){}
+    v=Math.round(Math.max(18,hgt)/navScale()+8);      /* the bar is zoomed by navScale(), the credit line is not */
+  }
+  if(UI.fb===v)return;
+  UI.fb=v;UI.clr=null;
+  B.foot.style.bottom=v+'px';
+  try{var bar=$('navBar');if(bar)bar.style.setProperty('--nvfb',v+'px');}catch(e){}
 }
 function recentre(){G.follow=true;G.lastKey='';gPaintCtl();GL.follow=true;GL.lastKey='';GL.lastCam=0;GL.ovUntil=0;paintCtl();}
 function dropPin(lat,lon){
@@ -7976,9 +8227,10 @@ function overview(){
     var b=new root.maplibregl.LngLatBounds(),c=nav.route.coords,stp=Math.max(1,Math.floor(c.length/500)),i,p=curPos(ST());
     for(i=0;i<c.length;i+=stp)b.extend([c[i][1],c[i][0]]);
     b.extend([c[c.length-1][1],c[c.length-1][0]]);if(p)b.extend([p.lon,p.lat]);
-    GL.follow=false;GL.ovUntil=Date.now()+10000;paintCtl();
+    GL.follow=false;GL.ovUntil=Date.now()+10000;UI.panAt=Date.now();paintCtl();
     m.setPadding({top:0,bottom:0,left:0,right:0});
-    m.fitBounds(b,{padding:{top:150,bottom:90,left:50,right:90},pitch:0,bearing:0,duration:0,maxZoom:15});
+    var hb=GL.box.clientHeight||400,k=navScale();
+    m.fitBounds(b,{padding:{top:Math.min(Math.round(110*k),Math.round(hb*0.3)),bottom:Math.min(Math.round(100*k),Math.round(hb*0.3)),left:Math.round(40*k),right:Math.round(80*k)},pitch:0,bearing:0,duration:0,maxZoom:15});
   }catch(e){}
 }
 /* the guidance card, the bottom strip and the map buttons are laid out in px for a 1024x600 screen;
@@ -8475,81 +8727,142 @@ function laneBox(l,step){
   return b;
 }
 
-/* ---------- the guidance banner (#navBar) ---------- */
+/* ---------- the map overlay (#navBar): turn card, pill slot, button column, bottom bar ---------- */
 var B={};
+var UI={wake:Date.now(),faded:false,ddOpen:0,toast:'',toastAt:0,chipWas:'',panAt:0,zOff:0,clr:null,clrAt:0,man:'',frac:-1,carto:null,drv:false,slowAt:0,guideCls:null,tt:0,ttFor:null};
+var OUTDOOR={expedition:1,trail:1,dune:1,alpine:1};
+function setCls(n,c){if(n&&n.className!==c)n.className=c;}
+function setAttr(n,k,v){if(n&&n.getAttribute(k)!==v)n.setAttribute(k,v);}
+function wake(){UI.wake=Date.now();if(UI.faded){UI.faded=false;if(B.ctl)B.ctl.classList.remove('nv-fade');}}
+/* a note on the map that goes away by itself after 4 s */
+function toast(text){if(!B.toast||!text)return;UI.toast=String(text);UI.toastAt=Date.now();put(B.toast,UI.toast);show(B.toast,true);}
+function unfollow(){GL.follow=false;UI.panAt=Date.now();paintCtl();}
+function offCentre(){
+  if(GL.shown)return !GL.follow;
+  var bf=$('btnFollow');return !!(bf&&bf.classList&&bf.classList.contains('show'));
+}
+function zoomBy(d){
+  wake();
+  if(GL.shown&&GL.map){
+    /* while following, the buttons move the driving zoom and the map stays on the truck */
+    if(GL.follow){var z=Math.max(-3,Math.min(3,UI.zOff+d));camState.z+=z-UI.zOff;UI.zOff=z;GL.lastKey='';glFollow(ST(),0.05);}
+    else{try{if(d>0)GL.map.zoomIn({duration:200});else GL.map.zoomOut({duration:200});}catch(e){}UI.panAt=Date.now();}
+    return;
+  }
+  var lm=lfMap();if(lm){try{if(d>0)lm.zoomIn();else lm.zoomOut();}catch(e){}}
+}
+function toggleNorth(){set.north=!set.north;saveSet();GL.lastKey='';recentre();toast(set.north?'North up':'Heading up');if(P.root)paintPane();}
+function recentreTap(){UI.zOff=0;recentre();if(!GL.shown){var bf=$('btnFollow');if(bf&&bf.classList.contains('show')){try{bf.click();}catch(e){}}}paintCtl();}
+function mkIcon(vb,list){
+  var s=svgEl('svg',{viewBox:vb,'aria-hidden':'true'}),i;
+  for(i=0;i<list.length;i++){var a=list[i],o={d:a[0],fill:a[1]==='f'?'currentColor':'none'};if(a[1]!=='f'){o.stroke='currentColor';o['stroke-width']=a[2]||'2.25';o['stroke-linecap']='round';o['stroke-linejoin']='round';}if(a[3])o['class']=a[3];s.appendChild(svgEl('path',o));}
+  return s;
+}
+/* a button whose long press does a second thing (the press is not also taken as a tap) */
+function ctlBtn(cls,aria,tap,hold){
+  var b=el('button','nv-cb '+cls),t=0,held=false;b.type='button';b.setAttribute('aria-label',aria);
+  b.onclick=function(){if(held){held=false;return;}wake();tap();};
+  if(hold){
+    var dn=function(){held=false;clearTimeout(t);t=setTimeout(function(){held=true;hold();},650);},up=function(){clearTimeout(t);};
+    b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
+    b.addEventListener('contextmenu',function(e){e.preventDefault();});
+  }
+  return b;
+}
+function glanceTile(){
+  var t=el('div','gt'),l=el('span','gl'),v=el('span','gv num'),b=el('b'),u=el('small'),s=el('span','gs');
+  v.appendChild(b);v.appendChild(u);t.appendChild(l);t.appendChild(v);t.appendChild(s);
+  return {box:t,l:l,v:b,u:u,s:s};
+}
 function buildBar(){
   var right=$('right')||doc.body,bar=$('navBar');
   if(!bar){bar=el('div');bar.id='navBar';right.appendChild(bar);}
   var m3=$('map3d');
   if(!m3){m3=el('div');m3.id='map3d';right.insertBefore(m3,right.firstChild?right.firstChild.nextSibling:null);}
   clear(m3);clear(bar);
-  bar.className='nv-bar';m3.className='nv-map3d';m3.style.display='none';
+  bar.className='nv-bar nv-idle';m3.className='nv-map3d';m3.style.display='none';
   GL.box=el('div','nv-glbox');m3.appendChild(GL.box);
-  /* map controls (only with the 3D map) */
-  var ctl=el('div','nv-ctl');ctl.id='nvCtl';
-  B.rec=el('button','nv-cb nv-rec');B.rec.type='button';B.rec.setAttribute('aria-label','Re-centre the map on the truck');B.rec.title='Re-centre';B.rec.onclick=function(){recentre();};
-  var rs=svgEl('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
-  rs.appendChild(svgEl('circle',{cx:12,cy:12,r:6,fill:'none',stroke:'currentColor','stroke-width':'2.25'}));
-  rs.appendChild(svgEl('path',{d:'M12 2v4M12 18v4M2 12h4M18 12h4',fill:'none',stroke:'currentColor','stroke-width':'2.25','stroke-linecap':'round'}));
-  B.rec.appendChild(rs);
-  B.north=el('button','nv-cb','N');B.north.type='button';B.north.setAttribute('aria-label','North up or heading up');
-  B.north.onclick=function(){set.north=!set.north;saveSet();GL.lastKey='';recentre();paintPane();};
-  B.zin=el('button','nv-cb nv-zb','+');B.zin.type='button';B.zin.setAttribute('aria-label','Zoom in');
-  B.zout=el('button','nv-cb nv-zb','\u2212');B.zout.type='button';B.zout.setAttribute('aria-label','Zoom out');
-  B.zin.onclick=function(){if(GL.map){GL.follow=false;paintCtl();try{GL.map.zoomIn({duration:200});}catch(e){}}};
-  B.zout.onclick=function(){if(GL.map){GL.follow=false;paintCtl();try{GL.map.zoomOut({duration:200});}catch(e){}}};
-  B.ov=el('button','nv-cb nv-ov');B.ov.type='button';B.ov.setAttribute('aria-label','Show the whole route');B.ov.title='Route overview';B.ov.onclick=function(){overview();};
-  var os=svgEl('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
-  os.appendChild(svgEl('path',{d:'M6 19c0-6 12-4 12-11',fill:'none',stroke:'currentColor','stroke-width':'2.25','stroke-linecap':'round'}));
-  os.appendChild(svgEl('circle',{cx:6,cy:19,r:2.2,fill:'currentColor'}));os.appendChild(svgEl('circle',{cx:18,cy:6,r:2.6,fill:'none',stroke:'currentColor','stroke-width':'2.25'}));
-  B.ov.appendChild(os);
-  B.sat=el('button','nv-cb nv-satb','Sat');B.sat.type='button';B.sat.onclick=function(){satToggle();};
-  ctl.appendChild(B.rec);ctl.appendChild(B.ov);ctl.appendChild(B.sat);ctl.appendChild(B.north);ctl.appendChild(B.zin);ctl.appendChild(B.zout);
-  /* the same switch for the classic map (its own small column: the 3D controls live inside the 3D map) */
-  B.satCtl=$('nvSatCtl');if(!B.satCtl){B.satCtl=el('div');B.satCtl.id='nvSatCtl';right.appendChild(B.satCtl);}
-  clear(B.satCtl);B.satCtl.className='nv-ctl nv-satctl';
-  B.sat2=el('button','nv-cb nv-satb','Sat');B.sat2.type='button';B.sat2.onclick=function(){satToggle();};B.satCtl.appendChild(B.sat2);
-  m3.appendChild(ctl);show(ctl,false);
+  var old=$('nvSatCtl');if(old&&old.parentNode)old.parentNode.removeChild(old);
   gBuild(right);
-  /* top card */
-  B.top=el('div','nv-top');
+  /* ---- map buttons: one column for the 3D and the classic map (the Google map has its own) ---- */
+  var ctl=el('div','nv-col');ctl.id='nvCtl';B.ctl=ctl;
+  B.zin=ctlBtn('nv-zb','Zoom in',function(){zoomBy(1);});B.zin.id='nvZin';B.zin.appendChild(mkIcon('0 0 24 24',[['M12 5v14M5 12h14','s','2.6']]));
+  B.zout=ctlBtn('nv-zb','Zoom out',function(){zoomBy(-1);});B.zout.id='nvZout';B.zout.appendChild(mkIcon('0 0 24 24',[['M5 12h14','s','2.6']]));
+  B.sat=ctlBtn('nv-satb','Show satellite pictures',function(){satToggle();},toggleNorth);B.sat.id='nvLayer';B.sat.textContent='Sat';
+  B.ov=ctlBtn('nv-ov','Show the whole route',function(){overview();});B.ov.id='nvOv';B.ov.title='Route overview';
+  var os=mkIcon('0 0 24 24',[['M6 19c0-6 12-4 12-11','s']]);os.appendChild(svgEl('circle',{cx:6,cy:19,r:2.2,fill:'currentColor'}));os.appendChild(svgEl('circle',{cx:18,cy:6,r:2.6,fill:'none',stroke:'currentColor','stroke-width':'2.25'}));B.ov.appendChild(os);
+  B.rec=ctlBtn('nv-rec','Re-centre the map on the truck. Hold to switch north up or heading up',recentreTap,toggleNorth);B.rec.id='nvRec';B.rec.title='Re-centre';
+  var rs=mkIcon('0 0 24 24',[['M12 2v4M12 18v4M2 12h4M18 12h4','s']]);rs.appendChild(svgEl('circle',{cx:12,cy:12,r:6,fill:'none',stroke:'currentColor','stroke-width':'2.25'}));B.rec.appendChild(rs);
+  ctl.appendChild(B.zin);ctl.appendChild(B.zout);ctl.appendChild(B.sat);ctl.appendChild(B.ov);ctl.appendChild(B.rec);
+  show(B.rec,false);show(B.ov,false);
+  /* ---- turn card ---- */
+  B.top=el('div','nv-top nv-card');B.top.id='nvCard';
   var main=el('div','nv-main');
   B.arrow=svgEl('svg',{viewBox:'0 0 100 100','class':'nv-arrow','aria-hidden':'true'});
   var dcol=el('div','nv-dcol');B.dist=el('div','nv-dist num');B.unit=el('div','nv-unit');dcol.appendChild(B.dist);dcol.appendChild(B.unit);
   var tcol=el('div','nv-tcol');B.ins=el('div','nv-ins');B.road=el('div','nv-road');tcol.appendChild(B.ins);tcol.appendChild(B.road);
-  main.appendChild(B.arrow);main.appendChild(dcol);main.appendChild(tcol);
+  B.thenC=el('div','nv-thenc');B.thenCA=svgEl('svg',{viewBox:'0 0 100 100','aria-hidden':'true'});B.thenC.appendChild(B.thenCA);B.thenC.appendChild(el('span','','then'));
+  main.appendChild(B.arrow);main.appendChild(dcol);main.appendChild(tcol);main.appendChild(B.thenC);
   B.then=el('div','nv-then');B.thenA=svgEl('svg',{viewBox:'0 0 100 100','class':'nv-then-a','aria-hidden':'true'});B.thenT=el('span');
   B.thenD=el('span','nv-then-d num');
   B.then.appendChild(el('span','nv-then-l','Then'));B.then.appendChild(B.thenA);B.then.appendChild(B.thenT);B.then.appendChild(B.thenD);
   B.lanes=el('div','nv-lanes');B.lanes.setAttribute('aria-label','Lanes');
-  B.stat=el('div','nv-stat');
-  B.top.appendChild(main);B.top.appendChild(B.lanes);B.top.appendChild(B.then);B.top.appendChild(B.stat);
-  /* bottom strip */
-  B.bot=el('div','nv-bot');
-  var e1=el('div','nv-e');B.eta=el('div','nv-eta num');B.etaL=el('div','nv-el','ETA');e1.appendChild(B.etaL);e1.appendChild(B.eta);
-  var e2=el('div','nv-e');B.rem=el('div','nv-rem num');B.remL=el('div','nv-el','remaining');e2.appendChild(B.rem);e2.appendChild(B.remL);
-  B.voice=el('button','nv-bb nv-vb');B.voice.type='button';B.voice.onclick=function(){cycleVoice();};
-  var sp=svgEl('svg',{viewBox:'0 0 24 24','class':'nv-spk','aria-hidden':'true'});
-  sp.appendChild(svgEl('path',{d:'M3 9v6h4l5 4V5L7 9H3z',fill:'currentColor'}));
-  sp.appendChild(svgEl('path',{d:'M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12',fill:'none',stroke:'currentColor','stroke-width':'2','stroke-linecap':'round','class':'nv-spk-w'}));
-  B.voiceT=el('span','','Full');B.voice.appendChild(sp);B.voice.appendChild(B.voiceT);
-  B.end=el('button','nv-bb nv-endb','End');B.end.type='button';B.end.setAttribute('aria-label','End navigation');B.end.onclick=function(){endNav();};
-  B.bot.appendChild(e1);B.bot.appendChild(e2);B.bot.appendChild(B.voice);B.bot.appendChild(B.end);
-  /* demo-drive controls: hazard-striped, always says DEMO; only shown while a demo drive runs */
+  B.top.appendChild(main);B.top.appendChild(B.then);B.top.appendChild(B.lanes);
+  show(B.thenC,false);show(B.lanes,false);
+  /* ---- pill slot ---- */
+  B.pillbox=el('div','nv-pillbox');
   B.dd=el('div','nv-dd');B.dd.id='nvDd';B.dd.setAttribute('role','group');B.dd.setAttribute('aria-label','Demo drive controls');
-  var dl=el('div','nv-ddlab');B.ddL=el('span','nv-ddt','DEMO DRIVE');B.ddS=el('span','nv-dds','simulated');B.ddEta=el('span','nv-dds nv-ddeta','');dl.appendChild(B.ddL);dl.appendChild(B.ddS);dl.appendChild(B.ddEta);B.dd.appendChild(dl);
+  B.ddPill=el('button','nv-pill nv-ddpill');B.ddPill.type='button';B.ddPill.id='nvDdPill';B.ddPill.setAttribute('aria-expanded','false');B.ddPill.setAttribute('aria-label','Demo drive controls');
+  var pin=el('span','nv-pillin'),ic=svgEl('svg',{viewBox:'0 0 24 24','class':'nv-ddic','aria-hidden':'true'});
+  ic.appendChild(svgEl('path',{d:'M6 4l14 8-14 8z',fill:'currentColor','class':'pl'}));ic.appendChild(svgEl('path',{d:'M6 4h4v16H6zM14 4h4v16h-4z',fill:'currentColor','class':'pa'}));
+  B.ddL=el('span','nv-ddt','DEMO');B.ddRt=el('span','nv-ddrate num','\u00d71');
+  pin.appendChild(ic);pin.appendChild(B.ddL);pin.appendChild(B.ddRt);B.ddPill.appendChild(pin);
+  B.ddPill.onclick=function(){wake();UI.ddOpen=UI.ddOpen?0:Date.now();UI.clr=null;paintBar(ST());};
+  B.ddX=el('div','nv-ddx');B.ddX.id='nvDdX';
+  B.ddX.addEventListener('click',function(){if(UI.ddOpen)UI.ddOpen=Date.now();},true);
+  B.ddS=el('div','nv-dds','DEMO DRIVE');B.ddX.appendChild(B.ddS);
   B.ddR={};
-  var rs2=el('div','nv-ddrow');
-  [1,2,4,8].forEach(function(r){var rb=el('button','nv-bb nv-ddr','\u00d7'+r);rb.type='button';rb.id='nvDdR'+r;rb.setAttribute('aria-label','Demo speed times '+r);rb.onclick=function(){ddRate(r);};B.ddR[r]=rb;rs2.appendChild(rb);});
-  /* narrow screens: one button that steps through the four speeds instead of four buttons */
-  B.ddC=el('button','nv-bb nv-ddr nv-ddcyc on','\u00d71');B.ddC.type='button';B.ddC.id='nvDdCyc';B.ddC.setAttribute('aria-label','Demo speed, tap to change');B.ddC.onclick=function(){ddRate(DD.rate===1?2:DD.rate===2?4:DD.rate===4?8:1);};rs2.appendChild(B.ddC);
+  var r1=el('div','nv-ddrow'),r2=el('div','nv-ddrow');
+  [1,2,4,8].forEach(function(r){var rb=el('button','nv-bb nv-ddr','\u00d7'+r);rb.type='button';rb.id='nvDdR'+r;rb.setAttribute('aria-label','Demo speed times '+r);rb.onclick=function(){ddRate(r);};B.ddR[r]=rb;r1.appendChild(rb);});
   B.ddP=el('button','nv-bb','Pause');B.ddP.type='button';B.ddP.id='nvDdPause';B.ddP.onclick=function(){ddPause();};
   B.ddRe=el('button','nv-bb','Restart');B.ddRe.type='button';B.ddRe.id='nvDdRestart';B.ddRe.onclick=function(){ddRestart();};
   B.ddE=el('button','nv-bb nv-endb','End');B.ddE.type='button';B.ddE.id='nvDdEnd';B.ddE.setAttribute('aria-label','End the demo drive');B.ddE.onclick=function(){endNav();};
-  rs2.appendChild(B.ddP);rs2.appendChild(B.ddRe);rs2.appendChild(B.ddE);B.dd.appendChild(rs2);
-  B.foot=el('div','nv-foot');B.chip=el('div','nv-mapchip');B.chip.id='nvMapChip';B.foot.appendChild(B.chip);B.foot.appendChild(B.dd);B.foot.appendChild(B.bot);
-  bar.appendChild(B.top);bar.appendChild(B.foot);
-  show(B.top,false);show(B.bot,false);show(B.chip,false);show(B.dd,false);
+  r2.appendChild(B.ddP);r2.appendChild(B.ddRe);r2.appendChild(B.ddE);B.ddX.appendChild(r1);B.ddX.appendChild(r2);
+  B.dd.appendChild(B.ddPill);B.dd.appendChild(B.ddX);
+  B.demoTag=el('div','nv-pill nv-demotag');B.demoTag.id='nvDemoTag';B.demoTagT=el('span','nv-pillin nv-ddt','DEMO');B.demoTag.appendChild(B.demoTagT);
+  B.comp=el('div','nv-pill nv-comp');B.comp.id='nvComp';B.compT=el('span','nv-pillin num','');B.comp.appendChild(B.compT);
+  B.pillbox.appendChild(B.dd);B.pillbox.appendChild(B.demoTag);B.pillbox.appendChild(B.comp);
+  show(B.dd,false);show(B.demoTag,false);show(B.comp,false);
+  /* ---- bottom: toast + the one slim bar ---- */
+  B.bot=el('div','nv-bot');B.bot.id='nvBot';
+  var eb=el('div','nv-ebox'),e1=el('div','nv-e');B.eta=el('div','nv-eta num');B.etaL=el('div','nv-el','est.');e1.appendChild(B.eta);e1.appendChild(B.etaL);
+  B.rem=el('div','nv-rem num');eb.appendChild(e1);eb.appendChild(B.rem);
+  B.voice=el('button','nv-bb nv-vb nv-v-full');B.voice.type='button';B.voice.id='nvVoice';B.voice.onclick=function(){cycleVoice();};
+  B.voice.appendChild(mkIcon('0 0 24 24',[['M3 9v6h4l5 4V5L7 9H3z','f'],['M15.5 8.5a5 5 0 0 1 0 7','s','2','w1'],['M18 6a8.5 8.5 0 0 1 0 12','s','2','w2'],['M16 9l5 6M21 9l-5 6','s','2.2','x']]));
+  B.end=el('button','nv-bb nv-endb');B.end.type='button';B.end.id='nvEnd';B.end.setAttribute('aria-label','End navigation');B.end.title='End';B.end.onclick=function(){endNav();};
+  B.end.appendChild(mkIcon('0 0 24 24',[['M6 6l12 12M18 6L6 18','s','2.8']]));
+  B.bot.appendChild(eb);B.bot.appendChild(B.voice);B.bot.appendChild(B.end);
+  B.toast=el('div','nv-toast');B.toast.id='nvToast';B.toast.setAttribute('role','status');
+  B.foot=el('div','nv-foot');B.foot.appendChild(B.toast);B.foot.appendChild(B.bot);
+  bar.appendChild(B.top);bar.appendChild(B.pillbox);bar.appendChild(ctl);bar.appendChild(B.foot);
+  show(B.top,false);show(B.bot,false);show(B.toast,false);
+  /* ---- left panel: four tiles for the drive to a destination (shown instead of the glance tiles while guiding) ---- */
+  var g0=$('glance');
+  if(g0&&g0.parentNode){
+    var og=$('nvGlance');if(og&&og.parentNode)og.parentNode.removeChild(og);
+    B.gl=el('div');B.gl.id='nvGlance';B.g=[];
+    for(var gi=0;gi<4;gi++){var gt=glanceTile();B.g.push(gt);B.gl.appendChild(gt.box);}
+    B.gArrow=svgEl('svg',{viewBox:'0 0 100 100','class':'nv-garrow','aria-hidden':'true'});B.g[0].box.appendChild(B.gArrow);
+    g0.parentNode.insertBefore(B.gl,g0.nextSibling);
+  }
+  try{doc.body.classList.add('nv-ui');}catch(e){}
+  /* any touch of the map brings the faded buttons back */
+  if(right.addEventListener){
+    right.addEventListener('pointerdown',wake,true);right.addEventListener('touchstart',wake,{capture:true,passive:true});
+    var tdn=function(){UI.touching=true;UI.touchAt=Date.now();},tup=function(){UI.touching=false;};
+    GL.box.addEventListener('pointerdown',tdn,true);GL.box.addEventListener('touchstart',tdn,{capture:true,passive:true});
+    root.addEventListener('pointerup',tup,true);root.addEventListener('pointercancel',tup,true);root.addEventListener('touchend',tup,{capture:true,passive:true});root.addEventListener('touchcancel',tup,{capture:true,passive:true});
+  }
   var bf=$('btnFollow');if(bf)bf.addEventListener('click',function(){recentre();});
   fitScale();
   paintCtl();
@@ -8560,6 +8873,7 @@ function cycleVoice(){
   set.voice=set.voice==='full'?'alerts':(set.voice==='alerts'?'off':'full');saveSet();
   var t=set.voice==='full'?'Voice guidance: full.':(set.voice==='alerts'?'Voice guidance: turns and alerts only.':'');
   if(t){nav.lastSaid=t;try{RD.say(t);}catch(e){}}
+  toast(set.voice==='full'?'Voice: every prompt':(set.voice==='alerts'?'Voice: turns and alerts only':'Voice: off'));
   paintAll();
 }
 function buildLanes(){
@@ -8573,91 +8887,149 @@ function buildLanes(){
 function paintCtl(){
   if(!B.rec)return;
   paintSat();
-  B.rec.style.display=GL.follow?'none':'';
-  if(B.ov)B.ov.style.display=(nav.active&&nav.mode==='route'&&nav.route&&GL.follow)?'':'none';
-  B.north.textContent=set.north?'N\u2191':'\u25b2';
-  B.north.title=set.north?'North up':'Heading up';
+  var gl=GL.shown,any=!G.shown&&(gl||!!lfMap()),off=any&&offCentre(),ov=gl&&nav.active&&nav.mode==='route'&&!!nav.route&&GL.follow;
+  if((B.ctl.style.display==='none')===any||(B.rec.style.display==='none')===off||(B.ov.style.display==='none')===ov)UI.clr=null;
+  show(B.ctl,any);show(B.rec,off);show(B.ov,ov);
+}
+/* the two tiles the owner picks for the left panel while navigating */
+var TILE_L={range:'Range',temp:'Outside',alt:'Altitude',drive:'This drive',cool:'Coolant',fuel:'Fuel left',clock:'Time'};
+function tileVal(k,st){
+  var mph=st.units==='mph',o={l:TILE_L[k]||'',v:'\u2013',u:'',s:''};
+  try{
+    if(k==='range'){if(typeof st.rangeKm==='number'){o.v=String(Math.round(st.rangeKm*(mph?0.621371:1)));o.u=mph?'mi':'km';o.s='est.';}}
+    else if(k==='temp'){if(st.wx&&typeof st.wx.temp==='number'){o.v=Math.round(st.wx.temp)+'\u00b0';o.u='C';}else o.s=st.demo?'not in demo':'no reading';}
+    else if(k==='alt'){if(st.pos&&typeof st.pos.alt==='number'){o.v=String(Math.round(st.pos.alt));o.u='m';}}
+    else if(k==='drive'){if(st.D&&st.D.drive){o.v=(st.D.drive.dist/1000*(mph?0.621371:1)).toFixed(1);o.u=mph?'mi':'km';}}
+    else if(k==='cool'){if(st.obd&&st.eng&&typeof st.eng.cool==='number'){o.v=String(Math.round(st.eng.cool));o.u='\u00b0C';}else o.s='no OBD';}
+    else if(k==='fuel'){if(typeof st.fuelLeft==='number'){o.v=String(Math.round(st.fuelLeft));o.u='L';o.s=st.fuelEst?'est.':'';}}
+    else if(k==='clock'){o.v=fmtClock(nowOf(st));}
+  }catch(e){}
+  return o;
+}
+function putTile(t,o){put(t.l,o.l);put(t.v,o.v);put(t.u,o.u);put(t.s,o.s);}
+function paintGlance(st,on){
+  if(!B.g||!on)return;
+  var u=units(st),a={l:'Next turn',v:'\u2013',u:'',s:''},b={l:'Remaining \u00b7 est.',v:'\u2013',u:'',s:''},d;
+  if(nav.mode==='beeline'){
+    a.l='Straight line';if(nav.bl){d=Core.fmtDist(nav.bl.dist,u);a.v=String(d.v);a.u=d.u;a.s=nav.bl.compass||'';b.v=String(d.v);b.u=d.u;}b.l='Remaining';b.s='no ETA';
+    if(B.gArrowFor!=='bl'){B.gArrowFor='bl';clear(B.gArrow);}
+  }else if(nav.mode==='arrived'){
+    a.l='Arrived';a.v='';a.s=nav.dest?nav.dest.name:'';b.l='Remaining';b.v='0';b.u=u==='mph'?'mi':'km';b.s='arrived '+fmtClock(nav.arrivedAt);
+    if(B.gArrowFor!=='arr'){B.gArrowFor='arr';drawManeuver(B.gArrow,{type:'arrive',mod:''});}
+  }else if(nav.pg){
+    var pg=nav.pg,s=pg.step,rs=remSec(st);
+    d=Core.fmtDist(UI.ttFor===s?UI.tt:pg.toTurn,u);a.v=String(d.v);a.u=d.u;a.s=Core.cardText(s,nav.dest?nav.dest.name:'').main;
+    if(B.gArrowFor!==s){B.gArrowFor=s;drawManeuver(B.gArrow,s);}
+    d=Core.fmtDist(pg.remain,u);b.v=String(d.v);b.u=d.u;b.s=Core.fmtDur(rs).text+' \u00b7 '+fmtClock(nowOf(st)+rs*1000);
+  }
+  putTile(B.g[0],a);putTile(B.g[1],b);putTile(B.g[2],tileVal(set.tileA,st));putTile(B.g[3],tileVal(set.tileB,st));
 }
 function paintBar(st){
   var bar=$('navBar');if(!bar||!B.top)return;
-  var on=nav.active;
-  show(B.top,on);show(B.bot,on);
-  if(B.dd){
-    var ddOn=on&&DD.on;show(B.dd,ddOn);
-    if(B.end)show(B.end,!ddOn);                      /* one End button: while a demo drive runs it is the strip's "End demo" */
-    if(ddOn){
-      var arr=nav.mode==='arrived';
-      put(B.ddL,'DEMO DRIVE'+(DD.sample?' \u00b7 SAMPLE ROUTE, NOT REAL ROADS':'')+(arr?' \u00b7 ARRIVED':DD.paused?' \u00b7 PAUSED':''));put(B.ddS,DD.sample?'simulated truck':'simulated truck, real route');
-      for(var rk in B.ddR){if(B.ddR.hasOwnProperty(rk)){var rc='nv-bb nv-ddr'+(String(DD.rate)===rk?' on':'');if(B.ddR[rk].className!==rc){B.ddR[rk].className=rc;B.ddR[rk].setAttribute('aria-pressed',String(DD.rate)===rk?'true':'false');}}}
-      /* narrow screens have no room for the ETA strip under this one: the estimate goes in the caption there */
-      put(B.ddEta,nav.mode==='route'&&nav.pg?'ETA est. '+fmtClock(nowOf(st)+remSec(st)*1000)+' \u00b7 '+Core.fmtDist(nav.pg.remain,units(st)).text:'');
-      put(B.ddC,'\u00d7'+DD.rate);put(B.ddP,DD.paused?'Resume':'Pause');B.ddP.disabled=arr;
-    }
-  }
-  if(B.chip){
-    var chip='';
-    if(GL.shown){chip=GL.src==='offline'?Core.offlineLabel(offMeta&&offMeta.bounds):'';
-      if(GL.src==='offline'&&offMeta&&offMeta.bounds&&curPos(st)&&!Core.inBounds(offMeta.bounds,curPos(st)))chip+=' \u00b7 you are outside its area';
-      if(GL.src==='offline'&&off.session)chip+=' \u00b7 this session only';
-      if(GL.src==='offline'&&offMeta&&!offMeta.glyphs)chip+=' \u00b7 no labels yet';}
-    if(!G.shown&&satNow(st)){
-      var sz=satZoom();
-      chip=(chip?chip+' \u00b7 ':'')+'Satellite'+(Core.satLimited(sz)?' \u00b7 imagery detail limited at this zoom (about 10 m per pixel)':'');
-    }
-    put(B.chip,chip);show(B.chip,!!chip);
-  }
-  if(!on)return;
-  var u=units(st),compact=false;
+  var on=nav.active,now=Date.now(),compact=false,detail=set.layout==='detail',u=units(st),spd=curSpeed(st);
   try{compact=!!(RD.curApp&&RD.curApp());}catch(e){}
-  var bcl='nv-bar'+(compact?' nv-compact':'')+(DD.on?' nv-ddon':'');if(bar.className!==bcl)bar.className=bcl;
-  var status=nav.status,demo=(nav.route&&nav.route.demo)?'DEMO ROUTE \u00b7 sample, not real roads':((nav.route&&nav.route.dd)?'DEMO DRIVE \u00b7 the truck is simulated, this is not your position':(st.demo?'DEMO position':''));
+  var ddOn=on&&DD.on,arr=nav.mode==='arrived';
+  if(UI.ddOpen&&(!ddOn||now-UI.ddOpen>6000)){UI.ddOpen=0;UI.clr=null;}
+  /* pill slot: demo-drive pill, a plain DEMO tag for any other guidance in demo mode, or the compass chip when idle */
+  var tag=on&&!ddOn&&!!(st.demo||(nav.route&&nav.route.demo)),comp='';
+  if(!on&&!compact&&OUTDOOR[doc.documentElement.getAttribute('data-theme')||'']){
+    var hd=typeof st.heading==='number'?st.heading:null,al=st.pos&&typeof st.pos.alt==='number'?st.pos.alt:null;
+    if(hd!==null)comp=Core.compassShort(hd)+' '+Math.round(hd)+'\u00b0';
+    if(al!==null)comp+=(comp?' \u00b7 ':'')+Math.round(al)+' m';
+  }
+  setCls(bar,'nv-bar'+(on?' nv-guiding':' nv-idle')+(compact?' nv-compact':'')+(ddOn?' nv-ddon':'')+(UI.ddOpen?' nv-ddopen':'')+(detail?' nv-detail':'')+((ddOn||tag||comp)?' nv-pilled':''));
+  if(on!==UI.guideCls){UI.guideCls=on;UI.clr=null;try{if(on)doc.body.classList.add('nv-guide');else doc.body.classList.remove('nv-guide');}catch(e){}
+    /* on a portrait phone the map box grows or shrinks with this: tell the map */
+    setTimeout(function(){UI.clr=null;GL.lastKey='';if(GL.map){try{GL.map.resize();}catch(e){}}fitFoot();},60);}
+  show(B.top,on);show(B.bot,on);show(B.dd,ddOn);show(B.demoTag,tag);show(B.comp,!!comp);
+  if(comp)put(B.compT,comp);
+  if(tag)put(B.demoTagT,(nav.route&&nav.route.demo)?'DEMO \u00b7 SAMPLE ROUTE':'DEMO');
+  if(ddOn){
+    put(B.ddL,'DEMO');put(B.ddRt,'\u00d7'+DD.rate);
+    setCls(B.ddPill,'nv-pill nv-ddpill'+((DD.paused||arr)?' nv-paused':''));setAttr(B.ddPill,'aria-expanded',UI.ddOpen?'true':'false');setAttr(B.ddPill,'aria-label','Demo drive, speed times '+DD.rate+(arr?', arrived':DD.paused?', paused':', running')+'. Tap for the controls');
+    put(B.ddS,'DEMO DRIVE \u00b7 '+(DD.sample?'SAMPLE ROUTE, NOT REAL ROADS':'simulated truck, real route')+(arr?' \u00b7 ARRIVED':DD.paused?' \u00b7 PAUSED':''));
+    for(var rk in B.ddR){if(B.ddR.hasOwnProperty(rk)){setCls(B.ddR[rk],'nv-bb nv-ddr'+(String(DD.rate)===rk?' on':''));setAttr(B.ddR[rk],'aria-pressed',String(DD.rate)===rk?'true':'false');}}
+    put(B.ddP,DD.paused?'Resume':'Pause');if(B.ddP.disabled!==arr)B.ddP.disabled=arr;
+  }
+  /* notes about the map itself are toasts: said once when they start to apply, gone after 4 s */
+  var chip='';
+  if(GL.shown&&GL.src==='offline'){chip=Core.offlineLabel(offMeta&&offMeta.bounds);
+    if(offMeta&&offMeta.bounds&&curPos(st)&&!Core.inBounds(offMeta.bounds,curPos(st)))chip+=' \u00b7 you are outside its area';
+    if(off.session)chip+=' \u00b7 this session only';
+    if(offMeta&&!offMeta.glyphs)chip+=' \u00b7 no labels yet';}
+  var satOn=!G.shown&&satNow(st);
+  if(satOn)chip=(chip?chip+' \u00b7 ':'')+'Satellite';
+  if(chip!==UI.chipWas){UI.chipWas=chip;if(chip)toast(chip+(satOn&&Core.satLimited(satZoom())?' \u00b7 imagery detail limited at this zoom (about 10 m per pixel)':''));}
+  if(UI.toast&&now-UI.toastAt>4000){UI.toast='';show(B.toast,false);}
+  paintGlance(st,on);
+  if(!on){B.wasOn=false;return;}
+  if(!B.wasOn){B.wasOn=true;B.arrowFor=null;B.thenFor=null;B.thenCFor=null;UI.ttFor=null;
+    if(nav.route&&nav.route.demo)toast('Sample route, not real roads');
+    else if(st.demo&&!DD.on)toast('Demo position: this is not where the truck is');}
+  var status=nav.status,ins='',sub='',aria='';
   if(nav.mode==='beeline'){
     var bl=nav.bl,d=bl?Core.fmtDist(bl.dist,u):null;
-    clear(B.arrow);
-    var rot=bl&&bl.rel!==null?Math.round(bl.rel):(bl?Math.round(bl.brg):0);if(!isFinite(rot))rot=0;
-    var g=svgEl('g',{transform:'rotate('+rot+' 50 50)'});
-    arrowPath(g,0,{len:50,py:72,from:88});B.arrow.appendChild(g);
-    B.dist.textContent=d?d.text.split(' ')[0]:'\u2013';B.unit.textContent=d?d.text.split(' ')[1]:'';
-    B.ins.textContent=nav.dest.name;
-    B.road.textContent='Straight line \u00b7 '+(bl?bl.compass+(bl.rel!==null?' \u00b7 '+Core.relWords(bl.rel):''):'');
-    show(B.then,false);clear(B.lanes);
-    status=(nav.why?nav.why+' ':'')+'Straight line only, not a road route.'+(nav.wantRoute?' A road route is fetched when the connection returns.':'');
-    B.eta.textContent='\u2013';B.etaL.textContent='no ETA';B.rem.textContent=d?d.text:'\u2013';B.remL.textContent='straight line';
-  }else if(nav.mode==='arrived'){
-    drawManeuver(B.arrow,{type:'arrive',mod:''});
-    B.dist.textContent='';B.unit.textContent='';B.ins.textContent='Arrived';B.road.textContent=nav.dest?nav.dest.name:'';
-    show(B.then,false);clear(B.lanes);B.eta.textContent=fmtClock(nav.arrivedAt);B.etaL.textContent='arrived';B.rem.textContent='0';B.remL.textContent='';
+    var rot=bl&&bl.rel!==null?Math.round(bl.rel/5)*5:(bl?Math.round(bl.brg/5)*5:0);if(!isFinite(rot))rot=0;
+    if(B.arrowFor!=='bl'+rot){B.arrowFor='bl'+rot;clear(B.arrow);var g=svgEl('g',{transform:'rotate('+rot+' 50 50)'});arrowPath(g,0,{len:50,py:72,from:88});B.arrow.appendChild(g);}
+    put(B.dist,d?String(d.v):'\u2013');put(B.unit,d?d.u:'');
+    ins=nav.dest.name;
+    status='Straight line, not a road route'+(bl?' \u00b7 '+bl.compass:'');
+    aria='Straight-line direction to '+nav.dest.name;
+    show(B.thenC,false);setCls(B.then,'nv-then');show(B.lanes,false);
+    put(B.eta,'\u2013');put(B.etaL,'no ETA');put(B.rem,d?d.text+' straight line':'');
+    if(nav.wantRoute&&!B.blTold){B.blTold=true;toast((nav.why?nav.why+' ':'')+'A road route is fetched when the connection returns.');}
+  }else if(arr){
+    if(B.arrowFor!=='arr'){B.arrowFor='arr';drawManeuver(B.arrow,{type:'arrive',mod:''});}
+    put(B.dist,'');put(B.unit,'');ins='Arrived';sub=nav.dest?nav.dest.name:'';aria='Arrived at '+sub;
+    show(B.thenC,false);setCls(B.then,'nv-then');show(B.lanes,false);
+    put(B.eta,fmtClock(nav.arrivedAt));put(B.etaL,'arrived');put(B.rem,'');
   }else{
+    B.blTold=false;
     var pg=nav.pg;
-    if(!pg){B.ins.textContent=nav.status||'Waiting for GPS\u2026';B.road.textContent='';B.dist.textContent='';B.unit.textContent='';}
+    if(!pg){ins=nav.status||'Waiting for GPS\u2026';status='';put(B.dist,'');put(B.unit,'');aria=ins;}
     else{
-      var s=pg.step,dd=Core.fmtDist(pg.toTurn,u);
+      var s=pg.step,tt=pg.toTurn;
+      /* the count-down never ticks back up on a jittery fix */
+      if(UI.ttFor===s&&tt>UI.tt&&tt-UI.tt<60)tt=UI.tt;UI.tt=tt;UI.ttFor=s;
+      var dd=Core.fmtDist(tt,u);
       if(B.arrowFor!==s){B.arrowFor=s;drawManeuver(B.arrow,s);}
       if(B.lanesFor!==s)buildLanes();
-      var lanesOn=pg.toTurn<=Math.max(400,Math.min(1200,curSpeed(st)/3.6*30));
-      show(B.lanes,!!(lanesOn&&B.lanes.firstChild&&!compact));
+      show(B.lanes,!!(B.lanes.firstChild&&!compact&&(detail||Core.lanesNear(pg.toTurn,spd))));
       put(B.dist,String(dd.v));put(B.unit,dd.u);
-      put(B.ins,Core.instruction(s,nav.dest.name));
-      var rn=pg.cur.name||pg.cur.ref;
-      put(B.road,rn?'on '+rn:'');
-      /* the manoeuvre after this one: a compact second row (arrow, short words, the gap), shown when it follows closely */
+      aria=Core.instruction(s,nav.dest.name);
       var n2=pg.next2,gap=n2?n2.along-s.along:0;
-      if(n2&&gap<800&&s.type!=='arrive'){
-        show(B.then,true);
-        if(B.thenFor!==n2){B.thenFor=n2;drawManeuver(B.thenA,n2);}
-        put(B.thenT,thenWords(n2));put(B.thenD,Core.fmtDist(gap,u).text);
-      }else show(B.then,false);
+      if(detail){
+        var rn=pg.cur.name||pg.cur.ref;ins=aria;sub=rn?'on '+rn:'';
+        if(n2&&s.type!=='arrive'){
+          setCls(B.then,'nv-then on');
+          if(B.thenFor!==n2){B.thenFor=n2;drawManeuver(B.thenA,n2);}
+          put(B.thenT,thenWords(n2));put(B.thenD,Core.fmtDist(gap,u).text);
+        }else setCls(B.then,'nv-then');
+        show(B.thenC,false);
+      }else{
+        var ct=Core.cardText(s,nav.dest.name);ins=ct.main;sub=ct.sub;
+        setCls(B.then,'nv-then');
+        var tc=!!(n2&&s.type!=='arrive'&&Core.thenNear(gap,spd));
+        if(tc&&B.thenCFor!==n2){B.thenCFor=n2;drawManeuver(B.thenCA,n2);}
+        show(B.thenC,tc);
+      }
       var rsec=remSec(st);
-      put(B.eta,fmtClock(nowOf(st)+rsec*1000));put(B.etaL,DD.on?'demo ETA est.':'ETA est.');
-      put(B.rem,Core.fmtDur(rsec).text+' \u00b7 '+Core.fmtDist(pg.remain,u).text);put(B.remL,'');
-      if(!status&&!netOk(st))status='No connection \u00b7 guidance continues on the saved route';
+      put(B.eta,fmtClock(nowOf(st)+rsec*1000));put(B.etaL,DD.on?'demo est.':'est.');
+      put(B.rem,Core.fmtDur(rsec).text+' \u00b7 '+Core.fmtDist(pg.remain,u).text);
+      if(!status&&!netOk(st))status='No connection \u00b7 saved route';
     }
   }
-  var stxt=[];if(demo)stxt.push(demo);if(status)stxt.push(status);
-  put(B.stat,stxt.join(' \u00b7 '));show(B.stat,!!stxt.length);
-  var scl='nv-stat'+((nav.offS.off||nav.rerouting||DD.on)?' warn':'');if(B.stat.className!==scl)B.stat.className=scl;
-  put(B.voiceT,set.voice==='full'?'Full':(set.voice==='alerts'?'Alerts':'Off'));
-  var vcl='nv-bb nv-vb'+(set.voice==='off'?' nv-muted':'');if(B.voice.className!==vcl){B.voice.className=vcl;B.voice.setAttribute('aria-label','Voice mode, now '+set.voice);}
+  if(nav.rerouting&&!status)status='Finding a new route\u2026';
+  if(!status&&nav.route&&(nav.route.demo||DD.sample)&&!arr)status='Sample route, not real roads';
+  put(B.ins,ins);put(B.road,status||sub);
+  setCls(B.road,'nv-road'+(status?' warn':''));
+  setCls(B.top,'nv-top nv-card'+((status||sub)?' nv-has2':''));
+  setAttr(B.top,'aria-label',aria+(status?'. '+status:''));
+  /* portrait: the pill hangs under the card, however tall the Detailed card is */
+  var cb=detail?(B.top.offsetHeight||84)+14:98;
+  if(cb!==UI.cb){UI.cb=cb;try{bar.style.setProperty('--nvcb',cb+'px');}catch(e){}}
+  setCls(B.voice,'nv-bb nv-vb nv-v-'+set.voice);
+  setAttr(B.voice,'aria-label','Voice guidance: '+(set.voice==='full'?'every prompt':(set.voice==='alerts'?'turns and alerts only':'off'))+'. Tap to change');
 }
 
 /* ---------- the Navigation pane (#p-nav) ---------- */
@@ -8991,6 +9363,14 @@ function paintSetup(st,inSet){
       var sn=el('div','nv-sub',(set.sat&&SV.why?SV.why+'. ':'')+'Sentinel-2 cloudless 2020 by EOX: free, no key, about 10 m per pixel. Good for the lie of the land and backcountry, too coarse for single buildings. Needs a connection.');sn.id='nvSatNote';c.appendChild(sn);
     }
     field('Colours',seg([['auto','Auto'],['day','Day'],['night','Night']],set.style,function(v){set.style=v;saveSet();mapEval(ST(),true);paintPane();}));
+    var lf=seg([['clean','Clean'],['detail','Detailed']],set.layout,function(v){set.layout=v;saveSet();UI.clr=null;paintAll();});lf.id='nvSetLayout';field('Guidance layout',lf);
+    c.appendChild(el('div','nv-sub','Clean: one small turn card, lanes and the turn after only when they matter. Detailed: the full sentence, the "then" row and lanes all the time.'));
+    var ah=seg([['on','On'],['off','Off']],set.autohide?'on':'off',function(v){set.autohide=(v==='on');saveSet();wake();paintPane();});ah.id='nvSetHide';field('Auto-hide map buttons',ah);
+    var hp=seg([['on','On'],['off','Off']],set.hidePoi?'on':'off',function(v){set.hidePoi=(v==='on');saveSet();glCarto(ST());paintPane();});hp.id='nvSetPoi';field('Hide places while driving',hp);
+    var tr=el('div','nv-row'),nx=function(k){var o=Core.TILE_OPTS,i=o.indexOf(set[k]);return o[(i+1)%o.length];};
+    var ta=bigBtn('Tile 3: '+TILE_L[set.tileA],'tap to change','',function(){set.tileA=nx('tileA');saveSet();paintAll();});ta.id='nvSetTileA';tr.appendChild(ta);
+    var tb=bigBtn('Tile 4: '+TILE_L[set.tileB],'tap to change','',function(){set.tileB=nx('tileB');saveSet();paintAll();});tb.id='nvSetTileB';tr.appendChild(tb);
+    field('Left panel while navigating (next turn and what is left, plus these two)',tr);
     if(!G.shown)field('Direction',seg([['h','Heading up'],['n','North up']],set.north?'n':'h',function(v){set.north=(v==='n');saveSet();recentre();paintPane();}));
     field('Route service (the other one is the automatic backup)',seg([['osrm','OSRM'],['valhalla','Valhalla']],set.provider,function(v){set.provider=v;saveSet();paintPane();}));
   }else if(P.tab==='voice'){
@@ -9060,6 +9440,11 @@ function tick(st,dt){
   var t=Date.now();
   if(G.ready&&t-G.crumbAt>5000){G.crumbAt=t;gCrumb(st);if(nav.active&&nav.mode==='beeline')gDraw();}
   if(GL.ovUntil&&t>GL.ovUntil)recentre();
+  /* the map buttons fade when nothing touches the map; a panned map goes back to the truck by itself while driving */
+  if(set.autohide){if(!UI.faded&&t-UI.wake>6000&&B.ctl){UI.faded=true;B.ctl.classList.add('nv-fade');}}else if(UI.faded)wake();
+  if(GL.shown&&!GL.follow&&!GL.ovUntil&&!nav.previewing&&curSpeed(st)>5&&t-UI.panAt>8000&&t-UI.wake>8000)recentre();
+  if(tickN%8===1)glCarto(st);
+  paintCtl();
   if(GL.ready&&t-GL.crumbAt>5000){GL.crumbAt=t;glCrumb(st);if(nav.active&&nav.mode==='beeline')glDraw();
     if(GL.box&&GL.map){var w=GL.box.clientWidth,hh=GL.box.clientHeight;if(w!==GL.w||hh!==GL.h){GL.w=w;GL.h=hh;try{GL.map.resize();}catch(e){}}}}
   if(!GL.shown&&nav.active&&nav.mode==='beeline'&&tickN%20===0)lfDraw();
@@ -9180,7 +9565,7 @@ RD.navRoute=function(){
   for(var i=0;i<c.length;i++)o.push([c[i][0],c[i][1]]);
   return o;
 };
-root.RDNav={demoDrive:function(){return {on:DD.on,sample:DD.sample,rate:DD.rate,paused:DD.paused,preview:DD.preview,busy:DD.busy,from:DD.from,msg:DD.msg,pick:DD.pick,ended:DD.ended};},demoGo:ddGo,demoPicker:ddOpenPicker,demoPreview:ddPreviewAsk,sat:function(){return {on:satNow(),why:SV.why,fail:SV.fail,errs:SV.errs,leaflet:!!SV.layer,gl:!!(GL.map&&GL.ready&&GL.map.getLayer('rd-sat'))};},satToggle:satToggle,openGmaps:openGmaps,google:function(){return {shown:G.shown,ready:G.ready,auth:G.auth,err:G.err,lib:G.lib,reason:G.reason,follow:G.follow,night:G.night,lines:G.lines.length,pts:G.pts.length,msg:G.msg,hasKey:!!gkey};},core:Core,navigateTo:navigateTo,end:endNav,state:function(){return {nav:nav,GL:GL,off:off,set:set,libs:libs,offMeta:offMeta};},importFile:offImport,evalMap:function(){mapEval(ST(),true);}};
+root.RDNav={demoDrive:function(){return {on:DD.on,sample:DD.sample,rate:DD.rate,paused:DD.paused,preview:DD.preview,busy:DD.busy,from:DD.from,msg:DD.msg,pick:DD.pick,ended:DD.ended};},demoGo:ddGo,demoPicker:ddOpenPicker,demoPreview:ddPreviewAsk,sat:function(){return {on:satNow(),why:SV.why,fail:SV.fail,errs:SV.errs,leaflet:!!SV.layer,gl:!!(GL.map&&GL.ready&&GL.map.getLayer('rd-sat'))};},satToggle:satToggle,openGmaps:openGmaps,google:function(){return {shown:G.shown,ready:G.ready,auth:G.auth,err:G.err,lib:G.lib,reason:G.reason,follow:G.follow,night:G.night,lines:G.lines.length,pts:G.pts.length,msg:G.msg,hasKey:!!gkey};},core:Core,navigateTo:navigateTo,end:endNav,state:function(){return {nav:nav,GL:GL,off:off,set:set,libs:libs,offMeta:offMeta};},ui:function(){return UI;},cam:function(){return camState;},importFile:offImport,evalMap:function(){mapEval(ST(),true);}};
 
 try{
   buildBar();buildPane();
