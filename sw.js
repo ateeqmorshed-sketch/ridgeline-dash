@@ -3,7 +3,7 @@
    What it keeps: the app page (so the dash starts with no internet), the CDN libraries and fonts,
    and map tiles the driver has already looked at (never prefetched: OpenStreetMap tile policy).
    What it never touches: POSTs (Claude), weather, Overpass and routing requests. */
-var V='v3.6.0-202612270827',SHELL='rd3-shell-'+V,LIBS='rd3-libs-'+V,TILES='rd3-tiles',MAX_TILES=1500,WEEK=7*24*3600*1000;
+var V='v3.6.0-202612272343',SHELL='rd3-shell-'+V,LIBS='rd3-libs-'+V,TILES='rd3-tiles',MAX_TILES=1500,WEEK=7*24*3600*1000;
 var LIB_HOSTS={'cdnjs.cloudflare.com':1,'cdn.jsdelivr.net':1,'unpkg.com':1};
 /* the theme fonts: our own files beside the page (fonts/*.woff2), saved with the page so every theme has its type with no internet */
 var FONTS=["fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-italic.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/inter-latin-wght-normal.woff2", "fonts/kanit-latin-600-italic.woff2", "fonts/kanit-latin-800-italic.woff2", "fonts/nunito-latin-wght-normal.woff2", "fonts/orbitron-latin-wght-normal.woff2", "fonts/rajdhani-latin-500-normal.woff2", "fonts/rajdhani-latin-600-normal.woff2", "fonts/rajdhani-latin-700-normal.woff2", "fonts/roboto-mono-latin-wght-normal.woff2", "fonts/roboto-slab-latin-wght-normal.woff2", "fonts/rye-latin-400-normal.woff2"];

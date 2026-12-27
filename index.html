@@ -569,6 +569,14 @@ body.moving #wel{display:none!important}
 #credits{display:flex;align-items:center} #credits>span{flex:1 1 0;min-width:0}
 .linkrow{display:flex;flex:0 0 auto;margin:0 0 0 .5rem} .linkrow a{display:flex;align-items:center;min-height:3.5rem;padding:0 1rem;margin:.25rem;border-radius:var(--rC);background:var(--panel2);color:var(--text);font-weight:600;font-size:1rem;text-decoration:none} .linkrow a:active{background:var(--line)}
 .credit{font-size:.875rem;color:var(--dim);line-height:1.35} .credit a{color:inherit}
+/* commercial build: the Online (services) tab, the vehicle line in the Welcome step, the My truck card inside Settings and Garage */
+#svcList{display:flex;flex-direction:column} #svcList>.credit{margin:0 0 .625rem}
+.svcRow{background:var(--panel);border-radius:var(--rC);padding:.625rem .875rem;margin:0 0 .625rem}
+.svcH{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap} .svcH b{font-size:1.0625rem;margin-right:.75rem} .svcRow .st{font-size:.8125rem;font-weight:700;letter-spacing:.03em} .svcRow .st.on{color:var(--ok)} .svcRow .st.off{color:var(--warn)}
+.svcRow p{margin:.25rem 0 .375rem;font-size:.9375rem;color:var(--dim);line-height:1.35} .svcRow .row{display:flex;align-items:center} .svcRow .field{flex:1 1 auto;margin-right:.5rem} .svcRow .btn{flex:0 0 auto;min-width:6.5rem}
+.svcRow p.svcMsg{margin:.375rem 0 0;color:var(--text)} .svcRow p.svcMsg:empty{display:none} .svcRow p.svcMsg.bad{color:var(--danger)}
+#welCtl .welVeh{flex:1 1 100%;display:flex;flex-direction:column;align-items:center} .welVehN{font-size:1.375rem;font-weight:700} .welVehS{font-size:.9375rem;color:var(--dim);margin:.125rem 0 .375rem;max-width:36rem}
+#setTruck .vh-card,#garTruck .vh-card{margin:0}
 #p-set .tabp{overflow-y:auto;overscroll-behavior:contain} #p-set .tabs button{padding:0 .125rem;letter-spacing:0;font-size:1rem}
 
 /* ===== dock: six large slots ===== */
@@ -697,6 +705,75 @@ body.snow #snow{display:block}
 }
 /* on-screen keyboard on head units whose browser shrinks the page: give the field the room (phones on their side are this short all the time) */
 @media (orientation:landscape) and (max-height:340px) and (min-width:1000px),(orientation:landscape) and (max-height:200px){#dock,#top,#pbar,#glance,#nvGlance,#pkGrid,#parked,#msg{display:none!important}}
+
+/* ===== module: vehicle ===== */
+/* vehicle profile module: picker, spec sheet, edit form, "My truck" card. Colours, radii and fonts come from the theme variables. */
+.vh-ov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:936;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-family:var(--font,system-ui,sans-serif);color:var(--text,#eee)}
+.vh-ov[hidden]{display:none}
+.vh-box{box-sizing:border-box;width:640px;height:432px;max-width:100vw;max-height:100vh;flex:0 0 auto;display:flex;flex-direction:column;background:var(--panel,#16181c);border:1px solid var(--line,#333);border-radius:var(--rTpx,14px);overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.vh-head{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid var(--line,#333);flex:0 0 auto}
+.vh-title{flex:1 1 auto;min-width:0;font-size:18px;font-weight:var(--headW,700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.vh-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px;padding:8px 10px;overflow:hidden}
+.vh-btn{min-height:56px;min-width:56px;padding:0 14px;font:inherit;font-size:18px;font-weight:var(--ctlW,600);color:var(--ctlInk,var(--text,#eee));background:var(--ctl,var(--panel2,#23262c));border:1px solid var(--ctlEdge,var(--line,#3a3d44));border-radius:var(--rCpx,12px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vh-btn:active{filter:brightness(1.2)}
+.vh-btn:focus-visible{outline:3px solid var(--accent,#4da3ff);outline-offset:2px}
+.vh-btn.vh-pri{background:var(--accentFill,var(--accent,#2f7de1));color:var(--onaccent,#fff);border-color:transparent}
+.vh-btn.vh-alt{border-style:dashed}
+.vh-back,.vh-close{flex:0 0 auto;font-size:16px;padding:0 12px}
+.vh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vh-grid.vh-g2{grid-template-columns:repeat(2,1fr)}
+.vh-big{min-height:64px;font-size:20px}
+.vh-list{display:flex;flex-direction:column;gap:6px}
+.vh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%}
+.vh-row-a{font-size:19px}
+.vh-row-b{font-size:15px;color:var(--dim,#9aa0a8);text-align:right}
+.vh-search{flex:0 0 auto}
+.vh-in{width:100%;min-height:56px;box-sizing:border-box;padding:0 12px;font:inherit;font-size:18px;color:var(--text,#eee);background:var(--panel2,#23262c);border:1px solid var(--line,#3a3d44);border-radius:var(--rCpx,12px)}
+.vh-p{font-size:15px;line-height:1.3;margin:0}
+.vh-dim{color:var(--dim,#9aa0a8)}
+.vh-warn{color:var(--warn,#ffb020)}
+.vh-note{font-size:13px;line-height:1.25;color:var(--dim,#9aa0a8);flex:1 1 140px;min-width:0;max-height:3.75em;overflow:hidden}
+.vh-note.vh-warn{color:var(--warn,#ffb020)}
+.vh-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;flex:0 0 auto;align-items:center}
+.vh-kv{display:flex;flex-direction:column;flex:0 0 auto}
+.vh-kvr{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,15fr) auto;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--line,#2c2f35);min-height:28px}
+.vh-k{font-size:14px;color:var(--dim,#9aa0a8)}
+.vh-v{font-size:16px;font-family:var(--fontNum,inherit);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vh-tag{font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.vh-verified{color:var(--ok,#3ecf7a)}
+.vh-typical{color:var(--warn,#ffb020)}
+.vh-unknown{color:var(--dim,#9aa0a8);border-style:dashed}
+.vh-owner,.vh-derived{color:var(--accent,#4da3ff)}
+.vh-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;flex:0 0 auto}
+.vh-tab{min-height:56px;font-size:16px;padding:0 4px}
+.vh-tab.on{background:var(--accentFill,var(--accent,#2f7de1));color:var(--onaccent,#fff);border-color:transparent}
+.vh-src{font-size:12px;line-height:1.25;word-break:break-all;color:var(--dim,#9aa0a8);padding:2px 0}
+.vh-form{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;flex:0 0 auto;align-content:start}
+.vh-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;align-items:center;gap:6px;font-size:14px}
+.vh-fl{color:var(--dim,#9aa0a8);line-height:1.15}
+.vh-fu{font-size:13px;color:var(--dim,#9aa0a8);min-width:2.2em}
+.vh-f .vh-in{min-height:56px;font-size:17px;padding:0 8px}
+/* card */
+.vh-card{display:flex;flex-direction:column;gap:6px}
+.vh-card-name{font-size:20px;font-weight:var(--headW,700)}
+.vh-card-sub{font-size:14px;color:var(--dim,#9aa0a8)}
+.vh-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vh-cell{display:flex;flex-direction:column;gap:2px;align-items:flex-start;min-width:0}
+.vh-cell-l{font-size:12px;color:var(--dim,#9aa0a8)}
+.vh-cell-v{font-size:16px;font-family:var(--fontNum,inherit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* phone: the sheet fills the screen and may scroll (parked use); controls stay 56 px */
+@media (max-width:520px){
+  .vh-box{width:100vw;height:100vh;height:100dvh;border-radius:0;border:0}
+  .vh-body{overflow-y:auto}
+  .vh-actions{flex-wrap:wrap}
+  .vh-note{flex-basis:100%;order:-1;max-height:none}
+  .vh-grid{grid-template-columns:repeat(2,1fr)}
+  .vh-form{grid-template-columns:1fr}
+  .vh-kvr{grid-template-columns:minmax(0,10fr) minmax(0,13fr) auto}
+  .vh-v{white-space:normal}
+  .vh-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vh-tab{font-size:14px}
+}
 
 /* ===== module: trail ===== */
 /* Ridgeline Dash 3 — Trail module. Everything is scoped to #p-trail / .tr-*; uses only the shared theme variables. */
@@ -1599,6 +1676,7 @@ body.ng-on #mapNote{display:none!important}
   text-transform:var(--ctlCase,none);letter-spacing:var(--ctlTrack,0);color:var(--dim);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .md-seg button.on{background:var(--accentFill);color:var(--onaccent);box-shadow:var(--glow,none)}
 .md-lab{flex:0 0 auto;margin-bottom:-4px;font-size:13px;font-weight:var(--labW,600);letter-spacing:var(--labTrack,.06em);text-transform:var(--labCase,uppercase);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-lab.md-warn{color:var(--warn);font-size:18px;line-height:1.2;text-transform:none;letter-spacing:0;white-space:normal;margin-bottom:0}
 .md-credit{flex:0 0 auto;font-size:13px;line-height:1.2;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .md-info{flex:0 0 auto;font-size:18px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -2123,7 +2201,7 @@ body.moving .adv-spin{animation:none}
         </div>
         <div class="tabp" data-p="b">
           <div class="setg" id="abGrid">
-            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.6.0</div><div class="sub" id="abBuild">2026-12-27 08:27 UTC</div></div>
+            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.6.0</div><div class="sub" id="abBuild">2026-12-27 23:43 UTC</div></div>
             <div class="tile"><div class="lab">Offline copy</div><div class="val" id="abSw">–</div><div class="sub" id="abSwS"></div></div>
             <button class="btn pri" id="btnWel">Run setup</button>
             <button class="btn" id="btnUpd">Check update</button>
@@ -2194,8 +2272,17 @@ body.moving .adv-spin{animation:none}
 })();
 </script>
 <script>
+window.RD_VARIANT="personal";window.RD_NAME="Ridgeline Dash";window.RD_VEHICLES={"schema":1,"checked":"2026-12-27","units":"Lengths in inches, angles in degrees, fuel in US gallons, weights in pounds, pressure in psi, exactly as the sources print them. The app converts.","status":{"verified":"Read from the cited source for the stated configuration and model year.","typical":"Varies by trim, engine or option (range given where known), or comes from a rounded or secondary source: see the note.","unknown":"Not found in a source that was opened. Left empty on purpose."},"fields":["clearanceIn","approachDeg","breakoverDeg","departureDeg","wheelbaseIn","trackFrontIn","trackRearIn","widthIn","heightIn","tire","tankGal","engines","towMaxLb","payloadLb","placardPsi","wadeIn","fourwd","lowRange","lowRatio","lockers","obd","maf","fuel"],"vehicles":[{"id":"honda-ridgeline-2006","make":"Honda","model":"Ridgeline","gen":"1st generation","years":[2006,2014],"tier":"manufacturer","config":"RTL, VTM-4 (model-year 2006 sheet)","sources":[{"url":"https://www.hondanews.com/releases/2006-honda-ridgeline-specifications","by":"Honda newsroom","covers":"2006 Ridgeline"}],"note":"From the 2006 sheet; later years of the generation were not checked. The personal build keeps its own owner's-manual figures (payload 1,530 lb, placard 32 psi).","specs":{"clearanceIn":{"v":8.2,"s":"verified"},"approachDeg":{"v":24.5,"s":"verified"},"breakoverDeg":{"v":21,"s":"verified","n":"Printed as \"rampover\"."},"departureDeg":{"v":22,"s":"verified"},"wheelbaseIn":{"v":122.0,"s":"verified"},"trackFrontIn":{"v":67.1,"s":"verified"},"trackRearIn":{"v":66.9,"s":"verified"},"widthIn":{"v":76.3,"s":"verified","n":"Without mirrors."},"heightIn":{"v":70.3,"s":"verified","n":"71.2 with moonroof."},"tire":{"v":"P245/65R17","s":"verified"},"tankGal":{"v":22,"s":"verified"},"engines":{"v":[{"l":3.471,"cyl":6,"name":"3.5L V6","fuel":"gasoline"}],"s":"verified"},"towMaxLb":{"v":5000,"s":"verified"},"payloadLb":{"v":1554,"s":"verified","n":"RTL column of the 2006 sheet."},"wadeIn":{"v":null,"s":"unknown","n":"Honda publishes no depth."},"fourwd":{"v":"VTM-4 (automatic 4WD with VTM-4 Lock)","s":"verified"},"lowRange":{"v":null,"s":"unknown","n":"Not stated on the sheet."},"lowRatio":{"v":null,"s":"unknown"},"lockers":{"v":null,"s":"unknown","n":"Not stated on the sheet."},"fuel":{"v":"gasoline","s":"verified"},"obd":{"v":"ISO 15765-4 CAN from model year 2008","s":"typical","n":"General US rule for 2008 and later. Earlier model years of this generation vary and were not checked: let the adapter auto-detect."},"maf":{"v":false,"s":"typical","n":"Carried over from the current app (speed-density path used on the owner's 2006); not from the cited source."},"placardPsi":{"v":32,"s":"typical","n":"Carried over from the current app; confirm on the door sticker."}}}]};
+</script>
+<script>
 (function(){
 'use strict';
+/* ---------- the build: stamped by assemble.py (--variant personal|commercial) ----------
+   RD_NAME product name, RD_APPID backup/file id, RD_VARIANT 'personal' (the owner's 2006 Ridgeline, everything on) or 'commercial'
+   (vehicle picker; services whose terms do not allow a sold product are off until the owner enters a key or server). */
+var RD_NAME='Ridgeline Dash',RD_APPID='ridgeline-dash',RD_VARIANT='personal'==='commercial'?'commercial':'personal',RD_SVC_DEF={};
+try{RD_SVC_DEF=JSON.parse('{"audiobooks":true,"osmTiles":true,"overpass":true,"overpassMain":true,"photos":true,"radio":true,"routing":true,"satellite":true,"search":true,"tiles":true,"weather":true}');}catch(e){RD_SVC_DEF={};}
+var BACKUP_IDS=['ridgeline-dash','trail-dash',RD_APPID];      /* a backup made by either build (and by every earlier version) restores in both */
 /* ---------- helpers ---------- */
 /* $ never returns null: a missing id gives a detached stand-in, so a layout change can never stop the dash (ids are listed in RD._missing) */
 var ghosts={},missing=[];
@@ -2462,7 +2549,7 @@ function tiltFrom(gx,gy,gz,angleDeg){
 }
 function lifePct(odo,item){if(!(odo>0)||!item||!(item.int>0))return null;return Math.max(0,Math.min(100,Math.round(100*(1-(odo-item.last)/item.int))));}
 function gpxString(pts){
-  var s='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Ridgeline Dash" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Drive</name><trkseg>\n';
+  var s='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="'+RD_NAME+'" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Drive</name><trkseg>\n';
   for(var i=0;i<pts.length;i++){var p=pts[i];s+='<trkpt lat="'+p[0].toFixed(6)+'" lon="'+p[1].toFixed(6)+'">'+(p[3]!=null?'<ele>'+Math.round(p[3])+'</ele>':'')+'<time>'+new Date(p[2]).toISOString()+'</time></trkpt>\n';}
   return s+'</trkseg></trk></gpx>\n';
 }
@@ -2513,7 +2600,7 @@ function pickData(main,bak){
 function parseBackup(text){
   var o=null,k,n=0,out={};
   try{o=JSON.parse(String(text||'').trim());}catch(e){return {err:'That text is not a complete backup. Paste all of it, from the first { to the last }.'};}
-  if(!o||typeof o!=='object'||o.app!=='ridgeline-dash'||!o.keys||typeof o.keys!=='object'||Array.isArray(o.keys))return {err:'That is not a Ridgeline Dash backup.'};
+  if(!o||typeof o!=='object'||BACKUP_IDS.indexOf(o.app)<0||!o.keys||typeof o.keys!=='object'||Array.isArray(o.keys))return {err:'That is not a '+RD_NAME+' backup.'};
   for(k in o.keys){
     if(k.indexOf('rd2_')!==0||typeof o.keys[k]!=='string'||k.length>60)continue;
     try{JSON.parse(o.keys[k]);}catch(e){continue;}
@@ -2617,10 +2704,39 @@ function timersStep(sp,kin,bests,a,b,thA,thB,thC1,thC2,sx){
   }
 }
 var WX={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorm',96:'Thunderstorm, hail',97:'Heavy thunderstorm',99:'Thunderstorm, hail'};
+/* ---------- online services (see CONTRACT.md, "Variants") ----------
+   svc(name) -> may this build call that service now? Personal build: always. Commercial build: the services in RD_SVC_DEF marked false are
+   off until the owner types a key or a server address in Settings, Online (kept in this browser only, never in a backup). */
+var SVC_USER=null;
+function svcUser(){if(!SVC_USER){var o=null;try{o=store.get('svc',{});}catch(e){}SVC_USER=o&&typeof o==='object'&&!Array.isArray(o)?o:{};}return SVC_USER;}
+function svcVal(n){var v=svcUser()[n];return typeof v==='string'?v.trim():'';}
+function svc(n){return RD_SVC_DEF[n]!==false||!!svcVal(n);}
+function isHttps(v){return /^https:\/\/[^\s"'<>]+$/.test(v);}
+/* '' = cleared. Returns '' when stored, or the reason it was refused. Weather takes a key or an https address; the others an https address. */
+function svcSet(n,v){
+  v=String(v==null?'':v).trim();
+  if(v&&v.length>300)return 'Too long.';
+  if(v&&n==='weather'&&!isHttps(v)&&!/^[A-Za-z0-9_-]{8,80}$/.test(v))return 'Enter the API key, or the https address of your own server.';
+  if(v&&n!=='weather'&&!isHttps(v))return 'Enter an address that starts with https://';
+  var o=svcUser();if(v)o[n]=v;else delete o[n];store.set('svc',o);return '';
+}
+/* weather: the public Open-Meteo address (personal build); with a key, Open-Meteo's customer address; with an address, the owner's own server */
+function wxBase(){
+  var v=RD_SVC_DEF.weather===false?svcVal('weather'):'';
+  if(!v)return {u:'https://api.open-meteo.com/v1/forecast',q:''};
+  if(isHttps(v))return {u:v.replace(/[?#].*$/,''),q:''};
+  return {u:'https://customer-api.open-meteo.com/v1/forecast',q:'&apikey='+encodeURIComponent(v)};
+}
+/* road names and speed limits: the main Overpass server (personal build) or, where that is off, the owner's server or overpass.private.coffee */
+function ovpUrl(){
+  if(RD_SVC_DEF.overpassMain!==false)return 'https://overpass-api.de/api/interpreter';
+  return svcVal('overpassMain')||'https://overpass.private.coffee/api/interpreter';
+}
 function wxUrl(at){
-  return 'https://api.open-meteo.com/v1/forecast?latitude='+at.lat.toFixed(3)+'&longitude='+at.lon.toFixed(3)+
+  var wb=wxBase();
+  return wb.u+'?latitude='+at.lat.toFixed(3)+'&longitude='+at.lon.toFixed(3)+
     '&current=temperature_2m,apparent_temperature,is_day,precipitation,snowfall,snow_depth,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,freezing_level_height'+
-    '&hourly=precipitation,precipitation_probability,snowfall,weather_code&forecast_hours=6&daily=sunrise,sunset,precipitation_sum,snowfall_sum,temperature_2m_min&past_days=3&forecast_days=1&timezone=auto';
+    '&hourly=precipitation,precipitation_probability,snowfall,weather_code&forecast_hours=6&daily=sunrise,sunset,precipitation_sum,snowfall_sum,temperature_2m_min&past_days=3&forecast_days=1&timezone=auto'+wb.q;
 }
 /* open-meteo "current=" reply -> the wx object (old names temp/code/wind kept), or null when the reply is not usable */
 function parseWx(j,now){
@@ -2694,11 +2810,11 @@ if(typeof module!=='undefined'&&module.exports){module.exports={frameSize:frameS
   obdBytes:obdBytes,PID:PID,obdSupport:obdSupport,parseDtc:parseDtc,fuelRate:fuelRate,airFlowSD:airFlowSD,parseMax:parseMax,
   roadQuery:roadQuery,nearestOnWay:nearestOnWay,parseMaxVal:parseMaxVal,parseMaxspeed:parseMaxspeed,roadBadges:roadBadges,pickRoad:pickRoad,
   fuelSeries:fuelSeries,tiltFrom:tiltFrom,lifePct:lifePct,gpxString:gpxString,newData:newData,fixData:fixData,
-  crossAt:crossAt,brakeDone:brakeDone,timersStep:timersStep,cleanItems:cleanItems,fixSettings:fixSettings,pickData:pickData,parseBackup:parseBackup,posSpeed:posSpeed,WX:WX,wxUrl:wxUrl,parseWx:parseWx,apiFail:apiFail,limitText:limitText};return;}
+  crossAt:crossAt,brakeDone:brakeDone,timersStep:timersStep,cleanItems:cleanItems,fixSettings:fixSettings,pickData:pickData,parseBackup:parseBackup,posSpeed:posSpeed,WX:WX,wxUrl:wxUrl,svc:svc,svcSet:svcSet,svcVal:svcVal,wxBase:wxBase,ovpUrl:ovpUrl,parseWx:parseWx,apiFail:apiFail,limitText:limitText};return;}
 
 /* ---------- state ---------- */
 var S=store.get('settings',{});if(!S||typeof S!=='object'||Array.isArray(S))S={};
-var DEF={theme:'dark',auto:false,units:'kmh',view:'digital',limitOn:true,offset:10,wake:true,key:'',model:'claude-haiku-5-5',speak:true,tank:83,price:1.45,demo:'auto',snow:false,rainbow:false,flipP:false,flipR:false,p0:0,r0:0,win:15,disp:3.471,ve:0.85,dim:'auto',dimMax:0.3,coldTip:true,camKeep:false,camOk:false,camFront:'',camRear:'',viewBy:'',after:{},welDone:false};
+var DEF={theme:'dark',auto:false,units:'kmh',view:'digital',limitOn:true,offset:10,wake:true,key:'',model:'claude-haiku-5-5',speak:true,tank:RD_VARIANT==='personal'?83:0,price:1.45,demo:'auto',snow:false,rainbow:false,flipP:false,flipR:false,p0:0,r0:0,win:15,disp:RD_VARIANT==='personal'?3.471:0,ve:0.85,dim:'auto',dimMax:0.3,coldTip:true,camKeep:false,camOk:false,camFront:'',camRear:'',viewBy:'',after:{},welDone:false};
 fixSettings(S,DEF);
 S.snow=false;                                   /* snow is a toy for one sitting, never carried into the next drive */
 if(S.view==='night')S.view='digital';           /* never boot into a nearly black screen */
@@ -2860,7 +2976,7 @@ var MORE_APPS={fuel:1,eng:1,sport:1,notes:1,garage:1,set:1,toy:1};      /* the a
 var curApp='';
 function modsOpen(id){var ml=modList();for(var i=0;i<ml.length;i++){var m=ml[i];if(m&&typeof m.open==='function'){try{m.open(id);}catch(e){modErr(m,e);}}}}
 var modErrs={};
-function modErr(m,e){var k=(m&&m.id)||'module';if(modErrs[k])return;modErrs[k]=String(e&&e.message?e.message:e);try{console.error('Ridgeline Dash module "'+k+'" failed:',e);}catch(x){}}
+function modErr(m,e){var k=(m&&m.id)||'module';if(modErrs[k])return;modErrs[k]=String(e&&e.message?e.message:e);try{console.error(RD_NAME+' module "'+k+'" failed:',e);}catch(x){}}
 /* returns true when the app (or the map, for '') is now showing */
 var outTimer=0;
 /* end of the sheet's short fade-out: the pane that was showing is put away */
@@ -3335,7 +3451,7 @@ function getJson(url,ms){
 function loadWeather(){
   var now=Date.now();
   if(wx&&now-wx.t>60*60000)wx=null;                                    /* never show hour-old weather as current */
-  if(!pos||demo||wxBusy||navigator.onLine===false)return;
+  if(!pos||demo||wxBusy||navigator.onLine===false||!svc('weather'))return;
   var wait=wxFail?Math.min(15,Math.pow(2,wxFail-1))*60000:15*60000;    /* 1, 2, 4, 8, 15 min after failures */
   if(!wxFail&&wxPos&&haversine(wxPos,pos)>20000)wait=60000;            /* moved 20 km: refresh now */
   if(wxAt&&now-wxAt<wait)return;
@@ -3365,7 +3481,7 @@ function loadLimit(){
   if(!limFail&&limit.pos&&haversine(limit.pos,pos)<90&&now-limit.at<120000)return;
   limit.at=now;limit.pos={lat:pos.lat,lon:pos.lon};
   var seq=++limSeq,at={lat:pos.lat,lon:pos.lon},hd=heading,v0=speedKmh;
-  getJson('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(roadQuery(at.lat,at.lon)),7000).then(function(j){
+  getJson(ovpUrl()+'?data='+encodeURIComponent(roadQuery(at.lat,at.lon)),7000).then(function(j){
     if(seq!==limSeq||demo)return;                                                                 /* an older answer never overwrites a newer one */
     if(!j||!Array.isArray(j.elements))throw new Error('shape');
     limFail=0;
@@ -3392,7 +3508,10 @@ function initMap(){
     map=L.map('map',{zoomControl:false,preferCanvas:true,fadeAnimation:false,markerZoomAnimation:false,inertia:false}).setView(start,15);
     if(map.attributionControl)map.attributionControl.setPrefix(false);
     L.control.zoom({position:'bottomright'}).addTo(map);
-    var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,crossOrigin:true,updateWhenIdle:true,updateWhenZooming:false,keepBuffer:2,attribution:OSM_ATTR}).addTo(map);
+    /* the classic map's pictures come from tile.openstreetmap.org. Where that service is off (commercial build) the classic map has no picture:
+       position, trail and parking spot still draw, and the 3D map (OpenFreeMap) is the map to use. */
+    var tiles=svc('osmTiles')?L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,crossOrigin:true,updateWhenIdle:true,updateWhenZooming:false,keepBuffer:2,attribution:OSM_ATTR}).addTo(map):L.layerGroup();
+    if(!svc('osmTiles')){cls('right','notiles');show('mapNote',true,'block');txt('mapNote','The flat map\u2019s pictures are not part of this edition. Your position and trail still show; the 3D map in Navigate has the full map.');}
     var okAt=0;
     tiles.on('tileload',function(){okAt=Date.now();cls('right','');show('mapNote',false);});
     tiles.on('tileerror',function(){
@@ -3714,10 +3833,14 @@ function checkRems(){
 }
 
 /* ---------- fuel, range, maintenance ---------- */
-/* air flow in g/s: the MAF sensor when the engine has one, otherwise a speed-density estimate (the 2006 has no MAF) */
+/* air flow in g/s: the MAF sensor when the engine has one, otherwise a speed-density estimate (the 2006 Ridgeline has no MAF).
+   The engine size is the one typed in Settings, else the vehicle's; with none known (commercial build: no vehicle, or several engines and none chosen) there is no estimate. */
+function engDisp(){if(S.disp>0)return S.disp;var p=null;try{p=RD&&RD.vehicle?RD.vehicle():null;}catch(e){}if(RD_VARIANT!=='personal'&&p&&p.engineChoice)return null;return VH('dispL',3.471);}
+/* tank in litres: typed in Settings, else the vehicle's; null when not known */
+function tankL(){return S.tank>0?S.tank:VH('tankL',83);}
 function airNow(){
   if(eng.maf!=null)return eng.maf;
-  if(eng.map!=null&&eng.rpm>300)return airFlowSD(eng.rpm,eng.map,eng.iat==null?20:eng.iat,S.disp>0?S.disp:3.471,S.ve>0?S.ve:0.85);
+  if(eng.map!=null&&eng.rpm>300){var dl=engDisp();return dl==null?null:airFlowSD(eng.rpm,eng.map,eng.iat==null?20:eng.iat,dl,S.ve>0?S.ve:0.85);}
   return null;
 }
 function fuelIsEst(){return eng.maf==null&&eng.map!=null;}
@@ -3732,16 +3855,17 @@ function avgL100(){var s=fuelStat();if(s.avg)return s.avg;return D.drive.fd>2000
 /* litres left: the fuel gauge if the truck reports it, else the count-down since the last fill-up.
    Distance driven with no fuel data is filled in from the measured average; with no average there is no figure at all. */
 function fuelLeft(){
-  if(eng.fuel!=null)return {l:eng.fuel/100*S.tank,src:'fuel gauge'};
+  var TK=tankL();if(TK==null)return null;
+  if(eng.fuel!=null)return {l:eng.fuel/100*TK,src:'fuel gauge'};
   if(D.fill.set){
     var a=avgL100(),nf=Math.max(0,D.fill.dist-D.fill.fd);
     if(nf>500&&!a)return null;
-    return {l:Math.max(0,S.tank-D.fill.fuel-(nf>500?nf/1000*a/100:0)),src:nf>500?'since fill-up, part estimated':'since fill-up'};
+    return {l:Math.max(0,TK-D.fill.fuel-(nf>500?nf/1000*a/100:0)),src:nf>500?'since fill-up, part estimated':'since fill-up'};
   }
   return null;
 }
 function rangeKm(){var f=fuelLeft(),a=avgL100();return f&&a?f.l/a*100:null;}
-function fillUp(){var f=newTrip();f.set=true;D.fill=f;if(demo&&realD){realD.fill=clone(f);}saveData();rangeWarned=false;banner('Fill-up recorded. Range now counts down from a full '+S.tank+' L tank.','info');}
+function fillUp(){var f=newTrip();f.set=true;D.fill=f;if(demo&&realD){realD.fill=clone(f);}saveData();rangeWarned=false;banner(tankL()==null?'Fill-up recorded. Enter the tank size in Settings, Truck, to get a range.':'Fill-up recorded. Range now counts down from a full '+tankL()+' L tank.','info');}
 $('btnFill').onclick=fillUp;$('btnFill2').onclick=function(){fillUp();drawGarage();};
 var winBtns=$('fuelWin').getElementsByTagName('button');
 for(var wb=0;wb<winBtns.length;wb++)winBtns[wb].onclick=function(){S.win=parseInt(this.getAttribute('data-w'),10)||15;saveS();setWin();};
@@ -3907,7 +4031,7 @@ function liveData(){
     position:pos?{lat:Math.round(pos.lat*1000)/1000,lon:Math.round(pos.lon*1000)/1000,altitude_m:pos.alt==null?null:Math.round(pos.alt)}:null,
     this_drive:{distance_km:r1(D.drive.dist/1000),moving_min:Math.round(D.drive.moving/60000),max_kmh:Math.round(D.drive.max),fuel_litres:r1(D.drive.fuel),smooth_driving_score:Math.round(D.drive.score)},
     since_fill_up:D.fill.set?{distance_km:r1(D.fill.dist/1000),fuel_litres:r1(D.fill.fuel)}:null,
-    fuel:{average_l_per_100km:r1(avgL100()),projected_range_km:rg==null?null:Math.round(rg),tank_litres:S.tank,figures_are_estimates:fuelIsEst()||!!D.fuelEst},
+    fuel:{average_l_per_100km:r1(avgL100()),projected_range_km:rg==null?null:Math.round(rg),tank_litres:tankL(),figures_are_estimates:fuelIsEst()||!!D.fuelEst},
     odometer_km:D.odo>0?Math.round(D.odo):null,oil_life_percent:oil,
     engine:obd.connected||demo?{rpm:eng.rpm==null?null:Math.round(eng.rpm),coolant_c:r1(eng.cool),load_pct:r1(eng.load),battery_v:r1(eng.volt),fuel_level_pct:r1(eng.fuel),intake_c:r1(eng.iat)}:'OBD adapter not connected',
     fault_codes:lastDtc===null?'not read yet':lastDtc,
@@ -3931,8 +4055,15 @@ function liveData(){
   }
   return o;
 }
+/* the vehicle the assistant is told it is in. Personal build: the sentence it always had. Commercial build: the chosen vehicle, and a plain
+   instruction not to guess figures the dashboard does not hold. */
+function sysVehicle(){
+  if(RD_VARIANT==='personal')return 'a 2006 Honda Ridgeline';
+  var p=null;try{p=RD&&RD.vehicle?RD.vehicle():null;}catch(e){}
+  return (p&&p.chosen?(p.custom?'the driver\u2019s vehicle ('+p.name+')':'a '+p.make+' '+p.model+(p.yearsText?' of model years '+p.yearsText:'')):'a truck or SUV (the driver has not chosen the vehicle yet)')+'. For its specifications use the vehicle_specs tool; if a figure is not stored there, say you do not have it and never quote one from memory';
+}
 function sysPrompt(){
-  return 'You are the voice assistant built into the dashboard of a 2006 Honda Ridgeline. The driver may be driving. Your answer is read aloud by a speech engine and shown briefly on screen.\n'+
+  return 'You are the voice assistant built into the dashboard of '+sysVehicle()+'. The driver may be driving. Your answer is read aloud by a speech engine and shown briefly on screen.\n'+
   'Reply in one or two short plain sentences, the answer first. No markdown, lists, symbols or emoji. Write units as words (kilometres per hour, litres, degrees), round numbers the way a person would say them, and never read out coordinates.\n'+
   'The live data is in metric; speak distances and speeds in the driver\'s display_units, converting when needed. If a value is null or missing, say you do not have it; never guess a reading. If demo_mode is true the readings are simulated, so say so when you quote them. If a value is marked as an estimate, say "about".\n'+
   'Use the tools to save notes, reminders and list items, check items off, cancel reminders, record fill-ups, save the parking spot, change the theme, open apps, and anything else a tool offers. Only say something was saved or changed after its tool call succeeded in this turn. For "remind me at a time", work out the minutes from the time in the live data. The request comes from speech recognition, so if it is unclear what to save, ask a short question instead of guessing.\n'+
@@ -4262,7 +4393,7 @@ function fillSettings(){
   $('sLimitOn').checked=!!S.limitOn;$('sOffset').value=S.offset;$('sWake').checked=!!S.wake;
   $('sCold').checked=!!S.coldTip;$('sCamKeep').checked=!!S.camKeep;camFill();
   themeGallery();
-  $('sKey').value=S.key;$('sModel').value=S.model;$('sSpeak').checked=!!S.speak;$('sOdo').value=D.odo>0?Math.round(D.odo):'';$('sTank').value=S.tank;$('sPrice').value=S.price;
+  $('sKey').value=S.key;$('sModel').value=S.model;$('sSpeak').checked=!!S.speak;$('sOdo').value=D.odo>0?Math.round(D.odo):'';$('sTank').value=S.tank>0?S.tank:'';if(RD_VARIANT!=='personal')$('sTank').placeholder=VH('tankL',null)!=null?VH('tankL',null)+' \u00b7 My truck':'not known';$('sPrice').value=S.price;
   var i,j,segs=document.querySelectorAll('[data-set]');
   for(i=0;i<segs.length;i++){
     var v=String(S[segs[i].getAttribute('data-set')]),bs=segs[i].getElementsByTagName('button');
@@ -4279,7 +4410,7 @@ bind('sCold','coldTip','bool',function(){coldDone=false;coldUntil=0;});bind('sCa
 bind('sModel','model','str',function(){if(!S.model){S.model=DEF.model;saveS();fillSettings();}});
 bind('sSpeak','speak','bool',function(){if(!S.speak&&window.speechSynthesis){try{speechSynthesis.cancel();}catch(e){}}});
 bind('sPrice','price','num',function(){if(!(S.price>=0&&S.price<=100)){S.price=DEF.price;saveS();fillSettings();}});
-bind('sTank','tank','num',function(){if(!(S.tank>=10&&S.tank<=400)){S.tank=83;saveS();fillSettings();}rangeWarned=false;});
+bind('sTank','tank','num',function(){if(!(S.tank>=10&&S.tank<=400)){S.tank=DEF.tank;saveS();fillSettings();}rangeWarned=false;});
 /* segmented settings (data-set="<key>" on the group, data-v on each button) and the theme swatches */
 var SEG_SET={
   units:function(){if(S.units!=='mph')S.units='kmh';drawTicks();if(curApp==='garage')drawGarage();},
@@ -4501,7 +4632,7 @@ var rendered=false;
 function noteErr(where,e){
   var m=where+': '+(e&&e.message?e.message:e);
   if(tickErr===m)return;
-  tickErr=m;try{console.error('Ridgeline Dash '+m,e);}catch(x){}
+  tickErr=m;try{console.error(RD_NAME+' '+m,e);}catch(x){}
   errNote(m,where);
 }
 function render(now,dt,lph,stale,mph,sx,state){
@@ -4556,7 +4687,7 @@ function render(now,dt,lph,stale,mph,sx,state){
     if(lph!=null)gset(2,'Fuel now',speedKmh>8&&!held?(lph/speedKmh*100).toFixed(1):lph.toFixed(1),speedKmh>8&&!held?'L/100':'L/h',fe?'est.':avg!=null?'average '+avg.toFixed(1):'','fuel','');
     else if(wx)gset(2,'Outside',Math.round(wx.temp)+'°','C',WX[wx.code]||'','trail',wx.temp<=2?'warn':'');
     else if(demo)gset(2,'Outside','-6°','C','sample (demo)','trail','');
-    else gset(2,'Outside','–','','no weather yet','trail','');
+    else gset(2,'Outside','–','',svc('weather')?'no weather yet':'weather is off','trail','');
     gset(3,'This drive',(D.drive.dist/1000*k).toFixed(1),du.trim(),fmtDur(D.drive.moving),'garage','');
     if(eng.cool!=null)gset(4,'Coolant',(hot?'▲ ':'')+Math.round(eng.cool)+'°','C',hot?'HIGH':eng.volt!=null?'battery '+eng.volt.toFixed(1)+' V'+(low?' LOW':''):'','eng',hot?'danger':eng.cool>=102||low?'warn':'');
     else if(eng.volt!=null)gset(4,'Battery',eng.volt.toFixed(1),'V',eng.rpm>500?(low?'LOW: not charging':'charging'):'engine off','eng',low?'warn':'');
@@ -4649,6 +4780,14 @@ function warnings(now,mph){
 }
 
 /* ---------- the bus for modules: window.RD (see CONTRACT.md) ---------- */
+/* a value of the chosen vehicle (mod_vehicle.js), by key or dotted path. The second argument is the 2006 Ridgeline figure the app always used:
+   it is the answer in the personal build when the profile has none, and is NEVER used in the commercial build, where an unknown stays null. */
+function VH(key,ridgeline){
+  var p=null,v=null,ks,i;
+  try{p=RD&&typeof RD.vehicle==='function'?RD.vehicle():null;}catch(e){p=null;}
+  if(p&&p.chosen){v=p;ks=String(key).split('.');for(i=0;i<ks.length&&v!=null;i++)v=v[ks[i]];}
+  return v!=null?v:(RD_VARIANT==='personal'&&ridgeline!==undefined?ridgeline:null);
+}
 function rdState(){
   var now=Date.now(),stale=isStale(now),f=fuelLeft();
   return {now:now,
@@ -4673,6 +4812,7 @@ RD={
   state:rdState,
   mods:[],
   map:null,
+  name:RD_NAME,appId:RD_APPID,variant:RD_VARIANT,VH:VH,svc:svc,svcVal:svcVal,svcSet:svcSet,wxBase:wxBase,ovpUrl:ovpUrl,
   /* demo drive along a real route (see CONTRACT.md, "Demo drive"): only ever moves the simulated truck */
   demoDrive:demoDrive,demoDriveStop:function(){if(!dd)return false;ddEnd('stopped');return true;},
   demoDriving:function(){return dd?{along:dd.along,total:dd.total,kmh:dd.kmh,rate:ddRate,paused:ddPaused}:null;},
@@ -4769,7 +4909,7 @@ function reloadSoon(){frozen=true;setTimeout(function(){try{location.reload();}c
       idb=rq.result;
       idbDo('readonly',function(st){return st.get('snap');},function(sn){
         var tried=0;try{tried=+sessionStorage.getItem('rd3_restored')||0;}catch(e){tried=Date.now();}
-        if(bootEmpty&&sn&&sn.keys&&typeof sn.keys==='object'&&sn.keys.rd2_data&&!tried&&!parseBackup(JSON.stringify({app:'ridgeline-dash',keys:sn.keys})).err){
+        if(bootEmpty&&sn&&sn.keys&&typeof sn.keys==='object'&&sn.keys.rd2_data&&!tried&&!parseBackup(JSON.stringify({app:RD_APPID,keys:sn.keys})).err){
           try{
             sessionStorage.setItem('rd3_restored',String(Date.now()));
             frozen=true;                                           /* nothing may save the empty start over the restored keys */
@@ -4790,7 +4930,8 @@ function bkMsg(t){txt('bkMsg',t);}
 function backupText(){
   var keys=lsAll(),s;
   try{s=JSON.parse(keys.rd2_settings||'{}');if(s&&typeof s==='object'&&s.key){s.key='';keys.rd2_settings=JSON.stringify(s);}}catch(e){delete keys.rd2_settings;}   /* the API key never leaves the stereo */
-  return JSON.stringify({app:'ridgeline-dash',v:3,t:Date.now(),keys:keys});
+  delete keys.rd2_svc;                                             /* keys and server addresses typed in Settings, Online never leave the device either */
+  return JSON.stringify({app:RD_APPID,v:3,t:Date.now(),keys:keys});
 }
 $('btnBackup').onclick=function(){
   if(movingLock){lockNotice();return;}
@@ -4803,7 +4944,7 @@ $('btnBackup').onclick=function(){
   if(!framed&&!window.claude){
     try{
       var d=new Date(),a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
-      a.href=url;a.download='ridgeline-dash-backup-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';
+      a.href=url;a.download=RD_APPID+'-backup-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';
       document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){try{URL.revokeObjectURL(url);}catch(e){}},5000);saved=true;
     }catch(e){}
   }
@@ -4854,7 +4995,7 @@ $('btnErase').onclick=function(){
    part3d.js: launch pieces (still inside the core's one IIFE): theme gallery, diagnostics list, Status page,
    Welcome flow, install help, update prompt, ?app= shortcuts.
    ==================================================================================================================== */
-var RD_VERSION='3.6.0',RD_BUILD='2026-12-27 08:27 UTC';
+var RD_VERSION='3.6.0',RD_BUILD='2026-12-27 23:43 UTC';
 var isTopWin=false;try{isTopWin=window.top===window;}catch(e){}
 /* navigator.serviceWorker throws inside a sandboxed frame (the preview), so it is only ever read through this */
 function swc(){try{return navigator.serviceWorker||null;}catch(e){return null;}}
@@ -4923,7 +5064,7 @@ setTimeout(warmFonts,9000);
 function errList(){var a=store.get('errors',[]);return Array.isArray(a)?a:[];}
 function errLine(r){return new Date(r.t).toISOString().replace('T',' ').slice(0,19)+'  '+r.m+(r.s?'  ['+r.s+']':'');}
 function errText(){
-  var a=errList(),head='Ridgeline Dash '+RD_VERSION+' (built '+RD_BUILD+') · '+(navigator.userAgent||'')+' · '+(window.innerWidth||0)+'x'+(window.innerHeight||0)+' · theme '+S.theme;
+  var a=errList(),head=RD_NAME+' '+RD_VERSION+' (built '+RD_BUILD+')'+(RD_VARIANT==='personal'?'':' · '+VH('name','no vehicle chosen'))+' · '+(navigator.userAgent||'')+' · '+(window.innerWidth||0)+'x'+(window.innerHeight||0)+' · theme '+S.theme;
   return head+'\n'+(a.length?a.map(errLine).join('\n'):'No errors recorded.');
 }
 function errDraw(){
@@ -4953,9 +5094,9 @@ function statusRows(f){
   else row('loc','Location','setup','Not allowed yet.','loc','Allow');
   /* Internet */
   if(f.preview)row('net','Internet','na',pv);
-  else if(f.net==='ok')row('net','Internet','ok','Weather service answered in '+f.netMs+' ms.');
+  else if(f.net==='ok')row('net','Internet','ok',(RD_SVC_DEF.weather!==false?'Weather':'Map')+' service answered in '+f.netMs+' ms.');
   else if(f.net==='wait')row('net','Internet','setup','Checking…');
-  else row('net','Internet','setup',f.onLine===false?'No connection. Turn on the phone hotspot; saved maps and trips still work.':'The weather service did not answer. Check the hotspot.','net','Retry');
+  else row('net','Internet','setup',f.onLine===false?'No connection. Turn on the phone hotspot; saved maps and trips still work.':'The '+(RD_SVC_DEF.weather!==false?'weather':'map')+' service did not answer. Check the hotspot.','net','Retry');
   /* Map engine */
   if(f.leaflet&&f.map)row('map','Map engine','ok',f.mapNote||'2D map running'+(f.gl?', 3D map loaded':', 3D map loads when first used')+'.');
   else row('map','Map engine','setup','The map library has not loaded. Connect to the internet once and reload; it is then kept for offline use.');
@@ -5072,7 +5213,7 @@ function netProbe(){
   var t0=Date.now(),ctl=window.AbortController?new AbortController():null,done=false,
     timer=setTimeout(function(){if(done)return;done=true;if(ctl)ctl.abort();st.net='fail';statusLater();},7000);
   try{
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=51&longitude=-114&current=temperature_2m',{cache:'no-store',signal:ctl?ctl.signal:undefined})
+    fetch(RD_SVC_DEF.weather!==false?'https://api.open-meteo.com/v1/forecast?latitude=51&longitude=-114&current=temperature_2m':'https://tiles.openfreemap.org/styles/liberty',{cache:'no-store',signal:ctl?ctl.signal:undefined})
       .then(function(r){if(done)return;done=true;clearTimeout(timer);st.net=r&&r.ok?'ok':'fail';st.netMs=Date.now()-t0;statusLater();},
             function(){if(done)return;done=true;clearTimeout(timer);st.net='fail';statusLater();});
   }catch(e){done=true;clearTimeout(timer);st.net='fail';}
@@ -5105,7 +5246,7 @@ var STACT={
   net:function(){netProbe();statusDraw();},
   mic:function(){micTest(function(){statusCheck();});},
   speak:function(){S.speak=true;saveS();fillSettings();statusDraw();},
-  say:function(){S.speak&&say('Ridgeline Dash can speak.');},
+  say:function(){S.speak&&say(RD_NAME+' can speak.');},
   key:function(){setTab('a');try{$('sKey').focus();}catch(e){}},
   cam:function(){setTab('c');},
   obd:function(){openApp('eng');obdConnect();},
@@ -5238,10 +5379,10 @@ var WEL_IC={
   ins:'<rect x="6" y="2" width="12" height="20" rx="2.500"/><path d="M12 8v7M9 12l3 3 3-3"/>'
 };
 var WEL=[
-  {id:'hi',title:'Welcome to Ridgeline Dash',text:'A few quick steps to switch everything on. Every step is optional and you can come back to it from Settings, About.'},
+  {id:'hi',title:'Welcome to '+RD_NAME,text:'A few quick steps to switch everything on. Every step is optional and you can come back to it from Settings, About.'},
   {id:'loc',title:'Location',text:'Speed, the map, road names and navigation use this device\'s GPS. Tap Allow, then accept the browser\'s question.'},
   {id:'units',title:'Speed units',text:'Choose how speed and distance are shown.'},
-  {id:'truck',title:'Your truck',text:'The odometer drives the maintenance reminders, the tank size drives the range. A 2006 Ridgeline holds 83 litres.'},
+  {id:'truck',title:'Your truck',text:RD_VARIANT==='personal'?'The odometer drives the maintenance reminders, the tank size drives the range. A 2006 Ridgeline holds 83 litres.':'Pick your truck so clearance, angles, tank and tyres match it. The odometer drives the maintenance reminders, the tank size drives the range.'},
   {id:'theme',title:'Pick a look',text:'Tap one; it changes the whole dash. You can switch any time in Settings.'},
   {id:'key',title:'Voice assistant key (optional)',text:'The assistant uses your own Claude API key. It is stored only on this device and sent only to Anthropic. Create a key in the Claude Console and set a monthly spend limit there.'},
   {id:'mic',title:'Microphone',text:'Tap Test and say a few words. The dash listens for two seconds to check that the microphone hears you.'},
@@ -5276,11 +5417,19 @@ var WEL_CTL={
   },
   units:function(c){c.appendChild(welSeg([['kmh','km/h'],['mph','mph']],S.units,function(v){S.units=v;SEG_SET.units();saveS();fillSettings();welMark('units');welRes(true,v==='mph'?'Miles per hour.':'Kilometres per hour.');}));},
   truck:function(c){
+    if(RD_VARIANT!=='personal'&&RD&&typeof RD.vehiclePick==='function'){        /* commercial build: the vehicle picker is part of this step */
+      var vp=RD.vehicle(),vw=document.createElement('div');vw.className='welVeh';vw.id='welVeh';
+      var vn=document.createElement('div');vn.className='welVehN';vn.textContent=vp.chosen?vp.name:'No vehicle chosen yet';vw.appendChild(vn);
+      if(vp.chosen){var vs=document.createElement('div');vs.className='welVehS';vs.textContent='Figures are for: '+(vp.custom?'your own entries':vp.config)+'. Your trim may differ.';vw.appendChild(vs);}
+      vw.appendChild(welBtn(vp.chosen?'Change vehicle':'Choose vehicle',!vp.chosen,function(){RD.vehiclePick();}));
+      c.appendChild(vw);
+      if(vp.chosen)wel.done.truck=1;
+    }
     c.appendChild(welField('Odometer now (km)','number',D.odo>0?Math.round(D.odo):'',{name:'odo',min:'0',step:'1',inputmode:'numeric'},function(inp){
       var v=parseFloat(inp.value);if(!(v>0&&v<=3000000)){welRes(false,'Enter the odometer reading in kilometres.');return;}
       setOdo(D,v);if(demo&&realD)setOdo(realD,v);saveData();fillSettings();welMark('truck');welRes(true,'Odometer saved.');
     }));
-    c.appendChild(welField('Fuel tank (litres)','number',S.tank,{name:'tank',min:'10',max:'400',step:'1',inputmode:'numeric'},function(inp){
+    c.appendChild(welField('Fuel tank (litres)','number',S.tank>0?S.tank:(VH('tankL',null)!=null?VH('tankL',null):''),{name:'tank',min:'10',max:'400',step:'1',inputmode:'numeric'},function(inp){
       var v=parseFloat(inp.value);if(!(v>=10&&v<=400)){welRes(false,'Tank size must be between 10 and 400 litres.');return;}
       S.tank=v;saveS();fillSettings();welMark('truck');welRes(true,'Tank size saved.');
     }));
@@ -5303,7 +5452,7 @@ var WEL_CTL={
   mic:function(c){
     if(inPreview){wel.res=wel.res||'The microphone cannot be tested inside this preview.';wel.resOk=false;return;}
     c.appendChild(welBtn('Test microphone',true,function(){wel.busy=true;wel.res='Listening for two seconds…';wel.resOk=true;welDraw();micTest(function(ok,msg){if(ok&&/works/.test(msg))welMark('mic');welRes(ok&&/works|allowed\.$/.test(msg),msg);});}));
-    if(window.speechSynthesis)c.appendChild(welBtn('Test speaker',false,function(){var was=S.speak;S.speak=true;say('Ridgeline Dash can speak.');S.speak=was;welRes(true,'If you heard "Ridgeline Dash can speak", spoken answers work.');}));
+    if(window.speechSynthesis)c.appendChild(welBtn('Test speaker',false,function(){var was=S.speak;S.speak=true;say(RD_NAME+' can speak.');S.speak=was;welRes(true,'If you heard "'+RD_NAME+' can speak", spoken answers work.');}));
   },
   cam:function(c){
     if(inPreview){wel.res=wel.res||'Cameras cannot be opened inside this preview.';wel.resOk=false;return;}
@@ -5361,8 +5510,83 @@ $('welNext').onclick=function(){if(wel.i===WEL.length-1){welMark('ins'===WEL[wel
 $('btnWel').onclick=function(){if(welOpen(0))openApp('');};
 welHook=function(){if(wel.open&&movingLock)welClose(false);};        /* the truck moved: the sheet goes away, nothing is lost */
 
+/* ---------- commercial build only: "My truck" card (Settings, Truck and Garage), the Online tab (services), parked silhouette ----------
+   Built once, after the modules have loaded (the card and the picker belong to mod_vehicle.js). The owner's build never runs this. */
+var SVC_ROWS=[
+  ['weather','Weather and forecast','Open-Meteo\u2019s free service is for non-commercial use only, so it is off in this edition. It needs your own Open-Meteo API key, or the address of your own Open-Meteo server.','API key, or https://your-server/v1/forecast'],
+  ['routing','Road routes (turn-by-turn)','The public routing servers (FOSSGIS) allow one request a second in total and no heavy use, so they are off in this edition. It needs your own OSRM server. Straight-line guidance and \u201cOpen in Google Maps\u201d work without one.','https://your-server/route/v1/driving/'],
+  ['search','Address and place search','The public search servers (Photon, Nominatim) are for light shared use only, so they are off in this edition. It needs your own Photon server. Saved places and waypoints work without one.','https://your-server/api/'],
+  ['overpassMain','Road names, speed limits, Adventure places','These work: they use overpass.private.coffee, whose terms allow it. The main Overpass server is not used in this edition. If you run your own Overpass server it is asked first.','Optional: https://your-server/api/interpreter'],
+  ['satellite','Satellite pictures','Not included: the imagery (Sentinel-2 cloudless by EOX) is licensed for non-commercial use only.',''],
+  ['photos','Place photos in Adventure','Not included: the terms of the photo source (Wikimedia) have not been cleared for this edition.',''],
+  ['osmTiles','Flat (classic) map pictures','Not included: OpenStreetMap\u2019s own tile servers are not meant for products like this. The 3D map (OpenFreeMap) is the map in this edition.','']
+];
+var variantDone=false;
+function svcDraw(){
+  var box=$('svcList'),i;if(!box.appendChild)return;
+  box.textContent='';
+  function mk(tag,cls,text,parent){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.appendChild(e);return e;}
+  mk('div','credit','This edition only calls online services whose terms allow a sold product. The others are off until you connect your own. What you type here is kept in this browser only and is never put in a backup.',box);
+  SVC_ROWS.forEach(function(r){
+    var name=r[0],own=svcVal(name),on=name==='overpassMain'?true:svc(name),w=mk('div','svcRow',null,box);w.id='svc_'+name;
+    var h=mk('div','svcH',null,w);mk('b',null,r[1],h);mk('span','st '+(on?'on':'off'),on?(own?'ON \u00b7 YOUR OWN':'ON'):(r[3]?'OFF \u00b7 NEEDS YOUR OWN KEY OR SERVER':'OFF \u00b7 NOT INCLUDED'),h);
+    mk('p',null,r[2],w);
+    if(!r[3])return;
+    var row=mk('div','row',null,w),inp=mk('input','field',null,row),b=mk('button','btn',own?'Remove':'Save',row),msg=mk('p','svcMsg','',w);
+    inp.type=name==='weather'?'text':'url';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');inp.placeholder=r[3];inp.value=own;inp.id='svcIn_'+name;inp.setAttribute('aria-label',r[1]+': your own key or server');
+    b.id='svcBtn_'+name;
+    b.onclick=function(){
+      if(movingLock){lockNotice();return;}
+      var v=own&&String(inp.value).trim()===own?'':String(inp.value).trim(),err=svcSet(name,v);
+      if(err){msg.textContent=err;msg.className='svcMsg bad';return;}
+      svcDraw();var m2=document.querySelector('#svc_'+name+' .svcMsg');
+      if(m2)m2.textContent=(v?'Saved on this device only.':'Removed.')+' Reload the dash for every screen to pick it up.';
+      if(name==='weather'){wxAt=0;wxFail=0;}
+    };
+  });
+  mk('div','credit','Always on in this edition: the map (OpenFreeMap), radio stations (Radio Browser), audiobooks (LibriVox recordings from the Internet Archive), and the libraries the dash loads. The voice assistant uses your own Claude API key.',box);
+}
+function pkSil(){
+  try{var p=RD.vehicle(),suv=!!(p&&p.chosen&&/^(jeep-wrangler|ford-bronco|toyota-4runner)/.test(String(p.id)));      /* the drawing is a crew-cab pickup: wrong for these bodies, so it is not shown */
+    $('pkTruck').style.display=suv?'none':'';}catch(e){}
+}
+function cardZoom(){
+  try{var s=window.__rdScale>0?window.__rdScale:1,cs=document.querySelectorAll('#p-set .vh-card,#p-garage .vh-card'),i;
+    for(i=0;i<cs.length;i++)cs[i].style.zoom=s>1&&!phoneLayout()?String(Math.floor(s*100)/100):'';}catch(e){}
+}
+function variantUI(){
+  if(RD_VARIANT==='personal'||variantDone)return;
+  variantDone=true;
+  try{
+    if(RD&&typeof RD.vehicleCard==='function'){
+      /* Settings, Truck: the card goes first */
+      var grid=document.querySelector('#p-set .tabp[data-p="t"] .setg');
+      if(grid){var w=document.createElement('div');w.className='wide';w.id='setTruck';grid.insertBefore(w,grid.firstChild);RD.vehicleCard(w);}
+      /* Garage: its own tab */
+      var gt=document.querySelector('#p-garage .tabs'),gc=document.querySelector('#p-garage .col');
+      if(gt&&gc){var gb=document.createElement('button');gb.setAttribute('data-tab','v');gb.textContent='My truck';gt.appendChild(gb);
+        var gp=document.createElement('div');gp.className='tabp col';gp.setAttribute('data-p','v');gp.id='garTruck';gc.appendChild(gp);RD.vehicleCard(gp);}
+      RD.onVehicle(function(){try{fillSettings();pkSil();if(wel.open&&WEL[wel.i].id==='truck'){wel.res='';welDraw();}}catch(e){noteErr('vehicle',e);}});
+      cardZoom();window.addEventListener('resize',function(){setTimeout(cardZoom,120);});
+    }
+    /* Settings: the Online tab */
+    var st2=document.querySelector('#p-set .tabs'),sc=document.querySelector('#p-set .col');
+    if(st2&&sc){var ob=document.createElement('button');ob.setAttribute('data-tab','o');ob.textContent='Online';st2.insertBefore(ob,st2.querySelector('[data-tab="b"]'));
+      var op=document.createElement('div');op.className='tabp';op.setAttribute('data-p','o');var sl=document.createElement('div');sl.id='svcList';op.appendChild(sl);sc.appendChild(op);svcDraw();}
+    pkSil();fillSettings();
+    /* credits and the privacy note name only what this edition really contacts */
+    var cr=document.querySelector('#credits>span');
+    if(cr&&cr.firstChild&&cr.firstChild.nodeType===3)cr.firstChild.nodeValue='Map by OpenFreeMap; map, road names and speed limits \u00a9 OpenStreetMap contributors. Weather, once you connect your own Open-Meteo key in Online: data by Open-Meteo.com (CC BY 4.0). Fuel use is litres per 100 km in both unit settings.';
+    var pv=$('abPriv');
+    if(pv.firstChild){
+      pv.textContent='';var pb=document.createElement('b');pb.textContent='Privacy.';pv.appendChild(pb);
+      pv.appendChild(document.createTextNode(' Trips, notes, settings, your vehicle, the API key, camera choices and anything typed in Settings, Online are stored only in this browser on this device. There is no account and no server of ours. What leaves the device: map requests (OpenFreeMap sees the area you look at); road names, speed limits and Adventure places around you (the Overpass server overpass.private.coffee, or your own); radio and audiobook requests when you use Listen (Radio Browser, the Internet Archive, the station you play); libraries from public CDNs; only if you connect your own in Online, weather, route and place-search requests to the service you entered; and, only when you use them, your questions, live dash data and any camera frame to Anthropic with your own Claude key, and map requests to Google with your own Google key.'));
+    }
+  }catch(e){noteErr('variant',e);}
+}
 /* ---------- start-up: ?app= shortcut (home-screen shortcuts), first-run welcome ---------- */
 function bootApp(){
+  variantUI();
   var m=/[?&]app=([a-z]+)/.exec(String(LOC.search||'')),id=m?m[1]:'';
   if(id==='map')id='';
   if(id&&TITLES[id]&&!(LOCK_APPS[id]&&movingLock))try{openApp(id);}catch(e){noteErr('shortcut',e);}
@@ -5373,6 +5597,451 @@ if(document.readyState==='complete')setTimeout(bootApp,0);else window.addEventLi
 themeGallery();aboutDraw();keyNote();
 window.RD2_OK=true;
 })();
+</script>
+<script>
+try{
+/* Dash 3 - vehicle profile module (mod_vehicle.js). Own IIFE; talks to the app only through window.RD.
+   Data: window.RD_VEHICLES (vehicles.json, inlined by assemble.py before this script).
+   Build variant: window.RD_VARIANT = 'personal' (2006 Ridgeline preset, locked) | 'commercial' (picker, nothing preset).
+   Bus:  RD.vehicle() -> profile (always an object; profile.chosen === false until one is picked in the commercial build)
+         RD.onVehicle(fn) -> unsubscribe fn        RD.vehiclePick()  RD.vehicleSheet()  RD.vehicleCard(parentEl) -> element
+   Honesty rules kept here: nothing is derived that the data does not support. No tip angle, no gearing speeds, no wade depth
+   beyond "below wheel centre", and every value keeps its verified / typical / unknown / yours tag. */
+(function(){
+'use strict';
+var IN=25.4,GAL=3.785411784,LB=0.45359237;
+var NUM=['clearanceIn','approachDeg','breakoverDeg','departureDeg','wheelbaseIn','trackFrontIn','trackRearIn','widthIn','heightIn','tankGal','towMaxLb','payloadLb','placardPsi','wadeIn','lowRatio'];
+var STR=['tire','fourwd','lockers','obd','fuel'];
+var BOOL=['lowRange','maf'];
+var LIMITS={clearanceIn:[4,16],approachDeg:[10,60],breakoverDeg:[10,40],departureDeg:[10,50],wheelbaseIn:[90,180],trackFrontIn:[55,75],trackRearIn:[55,75],widthIn:[65,90],heightIn:[60,90],
+  tankGal:[10,50],towMaxLb:[1000,40000],payloadLb:[500,8000],placardPsi:[20,90],wadeIn:[10,40],lowRatio:[1.5,5]};
+/* what the personal build shows for the owner's truck where the app already had its own (owner's-manual) figure */
+var PERSONAL={id:'honda-ridgeline-2006',name:'2006 Honda Ridgeline',
+  ov:{tankL:83,placardPsi:32,payloadLb:1530},
+  text:{payload:'1530 lb (1480 moonroof or navi) / 1100 lb bed',tow:'5000 lb with 2 aboard, 4500 lb with 5',coach:'VTM-4 Lock',gcwrLb:10088}};
+
+/* ---------- pure parts (unit tested in node) ---------- */
+function isNum(x){return typeof x==='number'&&isFinite(x);}
+function round(x,d){var k=Math.pow(10,d||0);return Math.round(x*k)/k;}
+/* "P245/65R17 105S", "LT285/70R17C", "245/75R17", "35x12.50R17" -> {widthMm,aspect,rimIn,diaMm} | null */
+function parseTire(s){
+  if(typeof s!=='string')return null;
+  var m=/^\s*(?:P|LT)?\s*(\d{3})\s*\/\s*(\d{2})\s*Z?[RD]?\s*-?\s*(\d{2}(?:\.5)?)/i.exec(s);
+  if(m){var w=+m[1],a=+m[2],r=+m[3];if(w<145||w>395||a<25||a>95||r<13||r>24)return null;
+    return {widthMm:w,aspect:a,rimIn:r,diaMm:round(r*IN+2*w*a/100,1)};}
+  m=/^\s*(\d{2}(?:\.\d+)?)\s*x\s*(\d{1,2}(?:\.\d+)?)\s*R?\s*-?\s*(\d{2}(?:\.5)?)/i.exec(s);
+  if(m){var d=+m[1],sw=+m[2],rr=+m[3];if(d<26||d>44||sw<7||sw>16||rr<14||rr>24||d<=rr)return null;
+    return {widthMm:round(sw*IN),aspect:round((d-rr)*IN/2/(sw*IN)*100),rimIn:rr,diaMm:round(d*IN,1)};}
+  return null;
+}
+/* wheel-centre height = unloaded tyre diameter / 2 (a loaded tyre sits a little lower: label it "about", "derived") */
+function hubMm(tire){var t=typeof tire==='string'?parseTire(tire):tire;return t?round(t.diaMm/2):null;}
+/* how far one end / one side must come up to level the truck: wheelbase x tan(pitch), track x tan(roll). Geometry only. */
+/* the wade guide shown to the driver: wheel-centre height rounded DOWN to 5 cm, as the app always did for the Ridgeline (375 mm -> "about 35 cm") */
+function wadeCm(hub){return Math.floor(hub/50)*5;}
+function levelMm(lenMm,deg){if(!isNum(lenMm)||!isNum(deg))return null;return round(lenMm*Math.tan(Math.abs(deg)*Math.PI/180));}
+function field(v,s,n,range){var o={v:v==null?null:v,s:v==null?'unknown':s};if(n)o.n=n;if(range)o.range=range;return o;}
+/* schema check for one database entry -> list of problems (empty = fine) */
+function validateEntry(e){
+  var p=[],i,k,f,id=(e&&e.id)||'?';
+  function bad(m){p.push(id+': '+m);}
+  if(!e||typeof e!=='object')return ['entry is not an object'];
+  ['id','make','model','config'].forEach(function(q){if(typeof e[q]!=='string'||!e[q])bad(q+' missing');});
+  if(!Array.isArray(e.years)||e.years.length!==2)bad('years must be [from,to]');
+  else if(!e.custom){if(!isNum(e.years[0])||e.years[0]<1990||e.years[0]>2030)bad('first year out of range');
+    if(e.years[1]!=null&&(!isNum(e.years[1])||e.years[1]<e.years[0]))bad('last year before first');}
+  if(!e.custom){if(!Array.isArray(e.sources)||!e.sources.length)bad('no source');
+    else e.sources.forEach(function(s){if(!s||!/^https:\/\/[^\s]+$/.test(s.url||''))bad('source url not https');if(!s||!s.by)bad('source publisher missing');});}
+  if(!e.specs||typeof e.specs!=='object'){bad('specs missing');return p;}
+  var all=NUM.concat(STR,BOOL,['engines']);
+  for(i=0;i<all.length;i++){k=all[i];f=e.specs[k];
+    if(!f||typeof f!=='object'){bad(k+' missing');continue;}
+    if(['verified','typical','unknown'].indexOf(f.s)<0)bad(k+' has status '+f.s);
+    if((f.s==='unknown')!==(f.v==null))bad(k+': unknown must be null and null must be unknown');
+    if(f.v==null)continue;
+    if(NUM.indexOf(k)>=0){if(!isNum(f.v))bad(k+' not a number');else if(f.v<LIMITS[k][0]||f.v>LIMITS[k][1])bad(k+' = '+f.v+' outside '+LIMITS[k].join('..'));
+      if(f.range&&(!Array.isArray(f.range)||f.range.length!==2||!(f.range[0]<=f.range[1])||f.v<f.range[0]||f.v>f.range[1]))bad(k+' range does not contain the value');}
+    else if(STR.indexOf(k)>=0){if(typeof f.v!=='string'||!f.v)bad(k+' not text');if(k==='tire'&&!parseTire(f.v))bad('tire size "'+f.v+'" does not parse');}
+    else if(BOOL.indexOf(k)>=0){if(typeof f.v!=='boolean')bad(k+' not true/false');}
+    else if(k==='engines'){if(!Array.isArray(f.v)||!f.v.length)bad('engines empty');else f.v.forEach(function(g){
+      if(!isNum(g.l)||g.l<1||g.l>8.5)bad('engine litres '+g.l);if(g.cyl!=null&&[3,4,5,6,8,10].indexOf(g.cyl)<0)bad('engine cylinders '+g.cyl);if(!g.name)bad('engine name');});}
+  }
+  var s=e.specs;
+  /* no approach-vs-breakover rule: a low air dam really can make approach the smaller angle (Ram 1500: 19.0 vs 19.5) */
+  if(s.lowRatio.v!=null&&s.lowRange.v!==true)bad('low ratio without low range');
+  if(s.widthIn.v!=null&&s.trackFrontIn.v!=null&&s.trackFrontIn.v>=s.widthIn.v)bad('track not narrower than width');
+  return p;
+}
+/* picker rows: one per database entry plus one per alias (GMC twins), flagged */
+function catalog(db){
+  var out=[];((db&&db.vehicles)||[]).forEach(function(e){
+    out.push({id:e.id,make:e.make,model:e.model,gen:e.gen,years:e.years,alias:null,custom:!!e.custom});
+    (e.also||[]).forEach(function(a){out.push({id:e.id,make:a.make,model:a.model,gen:e.gen,years:e.years,alias:{make:a.make,model:a.model,note:a.note},custom:false});});
+  });return out;
+}
+function yearsText(y){if(!y||y[0]==null)return '';return y[0]+(y[1]?'\u2013'+y[1]:' on');}
+function searchCat(cat,q){
+  var w=String(q||'').toLowerCase().split(/\s+/).filter(Boolean);if(!w.length)return [];
+  return cat.filter(function(c){if(c.custom)return false;var h=(c.make+' '+c.model+' '+c.gen).toLowerCase(),yr=c.years;
+    return w.every(function(t){if(/^(19|20)\d\d$/.test(t)){var n=+t;return n>=yr[0]&&(yr[1]==null||n<=yr[1]);}return h.indexOf(t)>=0;});});
+}
+/* owner corrections: plain keys {tire, liftIn, tankL, placardPsi, payloadLb, engine (index), tow:{trailerLb, hitch, brakes}, spec:{<db field>:value}} */
+function cleanOv(o){
+  var r={},k;o=o&&typeof o==='object'?o:{};
+  if(typeof o.tire==='string'&&parseTire(o.tire))r.tire=o.tire.trim().toUpperCase();
+  if(isNum(o.liftIn)&&o.liftIn>=0&&o.liftIn<=12)r.liftIn=o.liftIn;
+  if(isNum(o.tankL)&&o.tankL>=20&&o.tankL<=250)r.tankL=o.tankL;
+  if(isNum(o.placardPsi)&&o.placardPsi>=20&&o.placardPsi<=90)r.placardPsi=o.placardPsi;
+  if(isNum(o.payloadLb)&&o.payloadLb>=300&&o.payloadLb<=8000)r.payloadLb=o.payloadLb;
+  if(isNum(o.engine)&&o.engine>=0&&o.engine<12)r.engine=Math.floor(o.engine);
+  if(o.tow&&typeof o.tow==='object'){r.tow={};if(isNum(o.tow.trailerLb)&&o.tow.trailerLb>=0&&o.tow.trailerLb<=40000)r.tow.trailerLb=o.tow.trailerLb;
+    if(['none','bumper','weight-distributing','gooseneck'].indexOf(o.tow.hitch)>=0)r.tow.hitch=o.tow.hitch;if(typeof o.tow.brakes==='boolean')r.tow.brakes=o.tow.brakes;}
+  if(o.spec&&typeof o.spec==='object'){r.spec={};for(k in o.spec){if(!Object.prototype.hasOwnProperty.call(o.spec,k))continue;
+    if(NUM.indexOf(k)>=0&&isNum(o.spec[k])&&o.spec[k]>=LIMITS[k][0]&&o.spec[k]<=LIMITS[k][1])r.spec[k]=o.spec[k];
+    else if(STR.indexOf(k)>=0&&typeof o.spec[k]==='string'&&o.spec[k].trim()&&(k!=='tire'||parseTire(o.spec[k])))r.spec[k]=o.spec[k].trim().slice(0,80);
+    else if(BOOL.indexOf(k)>=0&&typeof o.spec[k]==='boolean')r.spec[k]=o.spec[k];
+    else if(k==='dispL'&&isNum(o.spec[k])&&o.spec[k]>=0.6&&o.spec[k]<=8.5)r.spec[k]=o.spec[k];
+    else if(k==='cyl'&&[3,4,5,6,8,10].indexOf(o.spec[k])>=0)r.spec[k]=o.spec[k];}}
+  return r;
+}
+function mm(inches){return isNum(inches)?round(inches*IN):null;}
+/* database entry + saved choice -> the profile object handed to the rest of the app */
+function buildProfile(entry,sel,variant){
+  sel=sel||{};var ov=cleanOv(sel.ov),sp={},k,i,P,e=entry,personal=variant==='personal'&&e&&e.id===PERSONAL.id;
+  if(!e){
+    P={chosen:false,locked:false,custom:false,id:null,name:'No vehicle chosen',make:'',model:'',gen:'',years:[null,null],yearsText:'',config:'',note:'',sources:[],alias:null,ov:{},spec:{}};
+    NUM.concat(STR,BOOL,['engines']).forEach(function(q){P.spec[q]=field(null);});
+  }else{
+    P={chosen:true,locked:variant==='personal',custom:!!e.custom,id:e.id,make:sel.alias?sel.alias.make:e.make,model:sel.alias?sel.alias.model:e.model,gen:e.gen,years:e.years,yearsText:yearsText(e.years),
+      config:e.config,note:e.note||'',sources:e.sources||[],alias:sel.alias||null,tier:e.tier,ov:ov,spec:sp};
+    P.name=personal?PERSONAL.name:(e.custom?(sel.name||'Custom vehicle'):((P.yearsText?P.yearsText+' ':'')+P.make+' '+P.model));
+    for(k in e.specs)if(Object.prototype.hasOwnProperty.call(e.specs,k)){var f=e.specs[k];sp[k]={v:f.v,s:f.s};if(f.n)sp[k].n=f.n;if(f.range)sp[k].range=f.range;}
+    if(sel.alias)for(k in sp)if(sp[k].s==='verified'){sp[k].s='typical';sp[k].n=(sp[k].n?sp[k].n+' ':'')+'Figure is the '+e.make+' '+e.model+'\u2019s; not verified for the '+sel.alias.make+' '+sel.alias.model+'.';}
+    if(personal){ /* the owner's own figures, exactly as the app showed them before this module existed */
+      sp.placardPsi=field(PERSONAL.ov.placardPsi,'owner','From the current app; confirm on the door sticker.');
+      sp.payloadLb=field(PERSONAL.ov.payloadLb,'owner','Owner\u2019s-manual figure used by the app (the 2006 press sheet prints 1554 lb for the RTL).');
+    }
+    if(ov.spec)for(k in ov.spec)if(sp[k]||k==='dispL'||k==='cyl')sp[k]=field(ov.spec[k],'owner');
+    if(ov.tire)sp.tire=field(ov.tire,'owner');
+    if(ov.placardPsi!=null)sp.placardPsi=field(ov.placardPsi,'owner');
+    if(ov.payloadLb!=null)sp.payloadLb=field(ov.payloadLb,'owner');
+  }
+  sp=P.spec;
+  function v(q){return sp[q]&&sp[q].v!=null?sp[q].v:null;}
+  P.clearanceMm=mm(v('clearanceIn'));P.approachDeg=v('approachDeg');P.breakoverDeg=v('breakoverDeg');P.departureDeg=v('departureDeg');
+  P.wheelbaseMm=mm(v('wheelbaseIn'));P.trackFrontMm=mm(v('trackFrontIn'));P.trackRearMm=mm(v('trackRearIn'));
+  P.trackMm=P.trackFrontMm!=null&&P.trackRearMm!=null?round((P.trackFrontMm+P.trackRearMm)/2):(P.trackFrontMm!=null?P.trackFrontMm:P.trackRearMm);
+  P.widthMm=mm(v('widthIn'));P.heightMm=mm(v('heightIn'));
+  P.tire=v('tire');P.tireParsed=parseTire(P.tire);P.stockTire=e&&e.specs&&e.specs.tire?e.specs.tire.v:null;
+  P.tankL=ov.tankL!=null?ov.tankL:(personal?PERSONAL.ov.tankL:(v('tankGal')!=null?round(v('tankGal')*GAL):null));
+  P.tankSrc=ov.tankL!=null?'owner':(personal?'owner':(sp.tankGal?sp.tankGal.s:'unknown'));
+  var engs=v('engines')||[];i=ov.engine!=null&&ov.engine<engs.length?ov.engine:0;
+  P.engines=engs;P.engineIdx=engs.length?i:null;P.engine=engs.length?engs[i]:null;
+  P.dispL=v('dispL')!=null?v('dispL'):(P.engine?P.engine.l:null);P.cyl=v('cyl')!=null?v('cyl'):(P.engine?P.engine.cyl:null);
+  P.engineChoice=engs.length>1&&ov.engine==null&&v('dispL')==null; /* several engines and the owner has not said which: dispL is only the first listed */
+  P.maf=v('maf');P.towMaxLb=v('towMaxLb');P.payloadLb=v('payloadLb');P.placardPsi=v('placardPsi');
+  P.towMaxKg=P.towMaxLb!=null?round(P.towMaxLb*LB):null;P.payloadKg=P.payloadLb!=null?round(P.payloadLb*LB):null;
+  P.wadeMm=mm(v('wadeIn'));P.fourwd=v('fourwd');P.lowRange=v('lowRange');P.lowRatio=v('lowRatio');P.lockers=v('lockers');P.obd=v('obd');P.fuel=v('fuel');
+  P.liftMm=ov.liftIn!=null?round(ov.liftIn*IN):0;P.tow=ov.tow||{};
+  P.text=personal?PERSONAL.text:{};
+  var hub=hubMm(P.tireParsed),stockHub=hubMm(P.stockTire);
+  P.derived={
+    hubMm:hub, /* derived from the tyre size */
+    wadeGuideMm:hub, /* "keep the water below the wheel centre": a guide, never a maker figure */
+    tireDeltaMm:hub!=null&&stockHub!=null&&P.tire!==P.stockTire?hub-stockHub:0, /* how much a different tyre raises (or lowers) the axles */
+    levelPerDegMm:{foreAft:levelMm(P.wheelbaseMm,1),side:levelMm(P.trackMm,1)},
+    kmhPer1000:null, /* needs verified gear and axle ratios: none are in the database */
+    tipAngleDeg:null /* needs centre-of-gravity height: no maker publishes it, so it is not offered */
+  };
+  P.level=function(pitchDeg,rollDeg){return {foreAftMm:levelMm(P.wheelbaseMm,pitchDeg),sideMm:levelMm(P.trackMm,rollDeg)};};
+  /* one line per value for the spec sheet */
+  P.coach=function(){ /* what the 4WD chip may say: built only from stored facts */
+    if(personal)return {title:'VTM-4 Lock',advice:true};
+    if(!P.chosen||!P.fourwd)return {title:'4WD',text:'No 4WD details stored for this vehicle. Follow the owner\u2019s manual.',advice:true};
+    var t=P.fourwd+'.';if(P.lowRange===true)t+=' Low range'+(P.lowRatio?' '+P.lowRatio+':1':'')+'.';if(P.lockers)t+=' '+P.lockers+'.';
+    return {title:'4WD',text:t+' How and when to engage it: owner\u2019s manual.',advice:true};
+  };
+  return P;
+}
+var PURE={parseTire:parseTire,wadeCm:wadeCm,hubMm:hubMm,levelMm:levelMm,validateEntry:validateEntry,catalog:catalog,searchCat:searchCat,cleanOv:cleanOv,buildProfile:buildProfile,yearsText:yearsText,PERSONAL:PERSONAL,LIMITS:LIMITS,NUM:NUM,STR:STR,BOOL:BOOL};
+if(typeof module!=='undefined'&&module.exports)module.exports=PURE;
+if(typeof window==='undefined'||typeof document==='undefined')return;
+window.RDVeh=PURE;
+
+/* ---------- bus ---------- */
+var RD=window.RD;if(!RD)return;
+var doc=document,DB=window.RD_VEHICLES||{vehicles:[]},VARIANT=window.RD_VARIANT==='commercial'?'commercial':'personal';
+var CAT=catalog(DB),listeners=[],cur=null,sel=null;
+function byId(id){var a=DB.vehicles||[],i;for(i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
+function load(){
+  var s=null;try{s=RD.store.get('vehicle',null);}catch(x){}
+  if(!s||typeof s!=='object'||typeof s.id!=='string'||!byId(s.id))s=null;
+  if(VARIANT==='personal'){s={id:PERSONAL.id,alias:null,ov:s&&s.id===PERSONAL.id?s.ov:{}};} /* preset locked in; owner corrections still apply */
+  sel=s;rebuild();
+}
+function rebuild(){
+  var e=sel?byId(sel.id):null;
+  if(e&&e.custom){ /* custom: every field comes from the owner */
+    e=JSON.parse(JSON.stringify(e));
+  }
+  cur=buildProfile(e,sel,VARIANT);
+}
+function save(){try{RD.store.set('vehicle',sel);}catch(x){}}
+function fire(){rebuild();listeners.slice().forEach(function(fn){try{fn(cur);}catch(x){try{console.error('vehicle listener failed',x);}catch(y){}}});cards.forEach(drawCard);}
+function choose(c){ /* c = catalog row */
+  if(VARIANT==='personal')return false;
+  sel={id:c.id,alias:c.alias?{make:c.alias.make,model:c.alias.model}:null,ov:{}};save();fire();return true;
+}
+function setOv(patch){
+  if(!sel)return false;var o=sel.ov&&typeof sel.ov==='object'?sel.ov:{},k;
+  for(k in patch)if(Object.prototype.hasOwnProperty.call(patch,k)){
+    if(k==='spec'||k==='tow'){o[k]=o[k]||{};for(var q in patch[k])if(Object.prototype.hasOwnProperty.call(patch[k],q)){if(patch[k][q]==null)delete o[k][q];else o[k][q]=patch[k][q];}}
+    else if(patch[k]==null)delete o[k];else o[k]=patch[k];}
+  sel.ov=cleanOv(o);save();fire();return true;
+}
+RD.vehicle=function(){if(!cur)load();return cur;};
+RD.onVehicle=function(fn){if(typeof fn!=='function')return function(){};listeners.push(fn);return function(){var i=listeners.indexOf(fn);if(i>=0)listeners.splice(i,1);};};
+RD.vehicleSet=function(id){var i;for(i=0;i<CAT.length;i++)if(CAT[i].id===id&&!CAT[i].alias)return choose(CAT[i]);return false;};
+RD.vehicleEdit=setOv;
+RD.vehicleVariant=VARIANT;
+
+/* ---------- small DOM helpers ---------- */
+function el(tag,cls,text,parent){var e=doc.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+function btn(label,cls,fn,parent){var b=el('button','vh-btn'+(cls?' '+cls:''),label,parent);b.type='button';b.addEventListener('click',fn);return b;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+function moving(){try{var s=RD.state();return !!(s&&s.moving);}catch(x){return false;}}
+function metricUnits(){try{return RD.state().units!=='mph';}catch(x){return true;}}
+var TAG={verified:'verified',typical:'typical',unknown:'unknown',owner:'yours'};
+function tag(s,parent){return el('span','vh-tag vh-'+s,TAG[s]||s,parent);}
+
+/* ---------- overlay ---------- */
+var ov=null,body=null,title=null,back=null,stack=[];
+function ensure(){
+  if(ov)return;
+  ov=el('div','vh-ov',null,doc.body);ov.id='vhOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.hidden=true;
+  var box=el('div','vh-box',null,ov),head=el('div','vh-head',null,box);
+  back=btn('\u2039 Back','vh-back',function(){pop();},head);title=el('div','vh-title','',head);
+  btn('Close','vh-close',close,head);body=el('div','vh-body',null,box);
+  ov.addEventListener('click',function(ev){if(ev.target===ov)close();});
+  doc.addEventListener('keydown',function(ev){if(!ov.hidden&&ev.key==='Escape')close();});
+}
+/* the sheet is laid out in px for a 640x432 box, like the module panes, and is zoomed the same way (the core's MOD_BOX rule) so it reads the
+   same on 1024x600 and 1280x720. On a phone the style sheet makes it full screen at its real size and it may scroll. */
+function fit(){
+  try{
+    if(!ov)return;var box=ov.firstChild,ph=!!(window.matchMedia&&window.matchMedia('(max-width:520px)').matches);
+    if(ph){if(box.style.zoom)box.style.zoom='';return;}
+    var s=window.__rdScale>0?window.__rdScale:1,z=Math.min(Math.max(s,1),window.innerWidth/640,window.innerHeight/432);
+    z=Math.max(0.4,Math.floor(z*200)/200);var zs=z===1?'':String(z);
+    if(box.style.zoom!==zs)box.style.zoom=zs;
+  }catch(e){}
+}
+window.addEventListener('resize',function(){setTimeout(fit,90);});
+function show(t,draw){ensure();stack.push({t:t,draw:draw});render();ov.hidden=false;fit();}
+function render(){var s=stack[stack.length-1];if(!s)return;clear(body);body.className='vh-body';title.textContent=s.t;back.style.visibility=stack.length>1?'visible':'hidden';s.draw(body);}
+function pop(){stack.pop();if(!stack.length)close();else render();}
+function close(){stack=[];if(ov)ov.hidden=true;}
+function uniq(a){var o=[];a.forEach(function(x){if(o.indexOf(x)<0)o.push(x);});return o;}
+
+/* ---------- picker: make -> model -> generation -> confirm ---------- */
+function pickMakes(){
+  stack=[];
+  show('Choose your vehicle',function(b){
+    if(VARIANT==='personal'){el('div','vh-p','This build is set up for the '+PERSONAL.name+'. The vehicle cannot be changed here.',b);return;}
+    if(moving())el('div','vh-p vh-dim','Search is available when parked.',b);
+    else{var f=el('div','vh-search',null,b),inp=el('input','vh-in',null,f);inp.type='search';inp.placeholder='Search: tacoma 2019, wrangler, f-150 \u2026';inp.setAttribute('aria-label','Search vehicles');
+      var res=el('div','vh-list vh-res',null,b),grid;
+      inp.addEventListener('input',function(){var r=searchCat(CAT,inp.value).slice(0,4);clear(res);grid.style.display=r.length||inp.value.trim()?'none':'';
+        if(inp.value.trim()&&!r.length)el('div','vh-p vh-dim','Nothing in the list matches. Try the make, or choose Custom.',res);
+        r.forEach(function(c){rowBtn(c.make+' '+c.model,yearsText(c.years)+(c.gen?' \u00b7 '+c.gen:''),function(){pickConfirm(c);},res);});});
+      grid=el('div','vh-grid',null,b);makeGrid(grid);return;}
+    makeGrid(el('div','vh-grid',null,b));
+  });
+}
+function makeGrid(g){
+  uniq(CAT.filter(function(c){return !c.custom;}).map(function(c){return c.make;})).forEach(function(m){btn(m,'vh-big',function(){pickModels(m);},g);});
+  btn('Custom','vh-big vh-alt',function(){var c=CAT.filter(function(x){return x.custom;})[0];if(c)pickConfirm(c);},g);
+}
+function rowBtn(a,sub,fn,parent){var b=btn('','vh-row',fn,parent);el('span','vh-row-a',a,b);if(sub)el('span','vh-row-b',sub,b);return b;}
+function pickModels(make){
+  show(make,function(b){var l=el('div','vh-grid vh-g2',null,b);
+    uniq(CAT.filter(function(c){return c.make===make;}).map(function(c){return c.model;})).forEach(function(m){
+      var gens=CAT.filter(function(c){return c.make===make&&c.model===m;});
+      btn(m,'vh-big',function(){if(gens.length===1)pickConfirm(gens[0]);else pickGens(make,m,gens);},l);});});
+}
+function pickGens(make,model,gens){
+  show(make+' '+model,function(b){el('div','vh-p vh-dim','Which model years?',b);var l=el('div','vh-list',null,b);
+    gens.forEach(function(c){rowBtn(yearsText(c.years),c.gen,function(){pickConfirm(c);},l);});});
+}
+function pickConfirm(c){
+  var e=byId(c.id),P=buildProfile(e,{id:c.id,alias:c.alias,ov:{}},'commercial');
+  show(P.name,function(b){
+    el('div','vh-p',e.custom?'Start with an empty sheet and enter your own figures from the owner\u2019s manual and door sticker.':'Figures are for: '+e.config+'.',b);
+    if(c.alias)el('div','vh-p vh-warn',c.alias.note,b);
+    if(!e.custom){var g=el('div','vh-kv',null,b);
+      kvRow(g,'Ground clearance',P.spec.clearanceIn,lenText(P.clearanceMm));
+      kvRow(g,'Approach / breakover / departure',worst([P.spec.approachDeg,P.spec.breakoverDeg,P.spec.departureDeg]),angles(P));
+      kvRow(g,'Tyre',P.spec.tire,P.tire||'\u2013');kvRow(g,'Fuel tank',P.spec.tankGal,P.tankL!=null?P.tankL+' L':'\u2013');}
+    var r=el('div','vh-actions',null,b);
+    btn('Use this vehicle','vh-pri',function(){choose(c);stack=[];if(e.custom)editCustom();else sheet();},r);
+    if(!e.custom)btn('Full spec sheet','',function(){sheetFor(P,true);},r);
+  });
+}
+function worst(a){var s='verified',i;for(i=0;i<a.length;i++){if(a[i].s==='unknown')return {s:'unknown',v:null};if(a[i].s==='typical')s='typical';if(a[i].s==='owner'&&s==='verified')s='owner';}return {s:s,v:1};}
+function angles(P){function d(x){return x==null?'?':x+'\u00b0';}return d(P.approachDeg)+' / '+d(P.breakoverDeg)+' / '+d(P.departureDeg);}
+function lenText(m){if(m==null)return '\u2013';return m+' mm ('+round(m/IN,1)+' in)';}
+function kvRow(parent,label,f,text,note){
+  var r=el('div','vh-kvr',null,parent);el('div','vh-k',label,r);var v=el('div','vh-v',f&&f.s==='unknown'?'not known':text,r);tag(f?f.s:'unknown',r);
+  if(note||(f&&f.n))r.title=note||f.n;return v;
+}
+
+/* ---------- spec sheet (paged: nothing scrolls) ---------- */
+function sheet(){sheetFor(RD.vehicle(),false);}
+function sheetFor(P,preview){
+  var page=0;
+  function draw(b){
+    b.className='vh-body vh-sheet';
+    if(!P.chosen){el('div','vh-p','No vehicle chosen yet.',b);btn('Choose a vehicle','vh-pri',pickMakes,el('div','vh-actions',null,b));return;}
+    var tabs=el('div','vh-tabs',null,b),names=['Trail','Size','Engine','Load','Source'];
+    names.forEach(function(n,i){var t=btn(n,'vh-tab'+(i===page?' on':''),function(){page=i;render();},tabs);t.setAttribute('aria-pressed',i===page?'true':'false');});
+    var g=el('div','vh-kv',null,b),s=P.spec,D=P.derived,note=null;
+    if(page===0){
+      kvRow(g,'Ground clearance',s.clearanceIn,lenText(P.clearanceMm));
+      kvRow(g,'Approach',s.approachDeg,P.approachDeg+'\u00b0');kvRow(g,'Breakover',s.breakoverDeg,P.breakoverDeg+'\u00b0');kvRow(g,'Departure',s.departureDeg,P.departureDeg+'\u00b0');
+      kvRow(g,'Water fording (maker figure)',s.wadeIn,lenText(P.wadeMm));
+      var r=el('div','vh-kvr',null,g);el('div','vh-k','Wade guide',r);el('div','vh-v',D.hubMm!=null?'below wheel centre, about '+wadeCm(D.hubMm)+' cm':'needs a tyre size',r);el('span','vh-tag vh-derived','derived',r);
+      note=firstNote([s.clearanceIn,s.approachDeg,s.wadeIn])||'Angles and clearance change with trim, tyres, load and lift.';
+    }else if(page===1){
+      kvRow(g,'Wheelbase',s.wheelbaseIn,lenText(P.wheelbaseMm));
+      kvRow(g,'Track front / rear',worst([s.trackFrontIn,s.trackRearIn]),(P.trackFrontMm!=null?P.trackFrontMm:'?')+' / '+(P.trackRearMm!=null?P.trackRearMm:'?')+' mm');
+      kvRow(g,'Width',s.widthIn,lenText(P.widthMm));kvRow(g,'Height',s.heightIn,lenText(P.heightMm));
+      kvRow(g,'Tyre',s.tire,P.tire||'\u2013');
+      kvRow(g,'Door-sticker pressure',s.placardPsi,P.placardPsi!=null?P.placardPsi+' psi \u2014 confirm on your door sticker':'');
+      note=P.liftMm?'Lift entered: '+round(P.liftMm/IN,1)+' in. Clearance and angles are NOT recalculated for a lift.':firstNote([s.widthIn,s.heightIn,s.tire,s.placardPsi]);
+    }else if(page===2){
+      kvRow(g,'Engine',s.engines,P.engine?P.engine.name+(P.engineChoice?' (first of '+P.engines.length+': set yours in Edit)':''):'');
+      kvRow(g,'Displacement used for fuel est.',s.dispL||s.engines,P.dispL!=null?P.dispL+' L'+(P.cyl?' \u00b7 '+P.cyl+' cyl':''):'');
+      kvRow(g,'Air-flow (MAF) sensor',s.maf,P.maf===true?'yes':'no (speed-density estimate)');
+      kvRow(g,'Fuel',s.fuel,P.fuel||'');kvRow(g,'Fuel tank',{s:P.tankSrc,v:P.tankL},P.tankL!=null?P.tankL+' L ('+round(P.tankL/GAL,1)+' US gal)':'');
+      kvRow(g,'OBD protocol',s.obd,P.obd||'');
+      note=firstNote([s.engines,s.tankGal,s.obd,s.maf]);
+    }else if(page===3){
+      kvRow(g,'Max towing',s.towMaxLb,P.towMaxLb!=null?wt(P.towMaxLb,s.towMaxLb.range):'');
+      kvRow(g,'Payload',s.payloadLb,P.payloadLb!=null?wt(P.payloadLb,s.payloadLb.range):'');
+      kvRow(g,'4WD system',s.fourwd,P.fourwd||'');
+      kvRow(g,'Low range',s.lowRange,P.lowRange===true?'yes'+(P.lowRatio?' \u00b7 '+P.lowRatio+':1':''):'no');
+      kvRow(g,'Lockers',s.lockers,P.lockers||'');
+      var tw=P.tow||{};var r2=el('div','vh-kvr',null,g);el('div','vh-k','Your trailer',r2);el('div','vh-v',tw.trailerLb!=null?wt(tw.trailerLb)+(tw.hitch?' \u00b7 '+tw.hitch:'')+(tw.brakes?' \u00b7 brakes':''):'not set',r2);el('span','vh-tag vh-owner','yours',r2);
+      note=firstNote([s.towMaxLb,s.payloadLb,s.lockers])||'Towing and payload depend on engine, axle and options: your door sticker and manual decide.';
+    }else{
+      el('div','vh-p',P.config?'Configuration: '+P.config:'',g);if(P.note)el('div','vh-p vh-dim',P.note,g);
+      (P.sources||[]).forEach(function(x){el('div','vh-src',x.by+' \u2014 '+x.url,g);});
+      if(!P.sources.length)el('div','vh-p vh-dim',P.custom?'Your own figures.':'No source stored.',g);
+      el('div','vh-p vh-dim','verified = read from that source for this configuration \u00b7 typical = varies by trim or from a rounded listing \u00b7 unknown = not found, left empty \u00b7 yours = you entered it.',g);
+    }
+    var a=el('div','vh-actions',null,b);
+    if(preview){if(note)el('div','vh-note',note,a);return;}
+    if(moving())el('div','vh-p vh-dim','Editing is available when parked.',a);
+    else{btn('Edit my truck','vh-pri',function(){P.custom?editCustom():edit();},a);if(VARIANT!=='personal')btn('Change vehicle','',pickMakes,a);}
+    if(note)el('div','vh-note',note,a);
+  }
+  show(P.name,draw);
+}
+function firstNote(a){var i;for(i=0;i<a.length;i++)if(a[i]&&a[i].n)return a[i].n;return null;}
+function wt(lb,range){var m=metricUnits();function one(x){return m?round(x*LB)+' kg ('+x+' lb)':x+' lb';}return range?one(range[0])+' to '+one(range[1]):one(lb);}
+
+/* ---------- owner corrections ---------- */
+function numIn(parent,label,val,unit,step){var w=el('label','vh-f',null,parent);el('span','vh-fl',label,w);var i=el('input','vh-in',null,w);i.type='number';i.inputMode='decimal';i.step=step||'any';if(val!=null)i.value=val;if(unit)el('span','vh-fu',unit,w);return i;}
+function txtIn(parent,label,val,ph){var w=el('label','vh-f',null,parent);el('span','vh-fl',label,w);var i=el('input','vh-in',null,w);i.type='text';i.autocomplete='off';if(val!=null)i.value=val;if(ph)i.placeholder=ph;return i;}
+function selIn(parent,label,opts,val){var w=el('label','vh-f',null,parent);el('span','vh-fl',label,w);var s=el('select','vh-in',null,w);opts.forEach(function(o){var x=el('option',null,o[1],s);x.value=o[0];});s.value=val==null?opts[0][0]:val;return s;}
+function numOrNull(i){var s=String(i.value).trim();if(!s)return null;var n=parseFloat(s);return isFinite(n)?n:NaN;}
+function edit(){
+  var P=RD.vehicle();if(!P.chosen)return pickMakes();if(moving()){RD.banner('Editing the vehicle is available when parked.','info','Parked only');return;}
+  show('Edit \u00b7 '+P.name,function(b){
+    b.className='vh-body vh-edit';var f=el('div','vh-form',null,b),o=P.ov||{},tw=o.tow||{};
+    var tire=txtIn(f,'Tyre size fitted',o.tire||'',P.stockTire||'e.g. 265/70R17');
+    var lift=numIn(f,'Lift',o.liftIn,'in','0.5');
+    var tank=numIn(f,'Fuel tank',o.tankL,'L','1');tank.placeholder=P.tankL!=null?String(P.tankL):'';
+    var psi=numIn(f,'Door-sticker pressure',o.placardPsi,'psi','1');psi.placeholder=P.placardPsi!=null?String(P.placardPsi):'read the sticker';
+    var eng=P.engines.length>1?selIn(f,'Engine',[['','not set']].concat(P.engines.map(function(g,i){return [String(i),g.name];})),o.engine!=null?String(o.engine):''):null;
+    var hitch=selIn(f,'Hitch',[['none','No trailer'],['bumper','Bumper / receiver'],['weight-distributing','Weight-distributing'],['gooseneck','Gooseneck / fifth wheel']],tw.hitch||'none');
+    var trl=numIn(f,'Trailer weight',tw.trailerLb,'lb','50');
+    var a=el('div','vh-actions',null,b),msg;
+    btn('Save','vh-pri',function(){
+      var t=tire.value.trim(),L=numOrNull(lift),T=numOrNull(tank),p=numOrNull(psi),W=numOrNull(trl),bad=null;
+      if(t&&!parseTire(t))bad='Tyre size not understood. Use the form 265/70R17 or 35x12.50R17.';
+      else if(L!==null&&!(L>=0&&L<=12))bad='Lift must be between 0 and 12 in.';
+      else if(T!==null&&!(T>=20&&T<=250))bad='Tank must be between 20 and 250 L.';
+      else if(p!==null&&!(p>=20&&p<=90))bad='Pressure must be between 20 and 90 psi.';
+      else if(W!==null&&!(W>=0&&W<=40000))bad='Trailer weight must be between 0 and 40,000 lb.';
+      if(bad){msg.textContent=bad;msg.className='vh-note vh-warn';return;}
+      setOv({tire:t||null,liftIn:L||null,tankL:T,placardPsi:p,engine:eng&&eng.value!==''?+eng.value:null,tow:{hitch:hitch.value==='none'?null:hitch.value,trailerLb:hitch.value==='none'?null:W}});
+      stack=[];sheet();
+    },a);
+    btn('Reset','',function(){RD.ask('Remove your corrections for this vehicle?',function(){sel.ov={};save();fire();stack=[];sheet();});},a);
+    msg=el('div','vh-note','Empty box = database value. Your entries stay on this device and are tagged \u201cyours\u201d.',a);
+  });
+}
+/* custom vehicle: every database field is the owner's (two pages of boxes) */
+var CUSTOM_FIELDS=[[['clearanceIn','Ground clearance','in'],['approachDeg','Approach','\u00b0'],['breakoverDeg','Breakover','\u00b0'],['departureDeg','Departure','\u00b0'],['wadeIn','Fording depth (maker)','in'],['placardPsi','Door-sticker pressure','psi']],
+  [['wheelbaseIn','Wheelbase','in'],['trackFrontIn','Track front','in'],['trackRearIn','Track rear','in'],['widthIn','Width','in'],['heightIn','Height','in'],['tankGal','Fuel tank','US gal']],
+  [['dispL','Engine size','L'],['cyl','Cylinders',''],['towMaxLb','Max towing','lb'],['payloadLb','Payload','lb']]];
+function editCustom(){
+  if(moving()){RD.banner('Editing the vehicle is available when parked.','info','Parked only');return;}
+  var page=0,vals={},P0=RD.vehicle(),k;for(k in P0.spec)if(P0.spec[k]&&P0.spec[k].s==='owner')vals[k]=P0.spec[k].v;
+  var name=sel&&sel.name||'',tire=(P0.ov&&P0.ov.tire)||'',fw=vals.fourwd||'',low=vals.lowRange,maf=vals.maf;
+  show('Custom vehicle',function(b){
+    b.className='vh-body vh-edit';var tabs=el('div','vh-tabs',null,b),ins={},f;
+    ['Trail','Size','Engine','Name'].forEach(function(n,i){btn(n,'vh-tab'+(i===page?' on':''),function(){grab();page=i;render();},tabs);});
+    f=el('div','vh-form',null,b);
+    var nameIn,tireIn,fwIn,lowIn,mafIn;
+    if(page<3)CUSTOM_FIELDS[page].forEach(function(d){ins[d[0]]=numIn(f,d[1],vals[d[0]],d[2]);});
+    else{nameIn=txtIn(f,'Name',name,'e.g. 1998 Land Cruiser');tireIn=txtIn(f,'Tyre size',tire,'e.g. 285/75R16');fwIn=txtIn(f,'4WD system',fw,'e.g. part-time 4WD');
+      lowIn=selIn(f,'Low range',[['','not set'],['y','yes'],['n','no']],low===true?'y':low===false?'n':'');mafIn=selIn(f,'MAF sensor',[['','not known'],['y','yes'],['n','no']],maf===true?'y':maf===false?'n':'');}
+    function grab(){var q;for(q in ins){var n=numOrNull(ins[q]);if(n===null)delete vals[q];else if(!isNaN(n))vals[q]=n;}
+      if(nameIn){name=nameIn.value.trim().slice(0,40);tire=tireIn.value.trim();fw=fwIn.value.trim();low=lowIn.value===''?undefined:lowIn.value==='y';maf=mafIn.value===''?undefined:mafIn.value==='y';}}
+    var act=el('div','vh-actions',null,b),msg;
+    btn('Save','vh-pri',function(){grab();
+      if(tire&&!parseTire(tire)){msg.textContent='Tyre size not understood. Use the form 265/70R17 or 35x12.50R17.';msg.className='vh-note vh-warn';return;}
+      var spec={},q;for(q in vals)if(vals[q]!=null&&q!=='fourwd'&&q!=='lowRange'&&q!=='maf')spec[q]=vals[q];if(fw)spec.fourwd=fw;if(low!==undefined)spec.lowRange=low;if(maf!==undefined)spec.maf=maf;
+      var clean=cleanOv({spec:spec,tire:tire||undefined}),lost=Object.keys(spec).filter(function(z){return !(z in (clean.spec||{}));});
+      if(lost.length){msg.textContent='Out of range, not saved: '+lost.join(', ')+'. Check the units (inches, US gallons, pounds).';msg.className='vh-note vh-warn';return;}
+      sel.name=name||undefined;sel.ov=clean;save();fire();stack=[];sheet();},act);
+    msg=el('div','vh-note','Enter only what you can read from your manual, door sticker or a tape measure. Empty boxes stay \u201cunknown\u201d.',act);
+  });
+}
+
+/* ---------- "My truck" card ---------- */
+var cards=[];
+function drawCard(c){
+  var P=RD.vehicle();clear(c);el('div','lab','My truck',c);
+  if(!P.chosen){el('div','vh-card-name','No vehicle chosen',c);el('div','vh-card-sub','Pick yours so clearance, angles, tank and tyres match your truck.',c);
+    btn('Choose vehicle','vh-pri',pickMakes,el('div','vh-actions',null,c));return;}
+  el('div','vh-card-name',P.name,c);el('div','vh-card-sub',P.custom?'Your own figures':P.config,c);
+  var g=el('div','vh-card-grid',null,c);
+  function cell(l,t,s){var x=el('div','vh-cell',null,g);el('div','vh-cell-l',l,x);el('div','vh-cell-v',s==='unknown'?'\u2013':t,x);tag(s,x);}
+  cell('Clearance',P.clearanceMm!=null?P.clearanceMm+' mm':'',P.spec.clearanceIn.s);
+  cell('App / brk / dep',angles(P),worst([P.spec.approachDeg,P.spec.breakoverDeg,P.spec.departureDeg]).s);
+  cell('Tyre',P.tire||'',P.spec.tire.s);cell('Tank',P.tankL!=null?P.tankL+' L':'',P.tankL!=null?P.tankSrc:'unknown');
+  var a=el('div','vh-actions',null,c);btn('Spec sheet','vh-pri',sheet,a);btn('Edit',"",function(){P.custom?editCustom():edit();},a);
+  if(VARIANT!=='personal')btn('Change','',pickMakes,a);
+}
+RD.vehicleCard=function(parent){var c=el('div','tile vh-card',null,parent);cards.push(c);drawCard(c);return c;};
+RD.vehiclePick=pickMakes;RD.vehicleSheet=sheet;RD.vehicleEditOpen=edit;RD.vehicleClose=close;RD.vehicleOpen=function(){return !!(ov&&!ov.hidden);};
+
+load();
+/* the assistant's vehicle_specs tool and the "vehicle" line in its live data exist in the commercial build only: the owner's build keeps exactly the
+   tools and live data it had (set PERSONAL_TOOL to true to give the owner's assistant the tool as well) */
+var PERSONAL_TOOL=false,ASSIST=VARIANT!=='personal'||PERSONAL_TOOL;
+(RD.mods=RD.mods||[]).push({id:'vehicle',tick:function(){},open:function(){},
+  tools:!ASSIST?[]:[{def:{name:'vehicle_specs',description:'The stored specifications of the vehicle this dashboard is set up for (clearance, angles, tyre, tank, towing, 4WD). Values marked unknown are not known; never guess them.',input_schema:{type:'object',properties:{}}},
+    run:function(){var P=RD.vehicle();if(!P.chosen)return 'No vehicle has been chosen yet.';var o={vehicle:P.name,configuration:P.config},k;
+      for(k in P.spec)if(P.spec[k])o[k]=P.spec[k].v==null?'unknown':{value:k==='engines'?P.spec[k].v.map(function(g){return g.name;}):P.spec[k].v,status:P.spec[k].s};
+      o.tankL=P.tankL;o.wadeGuide=P.derived.hubMm!=null?'keep water below the wheel centre, about '+wadeCm(P.derived.hubMm)+' cm (derived from tyre size, not a maker figure)':'unknown';return JSON.stringify(o);}}],
+  live:function(){if(!ASSIST)return null;var P=RD.vehicle();return {vehicle:P.chosen?P.name:'not chosen'};}});
+})();
+
+}catch(e){try{window.RD_MOD_FAIL=(window.RD_MOD_FAIL||[]).concat(["vehicle"]);console.error("Ridgeline Dash module vehicle did not load:",e);}catch(x){}}
 </script>
 <script>
 try{
@@ -5512,7 +6181,7 @@ function unpackTrack(a){
 }
 function xml(s){return String(s).replace(/[^\x09\x0A\x0D\x20-\uD7FF\uE000-\uFFFD]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function gpxString(pts,wpts,name){
-  var s='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Ridgeline Dash" xmlns="http://www.topografix.com/GPX/1/1">\n',i;
+  var s='<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="'+xml((typeof window!=='undefined'&&window.RD_NAME)||'Ridgeline Dash')+'" xmlns="http://www.topografix.com/GPX/1/1">\n',i;
   function okLL(la,lo){return typeof la==='number'&&typeof lo==='number'&&isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180;}
   function iso(t){var d=new Date(t);return isNaN(d.getTime())?'':'<time>'+d.toISOString()+'</time>';}
   var t0=pts&&pts.length&&pts[0][3]?iso(pts[0][3]):'';
@@ -5584,11 +6253,12 @@ function slipStep(s,obd,gps,acc,t){
   s.on=t-s.since>=2000;return s.on;
 }
 /* ---- estimated gear from km/h per 1000 rpm (750 mm tyre, 4.533 final, converter locked) ---- */
-var GEARS=[11.6,19.9,30.5,42.8,58.8];
-function estGear(rpm,kmh){
-  if(!(rpm>600)||!(kmh>=5))return null;
+var GEARS=[11.6,19.9,30.5,42.8,58.8];      /* the 2006 Ridgeline 5AT: the app's own table. No other vehicle has gear data, so there the estimate is off */
+function estGear(rpm,kmh,gears){
+  var G=gears===undefined?GEARS:gears;
+  if(!G||!(rpm>600)||!(kmh>=5))return null;
   var k=kmh/(rpm/1000);
-  for(var i=0;i<GEARS.length;i++)if(Math.abs(k-GEARS[i])/GEARS[i]<=0.12)return i+1;
+  for(var i=0;i<G.length;i++)if(Math.abs(k-G[i])/G[i]<=0.12)return i+1;
   return null;
 }
 /* ---- sun (rise/set for a given sun altitude) and moon ---- */
@@ -5615,8 +6285,9 @@ function moonPhase(date){
 function turnBy(startMs,duskMs){return startMs==null||duskMs==null?null:(startMs+duskMs)/2;}
 
 /* ---- camp levelling. p>0 nose up, r>0 right side low. cm to raise each wheel to match the highest ---- */
-var LEVEL={pitchCm:5.4,rollCm:3.0};
-function levelCalc(p,r){
+var LEVEL={pitchCm:5.4,rollCm:3.0};      /* 2006 Ridgeline: wheelbase 3099 mm, track 1702 mm, per degree */
+function levelCalc(p,r,lv){
+  var LEVEL=lv||{pitchCm:5.4,rollCm:3.0};
   var hp=p*LEVEL.pitchCm/2,hr=r*LEVEL.rollCm/2;
   var h={FL:hp+hr,FR:hp-hr,RL:-hp+hr,RR:-hp-hr},mx=Math.max(h.FL,h.FR,h.RL,h.RR),raise={},k,low='FL';
   for(k in h){raise[k]=Math.round(mx-h[k]);if(h[k]<h[low])low=k;}
@@ -5652,7 +6323,7 @@ function num(v){return typeof v==='number'&&isFinite(v)?v:null;}
 function first(){for(var i=0;i<arguments.length;i++)if(arguments[i]!=null)return arguments[i];return null;}
 function tms(v){if(typeof v==='number'&&isFinite(v))return v<1e11?v*1000:v;if(typeof v==='string'){var d=Date.parse(v);return isNaN(d)?null:d;}if(v&&typeof v.getTime==='function')return v.getTime();return null;}
 var FLAG={rain24:10,rain72:25,frzMargin:300,gust:60,snowM:0.2,staleMs:3*3600000,clearanceM:0.208};
-function conditions(wx,now,altM){
+function conditions(wx,now,altM,snowAtM){
   var o={has:false,at:null,rain24:null,rain72:null,rain72src:'',snowM:null,frzM:null,gust:null,vis:null,next:[],flags:{}};
   if(!wx||typeof wx!=='object')return o;
   var cur=wx.current&&typeof wx.current==='object'?wx.current:{},H=wx.hourly&&typeof wx.hourly==='object'?wx.hourly:null,D=wx.daily&&typeof wx.daily==='object'?wx.daily:null;
@@ -5684,7 +6355,7 @@ function conditions(wx,now,altM){
   o.flags.mud=o.rain72!=null&&o.rain72>=FLAG.rain72;
   o.flags.ice=o.frzM!=null&&altM!=null&&o.frzM<altM+FLAG.frzMargin;
   o.flags.gust=o.gust!=null&&o.gust>=FLAG.gust;
-  o.flags.snow=o.snowM!=null&&o.snowM>=FLAG.snowM;
+  o.flags.snow=o.snowM!=null&&o.snowM>=(snowAtM!=null?snowAtM:FLAG.snowM);
   o.has=o.rain24!=null||o.rain72!=null||o.snowM!=null||o.frzM!=null||o.gust!=null||o.vis!=null||o.next.length>0;
   return o;
 }
@@ -5698,6 +6369,25 @@ if(typeof window==='undefined'||!window.RD||!window.document)return;
 
 /* ================= PART 2: UI ================= */
 var RD=window.RD,doc=document,U=RD.util||{};
+/* ---- vehicle profile (mod_vehicle.js). PERS = the owner's build: every figure and sentence is exactly what it was (the Ridgeline literals
+   are the fallbacks). In the commercial build a value the database lacks is null: the page shows a dash and hides what needs the number. ---- */
+var PERS=window.RD_VARIANT!=='commercial',DASH='\u2013',NOTK='not known for this vehicle';
+function VP(){try{return typeof RD.vehicle==='function'?RD.vehicle():null;}catch(e){return null;}}
+function VH(k,fb){try{if(typeof RD.VH==='function')return RD.VH(k,fb);}catch(e){}return PERS?fb:null;}
+function vChosen(){var p=VP();return !!(p&&p.chosen);}
+function vName(){var p=VP();return p&&p.chosen?p.name:'';}
+function vPsi(){return VH('placardPsi',32);}
+function vHub(){return VH('derived.hubMm',375);}
+/* the wade guide in cm: the wheel-centre height rounded DOWN to 5 cm (the owner's truck: 375 mm -> "about 35 cm"), never up past the hub */
+function wadeCm(h){return Math.floor(h/50)*5;}
+function vGears(){return PERS?GEARS:null;}
+function vLevel(){if(PERS)return LEVEL;var a=VH('derived.levelPerDegMm.foreAft',null),b=VH('derived.levelPerDegMm.side',null);return a!=null&&b!=null?{pitchCm:a/10,rollCm:b/10}:null;}
+function vClearM(){var c=VH('clearanceMm',208);return c!=null?c/1000:null;}
+function vTag(k){var p=VP(),s=p&&p.spec&&p.spec[k]?p.spec[k].s:'';return s==='typical'?' \u00b7 typical':s==='verified'?' \u00b7 verified':s==='owner'?' \u00b7 yours':'';}
+function vCoach(){var p=VP(),c=null;try{c=p&&p.coach?p.coach():null;}catch(e){}return c||{title:'4WD'};}
+function vCoachShort(){var p=VP();if(!p||!p.chosen)return 'No vehicle chosen';
+  return (p.lowRange===true?'Low range'+(p.lowRatio?' '+p.lowRatio+':1':'')+' \u00b7 e':'E')+'ngage as the owner\u2019s manual says';}
+function psiBack(){var q=vPsi();return q!=null?'to '+q+' psi':'to the door-sticker pressure';}
 var host=RD.$?RD.$('p-trail'):doc.getElementById('p-trail');
 if(!host)return;
 var SVGNS='http://www.w3.org/2000/svg';
@@ -5730,10 +6420,26 @@ var TYPES=[['gate','Gate','M3 20V7M21 20V7M3 10h18M3 16h18M9 10v6M15 10v6'],['wa
   ['hazard','Hazard','M12 3l10 18H2zM12 10v5M12 17.6v.6'],['camp','Camp','M2 20h20M12 4L3 20M12 4l9 16M12 13l-3 7M12 13l3 7'],
   ['view','View','M2 20l7-12 4 7 3-4 6 9z'],['fuel','Fuel','M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h12M7 7h6v4H7zM15 10l3 2v6a1.5 1.5 0 0 0 3 0V9l-3-3']];
 var TYPE={};TYPES.forEach(function(t){TYPE[t[0]]={label:t[1],path:t[2]};});
-var PRESETS=[['road','Road','32 psi','Road: 32 psi front and rear is the placard figure for the P245/65R17 tyres \u2014 confirm it on the driver\u2019s door sticker.'],
+var PRESETS_P=[['road','Road','32 psi','Road: 32 psi front and rear is the placard figure for the P245/65R17 tyres \u2014 confirm it on the driver\u2019s door sticker.'],
   ['gravel','Gravel','26\u201328 psi','Gravel 26\u201328 psi. The TPMS light is expected. Keep under {60}; back to 32 psi before pavement.'],
   ['mud','Mud / rough','22\u201326 psi','Mud or rough 22\u201326 psi. The TPMS light is expected. Keep under {60}; back to 32 psi before pavement.'],
   ['sand','Sand / snow','18\u201320 psi','Soft sand or snow 18\u201320 psi, never below 18. The TPMS light is expected. Go slowly; re-inflate before pavement.']];
+/* the air-down guide. Personal build: the table above, unchanged. Commercial build: the off-road bands are the same shares of the door-sticker
+   pressure the owner's table uses (about 81-88 %, 69-81 %, 56-63 %), shown only when a door-sticker pressure is stored; otherwise advice without numbers.
+   Guidance chosen for this app, not a maker figure, for every vehicle. */
+function presets(){
+  if(PERS)return PRESETS_P;
+  var q=vPsi(),t=VH('tire',null);
+  function band(a,b){return Math.round(q*a)+'\u2013'+Math.round(q*b)+' psi';}
+  if(q==null)return [['road','Road','door sticker','Road: the pressure on your driver\u2019s door sticker. Enter it in My truck to see air-down figures.'],
+    ['gravel','Gravel','a little lower','Gravel: a little below the door-sticker pressure. A TPMS light is expected. Keep under {60}; back to the door-sticker pressure before pavement.'],
+    ['mud','Mud / rough','lower','Mud or rough: lower again. A TPMS light is expected. Keep under {60}; back to the door-sticker pressure before pavement.'],
+    ['sand','Sand / snow','lowest','Soft sand or snow: the lowest setting, never so low that the tyre can leave the rim. A TPMS light is expected. Go slowly; re-inflate before pavement.']];
+  return [['road','Road',q+' psi','Road: '+q+' psi is the door-sticker figure stored for this vehicle'+(t?' ('+t+' tyres)':'')+' \u2014 confirm it on the driver\u2019s door sticker.'],
+    ['gravel','Gravel',band(0.81,0.88),'Gravel '+band(0.81,0.88)+'. A TPMS light is expected. Keep under {60}; back to '+q+' psi before pavement.'],
+    ['mud','Mud / rough',band(0.69,0.81),'Mud or rough '+band(0.69,0.81)+'. A TPMS light is expected. Keep under {60}; back to '+q+' psi before pavement.'],
+    ['sand','Sand / snow',band(0.56,0.63),'Soft sand or snow '+band(0.56,0.63)+', never below '+Math.round(q*0.56)+'. A TPMS light is expected. Go slowly; re-inflate before pavement.']];
+}
 function sget(k,d){try{return RD.store.get(k,d);}catch(e){return d;}}
 function sset(k,v){try{RD.store.set(k,v);}catch(e){}}
 var P=sget('trail_st',null);if(!P||typeof P!=='object')P={};
@@ -5788,6 +6494,14 @@ function tile(parent,lab,extra){var t=el('div','tile'+(extra?' '+extra:''),null,
 function btn(parent,text,c,fn){var b=el('button','btn tr-btn'+(c?' '+c:''),text,parent);b.type='button';b.onclick=fn;return b;}
 function icon(parent,d,size){var s=sv('svg',{viewBox:'0 0 24 24','class':'tr-ic',width:size||24,height:size||24},parent);sv('path',{d:d},s);return s;}
 
+/* pitch-gauge reference ticks: breakover, departure, approach of this vehicle (only the ones that are known) */
+function refAngles(){return [VH('breakoverDeg',21),VH('departureDeg',22),VH('approachDeg',24.5)].filter(function(a){return a!=null;});}
+function refText(){
+  if(PERS)return ' Pitch ticks: 21\u00b0 breakover, 22\u00b0 departure, 24.5\u00b0 approach.';
+  var b=VH('breakoverDeg',null),d=VH('departureDeg',null),a=VH('approachDeg',null),o=[];
+  if(b!=null)o.push(b+'\u00b0 breakover');if(d!=null)o.push(d+'\u00b0 departure');if(a!=null)o.push(a+'\u00b0 approach');
+  return o.length?' Pitch ticks: '+o.join(', ')+'.':'';
+}
 /* ----- Drive ----- */
 var D={};
 (function(){
@@ -5805,7 +6519,8 @@ var D={};
       arc(s,80,68,base+sg*15,base+sg*20,'bw');arc(s,80,68,base+sg*20,base+sg*(kind==='roll'?25:32),'bd');
       if(kind==='roll')tick(s,base+sg*25,60,76,'alarm');
     });});
-    if(kind==='pitch')[1,-1].forEach(function(sg){[21,22,24.5].forEach(function(a){tick(s,sg*a,58,78,'ref');});});
+    var refG=sv('g',{},s);
+    if(kind==='pitch')D.refTicks=function(){while(refG.firstChild)refG.removeChild(refG.firstChild);[1,-1].forEach(function(sg){refAngles().forEach(function(a){tick(refG,sg*a,58,78,'ref');});});};
     sv('line',{x1:6,y1:80,x2:154,y2:80,'class':'hz'},s);
     var grp=sv('g',{},s);
     if(kind==='roll'){
@@ -5821,7 +6536,7 @@ var D={};
     mx.setAttribute('aria-label','Reset max '+kind);
     return {tile:tl,svg:s,grp:grp,lab:lab,val:val,sub:sub,max:mx};
   }
-  D.roll=gauge('roll','Roll');D.pitch=gauge('pitch','Pitch');
+  D.roll=gauge('roll','Roll');D.pitch=gauge('pitch','Pitch');D.refTicks();
   D.note=el('div','tr-note',null,t);
   var r=el('div','tr-row4',null,t);
   D.grade=tile(r,'Grade');
@@ -5830,7 +6545,7 @@ var D={};
   D.back=tile(r,'Back by track','tr-tap');D.back.onclick=function(){setTab('find');};
   D.arrow=sv('svg',{viewBox:'0 0 24 24','class':'tr-arrow'},D.back);D.arrowP=sv('path',{d:'M12 2l7 18-7-4-7 4z'},D.arrow);
   var s=el('div','tr-strip',null,t);
-  D.vtm=el('div','tr-chip tr-vtm',null,s);D.vtmLab=el('div','lab','VTM-4 Lock \u00b7 advice, not status',D.vtm);D.vtmTxt=el('div','txt','',D.vtm);
+  D.vtm=el('div','tr-chip tr-vtm',null,s);D.vtmLab=el('div','lab',vCoach().title+' \u00b7 advice, not status',D.vtm);D.vtmTxt=el('div','txt','',D.vtm);
   D.air=el('button','tr-chip tr-airchip',null,s);D.air.type='button';D.airLab=el('div','lab','Tyres \u00b7 tap',D.air);D.airTxt=el('div','txt','',D.air);
   D.air.onclick=function(){setPreset(P.preset==='road'?P.lastOff:'road');};
   D.setup=btn(s,'Setup','tr-setup',function(){openSheet('setup');});
@@ -5885,10 +6600,11 @@ var K={};
 var TK={};
 (function(){
   var t=tabEl.truck,r=el('div','tr-row4',null,t);
-  TK.cool=tile(r,'Coolant');TK.load=tile(r,'Engine load');TK.volt=tile(r,'Battery');TK.gear=tile(r,'Gear est.');
-  var a=el('div','tile tr-air',null,t);el('div','lab','Air-down guide \u00b7 guidance, not Honda figures',a);
+  TK.cool=tile(r,'Coolant');TK.load=tile(r,'Engine load');TK.volt=tile(r,'Battery');
+  if(vGears())TK.gear=tile(r,'Gear est.');else r.className='tr-row3';      /* no gear table for this vehicle: no gear estimate */
+  var a=el('div','tile tr-air',null,t);el('div','lab','Air-down guide \u00b7 guidance, not '+(PERS?'Honda':'maker')+' figures',a);
   var g=el('div','tr-presets',null,a);TK.pre={};
-  PRESETS.forEach(function(p){var b=el('button','btn tr-pre',null,g);b.type='button';el('b',null,p[1],b);el('span','num',p[2],b);b.onclick=function(){setPreset(p[0]);};TK.pre[p[0]]=b;});
+  TK.preN={};presets().forEach(function(p){var b=el('button','btn tr-pre',null,g);b.type='button';el('b',null,p[1],b);TK.preN[p[0]]=el('span','num',p[2],b);b.onclick=function(){setPreset(p[0]);};TK.pre[p[0]]=b;});
   TK.airNote=el('div','tr-airnote','',a);
   var r3=el('div','tr-row3',null,t);
   TK.water=btn(r3,'Water crossing','',function(){if(ST&&ST.speedKmh>=2){banner('Stop before opening the water-crossing checklist.',undefined,'Stop first');return;}openSheet('water');});
@@ -5924,10 +6640,11 @@ var sheetEl=el('div','tr-sheet',null,root),shHead=el('div','tr-shead',null,sheet
 var shClose=btn(shHead,'Close','tr-close',function(){openSheet('');});
 var shBody=el('div','tr-sbody',null,sheetEl),SH={};
 var SHEETS={setup:'Tilt setup',climb:'Climb and elevation',wpts:'Waypoints',rescue:'Rescue card \u00b7 WGS84',water:'Water crossing',ref:'Truck reference \u00b7 2006 Ridgeline',log:'Trail log'};
+function sheetTitle(id){return id==='ref'&&!PERS?'Truck reference'+(vChosen()?' \u00b7 '+vName():''):SHEETS[id];}
 function openSheet(id){
   sheet=id;cls(sheetEl,'tr-sheet'+(id?' on':''));shBody.textContent='';SH={};qrObj=null;qrText='';
   if(!id){if(ST)render(ST);return;}
-  put(shTitle,SHEETS[id]);cls(shBody,'tr-sbody tr-s-'+id);
+  put(shTitle,sheetTitle(id));cls(shBody,'tr-sbody tr-s-'+id);
   BUILD[id]();if(ST)render(ST);
 }
 var BUILD={
@@ -5939,7 +6656,7 @@ var BUILD={
     SH.fr=btn(g,'Flip roll','',function(){flip('flipR');});
     SH.state=el('div','tr-p','',shBody);
     el('div','tr-p','Set level: park on flat ground, then tap once. If a gauge leans the wrong way, flip it: facing up a hill pitch must read \u201cup\u201d, and with the right wheels in a ditch roll must read \u201cright\u201d. The camp levelling guide uses the same signs. These controls are locked while the truck is moving.',shBody);
-    el('div','tr-p dim','Warning angles (amber 15\u00b0, red 20\u00b0, alarm at roll 25\u00b0, held 1.5 s) are a conservative guide chosen for this app, not Honda limits. A loaded truck on a bumpy slope can tip much earlier than any still figure suggests.',shBody);
+    el('div','tr-p dim','Warning angles (amber 15\u00b0, red 20\u00b0, alarm at roll 25\u00b0, held 1.5 s) are a conservative guide chosen for this app, not '+(PERS?'Honda':'maker')+' limits. A loaded truck on a bumpy slope can tip much earlier than any still figure suggests.',shBody);
   },
   climb:function(){
     var g=el('div','tr-row4',null,shBody);
@@ -5973,20 +6690,30 @@ var BUILD={
   water:function(){
     SH.wnote=el('div','tr-p','Before: tick each one. If you cannot walk it, do not drive it.',shBody);
     var g=el('div','tr-ticks',null,shBody);
-    ['Walked it first','Below wheel centre, about 35 cm','Current is slow','Exit is clear','Window down','Steady pace, no stopping'].forEach(function(t){tickBtn(g,t);});
+    ['Walked it first',wadeTick(),'Current is slow','Exit is clear','Window down','Steady pace, no stopping'].forEach(function(t){tickBtn(g,t);});
     el('div','tr-p','After the crossing:',shBody);
     var g2=el('div','tr-ticks t3',null,shBody);
     ['Pump the brakes','Check the lights','Check air filter and oils'].forEach(function(t){tickBtn(g2,t);});
-    el('div','tr-p dim','\u201cAbout 35 cm\u201d is derived from the tyre size (wheel centre about 375 mm), not a Honda depth figure. The manual says only: never deep enough to cover the wheel hubs, axles or exhaust pipe.',shBody);
+    el('div','tr-p dim',PERS?'\u201cAbout 35 cm\u201d is derived from the tyre size (wheel centre about 375 mm), not a Honda depth figure. The manual says only: never deep enough to cover the wheel hubs, axles or exhaust pipe.':wadeNote(),shBody);
   },
   ref:function(){
     var g=el('div','tr-refg',null,shBody);
     function kv(k,v){var row=el('div','tr-kv',null,g);el('span','k',k,row);return el('span','v num',v,row);}
-    kv('Ground clearance','208 mm (8.2 in)');kv('Approach / breakover / departure','24.5\u00b0 / 21\u00b0 / 22\u00b0');
-    kv('Wade guide (derived)','below wheel centre, about 35 cm');kv('Tyres / placard','P245/65R17 \u00b7 32 psi \u2014 confirm on door sticker');
-    kv('Towing','5000 lb with 2 aboard, 4500 lb with 5');kv('Payload / bed','1530 lb (1480 moonroof or navi) / 1100 lb');
-    SH.gcwr=kv('GCWR at this altitude','\u2013');kv('Fuel tank','83 L (22 US gal)');
-    el('div','tr-p dim','Figures from Honda\u2019s 2006 specifications and owner\u2019s manual; GCWR 10,088 lb less 2% per 1000 ft. The wade guide is derived from tyre size. Check your own manual and door sticker.',shBody);
+    var cl=VH('clearanceMm',208),hub=vHub(),tk=VH('tankL',83),ti=VH('tire','P245/65R17'),q=vPsi();
+    function deg(k,fb){var a=VH(k,fb);return a==null?DASH:a+'\u00b0';}
+    function lbs(k){var a=VH(k,null);return a==null?DASH:a+' lb'+vTag(k);}
+    kv('Ground clearance',cl==null?DASH:cl+' mm ('+(cl/25.4).toFixed(1)+' in)'+(PERS?'':vTag('clearanceIn')));
+    kv('Approach / breakover / departure',deg('approachDeg',24.5)+' / '+deg('breakoverDeg',21)+' / '+deg('departureDeg',22));
+    kv('Wade guide (derived)','below wheel centre'+(hub!=null?', about '+wadeCm(hub)+' cm':''));
+    kv('Tyres / placard',PERS||(ti!=null&&q!=null)?ti+' \u00b7 '+q+' psi \u2014 confirm on door sticker':(ti!=null?ti:DASH)+' \u00b7 '+(q!=null?q+' psi \u2014 confirm on door sticker':'pressure: read the door sticker'));
+    kv('Towing',PERS?'5000 lb with 2 aboard, 4500 lb with 5':lbs('towMaxLb'));kv(PERS?'Payload / bed':'Payload',PERS?'1530 lb (1480 moonroof or navi) / 1100 lb':lbs('payloadLb'));
+    if(PERS)SH.gcwr=kv('GCWR at this altitude','\u2013');      /* GCWR and its altitude rule are from the 2006 Ridgeline manual: no other vehicle has them */
+    else if(VH('wadeMm',null)!=null)kv('Maker fording figure',VH('wadeMm',null)+' mm \u2014 see the manual for conditions');
+    kv('Fuel tank',tk==null?DASH:tk+' L ('+Math.round(tk/3.785411784)+' US gal)');
+    el('div','tr-p dim',PERS?'Figures from Honda\u2019s 2006 specifications and owner\u2019s manual; GCWR 10,088 lb less 2% per 1000 ft. The wade guide is derived from tyre size. Check your own manual and door sticker.':(vChosen()?'Figures from the source listed in My truck; \u201ctypical\u201d varies by trim, a dash means '+NOTK+'. The wade guide is derived from tyre size. Check your own manual and door sticker.':'No vehicle chosen yet, so there are no figures to show.'),shBody);
+    if(!PERS&&typeof RD.vehicleSheet==='function'){var vr=el('div','tr-srow',null,shBody);
+      if(vChosen())btn(vr,'My truck: full sheet','',function(){RD.vehicleSheet();});
+      btn(vr,vChosen()?'Change vehicle':'Choose vehicle',vChosen()?'':'pri',function(){if(ST&&ST.moving){banner('Choosing the vehicle is available when parked.','info','Parked only');return;}RD.vehiclePick();});}
   },
   log:function(){
     SH.now=el('div','tr-lognow',null,shBody);
@@ -6000,6 +6727,10 @@ var BUILD={
     if(!n)el('div','tr-p dim','None saved yet.',SH.old);
   }
 };
+function wadeTick(){var h=vHub();return 'Below wheel centre'+(h!=null?', about '+wadeCm(h)+' cm':'');}
+function wadeNote(){var h=vHub(),w=VH('wadeMm',null);
+  return (h!=null?'\u201cAbout '+wadeCm(h)+' cm\u201d is derived from the tyre size (wheel centre about '+h+' mm), not a maker depth figure.':'No tyre size is stored for this vehicle, so no depth is given.')+
+    (w!=null?' Maker fording figure: '+w+' mm \u2014 see the manual for conditions.':'')+' Your owner\u2019s manual decides.';}
 function tickBtn(parent,text){var b=el('button','btn tr-tick',null,parent);b.type='button';var box=el('i',null,'',b);el('span',null,text,b);b.onclick=function(){var on=b.className.indexOf(' on')<0;b.className='btn tr-tick'+(on?' on':'');box.textContent=on?'\u2713':'';};return b;}
 function logLine(g){return new Date(g.t0).toLocaleDateString(undefined,{month:'short',day:'numeric'})+' \u00b7 '+fmtDist(g.m)+' \u00b7 moving '+fmtDur(g.mov)+' \u00b7 \u2191'+Math.round(g.asc)+' m \u00b7 max roll '+Math.round(g.maxR)+'\u00b0 pitch '+Math.round(g.maxP)+'\u00b0'+(g.hi!=null?' \u00b7 high '+Math.round(g.hi)+' m':'')+' \u00b7 '+g.wp+' waypoints';}
 
@@ -6019,13 +6750,13 @@ function renderCamp(st){
   if(st.obd&&e.volt!=null)bits.push('battery '+e.volt.toFixed(1)+' V');
   if(sky.rise)bits.push('sunrise '+fmtTime(sky.rise));
   put(CM.info,bits.join(' \u00b7 '));
-  put(CM.lvl,roll==null||pitch==null||pitchSrc!=='sensor'?'':levelCalc(pitch,roll).text+(tiltSample?' (sample)':''));
+  put(CM.lvl,roll==null||pitch==null||pitchSrc!=='sensor'||!vLevel()?'':levelCalc(pitch,roll,vLevel()).text+(tiltSample?' (sample)':''));
 }
 
 /* ================= actions ================= */
 function setPreset(id){
   P.preset=id;if(id!=='road')P.lastOff=id;saveP();air.since=0;
-  if(id!=='road')banner('Tyres marked as aired down. Keep the speed down and re-inflate to 32 psi before pavement.','info','Aired down');
+  if(id!=='road')banner('Tyres marked as aired down. Keep the speed down and re-inflate '+psiBack()+' before pavement.','info','Aired down');
   if(ST)render(ST);
 }
 function setLevel(){
@@ -6235,9 +6966,9 @@ function logic(st,dt){
     if(ar>maxR)maxR=ar;if(ap>maxP)maxP=ap;
     var er=tiltStep(mR,ar,now,TILT.rollTh),ep=tiltStep(mP,ap,now,TILT.pitchTh);lvR=mR.lvl;lvP=mP.lvl;
     if(!tiltSample){
-      if(er===3){banner('Roll '+Math.round(ar)+'\u00b0 \u2014 past the alarm angle. Stop and reassess. (Guide, not a Honda limit.)','danger','Roll '+Math.round(ar)+'\u00b0');beep('danger');say('Warning. Side slope '+Math.round(ar)+' degrees. Stop and reassess.');}
-      else if(er===2){banner('Steep side slope, '+Math.round(ar)+'\u00b0. Guide only, not a Honda limit.',undefined,'Side slope '+Math.round(ar)+'\u00b0');say('Steep side slope, '+Math.round(ar)+' degrees.');}
-      if(ep===2&&er<2){var w=pitch>0?'climb':'descent';banner('Steep '+w+', '+Math.round(ap)+'\u00b0. Guide only, not a Honda limit.',undefined,'Steep '+w+' '+Math.round(ap)+'\u00b0');say('Steep '+w+', '+Math.round(ap)+' degrees.');}
+      if(er===3){banner('Roll '+Math.round(ar)+'\u00b0 \u2014 past the alarm angle. Stop and reassess. (Guide, not a '+(PERS?'Honda':'maker')+' limit.)','danger','Roll '+Math.round(ar)+'\u00b0');beep('danger');say('Warning. Side slope '+Math.round(ar)+' degrees. Stop and reassess.');}
+      else if(er===2){banner('Steep side slope, '+Math.round(ar)+'\u00b0. Guide only, not a '+(PERS?'Honda':'maker')+' limit.',undefined,'Side slope '+Math.round(ar)+'\u00b0');say('Steep side slope, '+Math.round(ar)+' degrees.');}
+      if(ep===2&&er<2){var w=pitch>0?'climb':'descent';banner('Steep '+w+', '+Math.round(ap)+'\u00b0. Guide only, not a '+(PERS?'Honda':'maker')+' limit.',undefined,'Steep '+w+' '+Math.round(ap)+'\u00b0');say('Steep '+w+', '+Math.round(ap)+' degrees.');}
     }
   }else{
     roll=null;tiltSample=false;lvR=0;
@@ -6245,9 +6976,9 @@ function logic(st,dt){
   }
   /* tyres */
   /* never in demo mode: the speed there is made up, so a real warning (banner and voice) about it would be false */
-  if(airStep(air,P.preset!=='road'&&!st.demo,kmh,now)){banner('Tyres are still aired down. Slow down, and re-inflate to 32 psi before pavement.',undefined,'Tyres aired down');say('Tyres are still aired down.');}
+  if(airStep(air,P.preset!=='road'&&!st.demo,kmh,now)){banner('Tyres are still aired down. Slow down, and re-inflate '+psiBack()+' before pavement.',undefined,'Tyres aired down');say('Tyres are still aired down.');}
   /* slip hint and gear (OBD only) */
-  gear=st.obd?estGear(e.rpm,e.spd!=null?e.spd:kmh):null;
+  gear=st.obd?estGear(e.rpm,e.spd!=null?e.spd:kmh,vGears()):null;
   var wasSlip=slip.on;
   if(st.obd&&slipStep(slip,e.spd,kmh,st.pos?st.pos.acc:null,now)&&!wasSlip&&now-slipTold>60000){slipTold=now;say('The wheels may be slipping. Ease off the throttle.');}
   if(!st.obd){slip.on=false;slip.since=0;}
@@ -6272,7 +7003,7 @@ function slow(st){
   var lim=st.limit||{},rn=lim.road||lim.name;
   if(rn&&typeof rn==='string'&&!st.demo&&(!road||road.name!==rn||now-road.t>30000))road={name:rn.slice(0,60),t:now};
   if(st.wx!==wxRef){wxRef=st.wx;wxSeen=now;condAt=0;}
-  if(now-condAt>30000){condAt=now;cond=conditions(st.wx,now,p&&p.alt!=null?p.alt:null);if(cond.at==null&&st.wx)cond.at=wxSeen;cond.seenOnly=!!st.wx&&!first(tms(st.wx.at),tms(st.wx.t),tms(st.wx.fetched),tms(st.wx.updated));}
+  if(now-condAt>30000){condAt=now;cond=conditions(st.wx,now,p&&p.alt!=null?p.alt:null,PERS?undefined:(vClearM()!=null?vClearM():Infinity));if(cond.at==null&&st.wx)cond.at=wxSeen;cond.seenOnly=!!st.wx&&!first(tms(st.wx.at),tms(st.wx.t),tms(st.wx.fetched),tms(st.wx.updated));}
   retraceUpdate(st);
   if(now-savedAt>=30000)saveTrack(false);
   mapSync();
@@ -6322,7 +7053,7 @@ function rDrive(st){
   put(D.pitch.sub,pitch==null?(pitchSrc===''&&!(st.tilt&&st.tilt.ok)?'no data yet':'\u00a0'):pitchSrc==='gps'?'est. \u00b7 no tilt sensor':sample||(lvP===2?'steep':lvP===1?'caution':'\u00a0'));
   put(D.roll.max,roll==null?'Max \u2013':'Max '+maxR.toFixed(0)+'\u00b0 \u00b7 reset');
   put(D.pitch.max,pitchSrc!=='sensor'?'Max \u2013':'Max '+maxP.toFixed(0)+'\u00b0 \u00b7 reset');
-  put(D.note,(st.tilt&&st.tilt.ok?(tiltSample?'Sample tilt readings in demo mode. ':''):'No tilt sensor on this device: roll is unavailable and pitch is estimated from GPS grade. ')+'Amber 15\u00b0, red 20\u00b0, alarm at roll 25\u00b0 are a conservative guide, not Honda limits. Pitch ticks: 21\u00b0 breakover, 22\u00b0 departure, 24.5\u00b0 approach.');
+  put(D.note,(st.tilt&&st.tilt.ok?(tiltSample?'Sample tilt readings in demo mode. ':''):'No tilt sensor on this device: roll is unavailable and pitch is estimated from GPS grade. ')+'Amber 15\u00b0, red 20\u00b0, alarm at roll 25\u00b0 are a conservative guide, not '+(PERS?'Honda':'maker')+' limits.'+refText());
   put(D.grade.val,gradeV==null?'\u2013':fmtGrade(gradeV));
   put(D.grade.sub,gradeV==null?'needs 50 m driven':'est. from GPS');
   put(D.alt.val,p&&p.alt!=null?fmtAlt(p.alt):'\u2013');
@@ -6339,11 +7070,11 @@ function rDrive(st){
   /* strip */
   var slipping=st.obd&&slip.on,e=st.eng||{};
   cls(D.vtm,'tr-chip tr-vtm'+(slipping?' warn':''));
-  put(D.vtmLab,slipping?'Wheel-slip hint \u00b7 OBD vs GPS, may lag':'VTM-4 Lock \u00b7 advice, not status');
-  put(D.vtmTxt,slipping?'Wheels '+Math.round(e.spd)+' \u00b7 ground '+spd(kmh)+' \u2014 slipping?':kmh<30?'Can engage: under '+(mph?'18 mph':'30 km/h')+' in 1, 2 or R':'Drops out above '+(mph?'18 mph':'30 km/h'));
+  put(D.vtmLab,slipping?'Wheel-slip hint \u00b7 OBD vs GPS, may lag':vCoach().title+' \u00b7 advice, not status');
+  put(D.vtmTxt,slipping?'Wheels '+Math.round(e.spd)+' \u00b7 ground '+spd(kmh)+' \u2014 slipping?':!PERS?vCoachShort():kmh<30?'Can engage: under '+(mph?'18 mph':'30 km/h')+' in 1, 2 or R':'Drops out above '+(mph?'18 mph':'30 km/h'));
   var aired=P.preset!=='road';
   cls(D.air,'tr-chip tr-airchip'+(aired?(kmh>60&&!st.demo?' warn':' on'):''));
-  put(D.airTxt,aired?'Aired down':'Road 32 psi');
+  put(D.airTxt,aired?'Aired down':'Road'+(vPsi()!=null?' '+vPsi()+' psi':''));
 }
 function rFind(st){
   var p=st.pos,h=st.heading;
@@ -6398,7 +7129,7 @@ function rSky(st){
   function ct(T,val,sub,flag){put(T.val,val==null?nd:val);put(T.sub,sub);cls(T,'tile'+(val==null?' nodata':flag?' warn':'')+(stale?' stale':''));}
   var r24=c.rain24==null?null:c.rain24.toFixed(c.rain24<10?1:0),r72=c.rain72==null?null:c.rain72.toFixed(c.rain72<10?1:0);
   ct(K.rain,r24==null&&r72==null?null:(r24==null?'\u2013':r24)+' / '+(r72==null?'\u2013':r72),r24==null&&r72==null?'\u00a0':c.flags.mud?'mm \u00b7 mud likely':c.flags.wet?'mm \u00b7 tracks wet':c.rain72src==='days'?'mm \u00b7 3-day total':'mm \u00b7 no flag',c.flags.wet||c.flags.mud);
-  ct(K.snow,c.snowM==null?null:fmtRaise(c.snowM*100,mph),'clearance '+(mph?'8 in':'21 cm'),c.flags.snow);
+  ct(K.snow,c.snowM==null?null:fmtRaise(c.snowM*100,mph),clearTxt(),c.flags.snow);
   ct(K.frz,c.frzM==null?null:fmtAlt(Math.round(c.frzM/10)*10),c.frzM==null?'\u00a0':alt==null?'altitude unknown':'you '+fmtAlt(alt)+(c.flags.ice?' \u00b7 ice?':''),c.flags.ice);
   ct(K.gust,c.gust==null?null:spd(c.gust),c.flags.gust?'strong gusts':c.vis!=null?'visibility '+(mph?(c.vis>=10000?'6+ mi':(c.vis/1609.344).toFixed(1)+' mi'):(c.vis>=10000?'10+ km':(c.vis/1000).toFixed(1)+' km')):'\u00a0',c.flags.gust);
   var any=false;
@@ -6412,19 +7143,25 @@ function rTruck(st){
   tt(TK.cool,o&&e.cool!=null?Math.round(e.cool)+' \u00b0C':null,o?'guide 105 / 110':'\u00a0',o&&e.cool>=110?'danger':o&&e.cool>=105?'warn':'');
   tt(TK.load,o&&e.load!=null?Math.round(e.load)+'%':null,o&&e.iat!=null?'intake '+Math.round(e.iat)+' \u00b0C':'\u00a0','');
   tt(TK.volt,o&&e.volt!=null?e.volt.toFixed(1)+' V':null,o&&e.volt!=null?(e.rpm>500?'engine running':battLvl==='danger'?'LOW \u2014 start engine':battLvl==='warn'?'getting low':'engine off'):'\u00a0',battLvl);
-  tt(TK.gear,o?(gear?String(gear):'\u2013'):null,o?'est. rpm + speed':'\u00a0','');
+  if(TK.gear)tt(TK.gear,o?(gear?String(gear):'\u2013'):null,o?'est. rpm + speed':'\u00a0','');
   for(var k in TK.pre)cls(TK.pre[k],'btn tr-pre'+(k===P.preset?' on':''));
-  var pr=PRESETS.filter(function(x){return x[0]===P.preset;})[0];put(TK.airNote,uText(pr[3]));
+  var PR=presets(),pr=PR.filter(function(x){return x[0]===P.preset;})[0];put(TK.airNote,uText(pr[3]));if(!PERS)PR.forEach(function(x){put(TK.preN[x[0]],x[2]);});
   cls(TK.water,'btn tr-btn'+(st.speedKmh>=2?' locked':''));
   var b=backInfo(st),fo=fuelOut(b.m==null?null:b.m/1000,st.avgL100,st.rangeKm);
   put(TK.fuelV,!fo?(b.m==null?'no track yet':st.rangeKm==null?'needs fuel data':'at the start'):(fo.litres!=null?'about '+fo.litres.toFixed(1)+' L \u00b7 ':'')+'range '+(mph?Math.round(st.rangeKm*0.621371)+' mi':Math.round(st.rangeKm)+' km')+' for '+fmtDist(b.m)+' back');
   cls(TK.fuel,'tile tr-fuel'+(fo&&fo.level?' '+fo.level:''));
-  put(TK.slip,o?(slip.on?'Wheel-slip hint: wheels '+Math.round(e.spd)+', ground '+Math.round(st.speedKmh)+' km/h. Ease off; VTM-4 Lock works under 30 km/h in 1, 2 or R. A hint only: GPS speed lags.':'Engine tiles are live from the OBD adapter. Gear and wheel-slip are estimates. The page cannot read VTM-4, transmission temperature or tyre pressures.'):'No OBD adapter connected: engine tiles, gear estimate and wheel-slip hint are off. The page cannot read VTM-4, transmission temperature or tyre pressures.');
+  if(PERS)put(TK.slip,o?(slip.on?'Wheel-slip hint: wheels '+Math.round(e.spd)+', ground '+Math.round(st.speedKmh)+' km/h. Ease off; VTM-4 Lock works under 30 km/h in 1, 2 or R. A hint only: GPS speed lags.':'Engine tiles are live from the OBD adapter. Gear and wheel-slip are estimates. The page cannot read VTM-4, transmission temperature or tyre pressures.'):'No OBD adapter connected: engine tiles, gear estimate and wheel-slip hint are off. The page cannot read VTM-4, transmission temperature or tyre pressures.');
+  else put(TK.slip,o?(slip.on?'Wheel-slip hint: wheels '+Math.round(e.spd)+', ground '+Math.round(st.speedKmh)+' km/h. Ease off. A hint only: GPS speed lags.':'Engine tiles are live from the OBD adapter. Wheel-slip is an estimate. The page cannot read the 4WD system, transmission temperature or tyre pressures.'):'No OBD adapter connected: engine tiles and wheel-slip hint are off. The page cannot read the 4WD system, transmission temperature or tyre pressures.');
 }
+function clearTxt(){if(PERS)return 'clearance '+(mph?'8 in':'21 cm');var c=vClearM();return c==null?'clearance not known':'clearance '+(mph?Math.round(c*39.37)+' in':Math.round(c*100)+' cm');}
 function rCamp(st){
   var e=st.eng||{},has=roll!=null&&pitch!=null&&pitchSrc==='sensor',k;
-  if(has){
-    var L=levelCalc(pitch,roll);
+  var LV=vLevel();
+  if(has&&!LV){
+    put(C.head,'Levelling not available');cls(C.head,'tr-lvl');put(C.sub,'It needs the wheelbase and track, which are '+NOTK+'.');
+    for(k in C.tx){put(C.tx[k],'');att(C.wh[k],'class','wh');}
+  }else if(has){
+    var L=levelCalc(pitch,roll,LV);
     put(C.head,L.ok||!mph?L.text:'Raise '+L.where+' about '+fmtRaise(L.cm,true));cls(C.head,'tr-lvl'+(L.ok?' ok':''));
     put(C.sub,(tiltSample?'SAMPLE tilt (demo) \u00b7 ':'')+'nose '+(pitch>0?'up ':'down ')+Math.abs(pitch).toFixed(1)+'\u00b0 \u00b7 '+(roll>0?'right':'left')+' side low '+Math.abs(roll).toFixed(1)+'\u00b0');
     for(k in C.tx){put(C.tx[k],L.ok||!L.raise[k]?(L.ok?'\u2713':'0'):'+'+fmtRaise(L.raise[k],mph));att(C.wh[k],'class','wh'+(L.ok?' ok':L.raise[k]?(k===L.low?' low':' mid'):''));}
@@ -6437,7 +7174,7 @@ function rCamp(st){
   put(C.batt.sub,o?(e.rpm>500?'engine running':battLvl==='danger'?'LOW \u2014 start engine':battLvl==='warn'?'getting low':'engine off \u00b7 fine'):'needs the OBD adapter');
   cls(C.batt,'tile'+(o?(battLvl?' '+battLvl:''):' nodata'));
   put(C.rise.val,sky.rise?fmtTime(sky.rise):'\u2013');put(C.rise.sub,sky.rise?'in '+fmtDur(sky.rise.getTime()-now):st.pos?'no sunrise today':'needs GPS');
-  put(C.note,'Raise figures: '+(mph?'2.1 in per degree of pitch, 1.2 in':'5.4 cm per degree of pitch, 3.0 cm')+' per degree of roll (wheelbase and track). If the picture leans the wrong way, use Flip in Drive, Setup. Battery guide: amber under 12.2 V, red under 11.9 V, engine off.');
+  put(C.note,(PERS?'Raise figures: '+(mph?'2.1 in per degree of pitch, 1.2 in':'5.4 cm per degree of pitch, 3.0 cm')+' per degree of roll (wheelbase and track).':LV?'Raise figures: '+(mph?(LV.pitchCm/2.54).toFixed(1)+' in per degree of pitch, '+(LV.rollCm/2.54).toFixed(1)+' in':LV.pitchCm.toFixed(1)+' cm per degree of pitch, '+LV.rollCm.toFixed(1)+' cm')+' per degree of roll (wheelbase and track).':'No raise figures: wheelbase and track are '+NOTK+'.')+' If the picture leans the wrong way, use Flip in Drive, Setup. Battery guide: amber under 12.2 V, red under 11.9 V, engine off.');
 }
 function renderSheet(st){
   var p=st.pos;
@@ -6458,9 +7195,9 @@ function renderSheet(st){
     put(SH.v.dd,fmtDD(p.lat,p.lon));put(SH.v.ddm,fmtDDM(p.lat,p.lon));put(SH.v.dms,fmtDMS(p.lat,p.lon));
     var u=toUTM(p.lat,p.lon);put(SH.v.utm,fmtUTM(u));put(SH.v.mgrs,fmtMGRS(toMGRS(p.lat,p.lon)));
     put(SH.meta,(st.demo?'DEMO POSITION, not real \u00b7 ':'')+'Datum WGS84 \u00b7 alt '+fmtM(p.alt)+' \u00b7 accuracy '+(p.acc!=null?'\u00b1'+fmtM(p.acc):'\u2013')+' \u00b7 fix '+(p.t?ago(now-p.t):'age unknown'));
-    put(SH.meta2,'Heading '+(st.heading==null?'\u2013':compass(st.heading)+' '+Math.round(st.heading)+'\u00b0')+' \u00b7 last road: '+(road?road.name+' ('+ago(now-road.t)+')':'none seen')+' \u00b7 2006 Honda Ridgeline pickup');
+    put(SH.meta2,'Heading '+(st.heading==null?'\u2013':compass(st.heading)+' '+Math.round(st.heading)+'\u00b0')+' \u00b7 last road: '+(road?road.name+' ('+ago(now-road.t)+')':'none seen')+(PERS?' \u00b7 2006 Honda Ridgeline pickup':vChosen()?' \u00b7 '+vName():''));
     var geo='geo:'+p.lat.toFixed(5)+','+p.lon.toFixed(5);
-    var txt=qrMode==='geo'?geo:'Ridgeline position WGS84 '+p.lat.toFixed(5)+','+p.lon.toFixed(5)+' UTM '+fmtUTM(u)+(p.alt!=null?' alt '+Math.round(p.alt)+'m':'')+' at '+fmtTime(new Date(now));
+    var txt=qrMode==='geo'?geo:(PERS?'Ridgeline':'Vehicle')+' position WGS84 '+p.lat.toFixed(5)+','+p.lon.toFixed(5)+' UTM '+fmtUTM(u)+(p.alt!=null?' alt '+Math.round(p.alt)+'m':'')+' at '+fmtTime(new Date(now));
     if(!qrOk&&window.QRCode)qrOk=true;
     if(qrOk){
       var key=qrMode+geo;
@@ -6471,7 +7208,7 @@ function renderSheet(st){
     if(!qrOk){SH.qrBox.textContent='';put(SH.qrNote,'QR code unavailable: its library did not load (it needs the internet once). Read the coordinates out instead. Map link: '+geo);}
   }else if(sheet==='ref'){
     var alt=p&&p.alt!=null?p.alt:null;
-    put(SH.gcwr,alt==null?'10,088 lb at sea level (altitude unknown)':'about '+Math.round(gcwrAt(alt)/10)*10+' lb at '+fmtM(alt));
+    if(SH.gcwr)put(SH.gcwr,alt==null?'10,088 lb at sea level (altitude unknown)':'about '+Math.round(gcwrAt(alt)/10)*10+' lb at '+fmtM(alt));
   }else if(sheet==='log'){
     put(SH.now,track.length<2?'No trail recorded yet.':(st.demo?'DEMO trail (not saved): ':'This trail: ')+fmtDist(Math.max(odoM,trackM))+' \u00b7 moving '+fmtDur(movingMs)+' \u00b7 stopped '+fmtDur(stopMs)+(avgMoving(odoM,movingMs)!=null?' \u00b7 average while moving '+spd(avgMoving(odoM,movingMs)):'')+' \u00b7 \u2191'+(mph?Math.round(climb.asc*3.28084):Math.round(climb.asc))+' \u2193'+fmtAlt(climb.desc)+' \u00b7 so far: '+difficulty(tiltSample?0:maxR,tiltSample?0:maxP,maxG).label+' (rough guide from the steepest tilt and grade recorded, not a trail rating)'+(thinTol>5?' \u00b7 stored line simplified to within about '+fmtDist(thinTol):'')+' \u00b7 max roll '+maxR.toFixed(0)+'\u00b0 pitch '+maxP.toFixed(0)+'\u00b0'+(climb.max!=null?' \u00b7 highest '+fmtAlt(climb.max):'')+' \u00b7 started '+fmtTime(new Date(startT)));
   }
@@ -6536,7 +7273,7 @@ function toolCond(){
     o.push('Conditions '+(c.seenOnly?'received ':'updated ')+ago(age)+(age>FLAG.staleMs?' (old)':'')+':');
     var rn=function(v){return v==null?'no data':mph?(v/25.4).toFixed(2)+' in':v.toFixed(1)+' mm';};
     o.push('rain last 24 h '+rn(c.rain24)+', 72 h '+rn(c.rain72)+';');
-    o.push('snow depth '+(c.snowM==null?'no data':mph?Math.round(c.snowM*39.37)+' in (clearance 8 in)':Math.round(c.snowM*100)+' cm (clearance 21 cm)')+';');
+    o.push('snow depth '+(c.snowM==null?'no data':(mph?Math.round(c.snowM*39.37)+' in':Math.round(c.snowM*100)+' cm')+' ('+clearTxt()+')')+';');
     o.push('freezing level '+(c.frzM==null?'no data':fmtM(c.frzM))+';');
     o.push('gusts '+(c.gust==null?'no data':spd(c.gust))+'.');
     var f=[];if(c.flags.mud)f.push('mud and high creeks likely');else if(c.flags.wet)f.push('tracks likely wet');if(c.flags.snow)f.push('snow at ground clearance');if(c.flags.ice)f.push('ice possible');if(c.flags.gust)f.push('strong gusts');
@@ -6560,6 +7297,8 @@ var mod={
   live:function(){var g=glance();return {trail:{odometer_km:Math.round(Math.max(odoM,trackM)/100)/10,moving_min:Math.round(movingMs/60000),stopped_min:Math.round(stopMs/60000),difficulty_so_far_rough:track.length>1?difficulty(tiltSample?0:maxR,tiltSample?0:maxP,maxG).label:null,roll_deg:g.roll,pitch_deg:g.pitch,pitch_source:pitchSrc||null,tilt_is_sample:tiltSample,track_km:Math.round(trackM/100)/10,back_km:g.backKm,retrace:rt.on,off_track_m:rt.on&&rt.res?Math.round(rt.res.offM):null,ascent_m:Math.round(climb.asc),descent_m:Math.round(climb.desc),grade_pct:gradeV==null?null:Math.round(gradeV),waypoints:wpts.length,tyres:P.preset,warning:g.warn||null}};}
 };
 if(!RD.mods)RD.mods=[];RD.mods.push(mod);
+/* the vehicle was chosen or corrected: redraw what was built from it */
+try{if(typeof RD.onVehicle==='function')RD.onVehicle(function(){try{if(D.refTicks)D.refTicks();if(sheet==='ref'||sheet==='water')openSheet(sheet);else if(ST)render(ST);}catch(e){}});}catch(e){}
 RD.trail={sayBack:sayBack,sayDaylight:sayDay,finish:finishTrail,exportGpx:exportGpx,mark:markWp,save:function(){saveTrack(true);},pure:PURE,_dbg:function(){return {odoM:odoM,stopMs:stopMs,movingMs:movingMs,maxG:maxG,thinTol:thinTol,mR:mR,track:track,trackM:trackM,pending:pending,rt:rt,climb:climb,cond:cond,sky:sky,lvR:lvR,lvP:lvP,maxR:maxR,maxP:maxP,gradeV:gradeV,savedN:savedN};}};
 setTab(P.tab);
 window.addEventListener('resize',size);
@@ -7182,6 +7921,7 @@ var Core=(function(){
   function satUrl(){return 'https://tiles.maps.eox.at/wmts/1.0.0/'+SAT.id+'/default/g/{z}/{y}/{x}.jpg';}      /* WMTS order: row (y) before column (x) */
   /* i = {want, online, google, fail}: is the imagery layer drawn, and if not, why */
   function satState(i){
+    if(i.off)return {on:false,why:'Satellite pictures are not part of this edition (the imagery is licensed for non-commercial use only)'};
     if(!i.want)return {on:false,why:''};
     if(i.google)return {on:false,why:'The Google map has its own satellite type'};
     if(!i.online)return {on:false,why:'No connection (satellite pictures are not stored offline)'};
@@ -7649,11 +8389,19 @@ var URLS={
   glyph:['https://protomaps.github.io/basemaps-assets/fonts/Noto%20Sans%20Regular/','https://cdn.jsdelivr.net/gh/protomaps/basemaps-assets@main/fonts/Noto%20Sans%20Regular/']
 };
 var GLYPH_RANGES=['0-255','256-511','512-767','768-1023','7680-7935','8192-8447'];
+/* ---------- services (core: RD.svc). The owner's build has every service on. In the commercial build the FOSSGIS routers, Photon / Nominatim and the
+   EOX imagery are off (their terms do not cover a sold product): routing and search then need the user's own server, typed in Settings, Online. ---------- */
+function svcOn(n){try{return typeof RD.svc!=='function'||!!RD.svc(n);}catch(e){return true;}}
+function svcOwn(n){try{return RD.variant==='commercial'&&typeof RD.svcVal==='function'?String(RD.svcVal(n)||''):'';}catch(e){return '';}}
+function ownBase(n){var u=svcOwn(n);return u&&u.charAt(u.length-1)!=='/'?u+'/':u;}
+var ROUTE_OFF='Road routing is not part of this edition: it needs your own routing server (Settings, Online). \u201cOpen in Google Maps\u201d gives turn-by-turn without one.';
+var SEARCH_OFF='Address search is not part of this edition: it needs your own search server (Settings, Online). Saved places, waypoints and \u201cOpen in Google Maps\u201d still work.';
 var PROV={
+  own:{name:'your routing server',url:function(a,b,o){return Core.osrmUrl(ownBase('routing'),a,b,o);},parse:function(j){return Core.fromOsrm(j,'your routing server');}},
   osrm:{name:'OSRM (FOSSGIS)',url:function(a,b,o){return Core.osrmUrl('https://routing.openstreetmap.de/routed-car/route/v1/driving/',a,b,o);},parse:function(j){return Core.fromOsrm(j,'OSRM (FOSSGIS)');}},
   valhalla:{name:'Valhalla (FOSSGIS)',url:function(a,b,o){return Core.valhallaUrl('https://valhalla1.openstreetmap.de/route',a,b,o);},parse:function(j){return Core.fromValhalla(j,'Valhalla (FOSSGIS)');}}
 };
-var ROUTE_CREDIT='Routing: FOSSGIS (OSRM / Valhalla) \u00b7 <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix the map</a>';
+var ROUTE_CREDIT=svcOwn('routing')||!svcOn('routing')?'<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix the map</a>':'Routing: FOSSGIS (OSRM / Valhalla) \u00b7 <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix the map</a>';
 
 /* ---------- network: every call has a timeout, a failure path and a per-service minimum gap ---------- */
 var lastCall={};
@@ -7922,7 +8670,7 @@ function lfDraw(){
 /* ---------- satellite imagery (no key): one raster layer under the roads and labels on the 3D map, over the tiles on the classic map ---------- */
 var SV={errs:0,okAt:0,firstErr:0,fail:false,failAt:0,layer:null,told:false,why:''};
 function satNow(st){
-  var r=Core.satState({want:set.sat,online:netOk(st||ST()),google:G.shown||set.engine==='google'&&G.starting,fail:SV.fail});
+  var r=Core.satState({off:!svcOn('satellite'),want:set.sat,online:netOk(st||ST()),google:G.shown||set.engine==='google'&&G.starting,fail:SV.fail});
   SV.why=r.why;return r.on;
 }
 function satErr(){
@@ -7965,6 +8713,7 @@ function satZoom(){
   return null;
 }
 function satToggle(v){
+  if(!svcOn('satellite')){if(set.sat){set.sat=false;saveSet();}note('Satellite pictures are not part of this edition: the imagery is licensed for non-commercial use only.','info','Satellite not included');satApply(ST());return;}
   set.sat=(typeof v==='boolean')?v:!set.sat;saveSet();
   SV.fail=false;SV.errs=0;SV.firstErr=0;SV.told=false;SV.okAt=Date.now();
   satApply(ST());fitFoot();
@@ -7972,7 +8721,7 @@ function satToggle(v){
 }
 function paintSat(){
   var on=satNow(),lab=on?'Map':'Sat',aria=(on?'Show the normal map':'Show satellite pictures')+'. Hold to switch north up or heading up';
-  if(B.sat){put(B.sat,lab);setAttr(B.sat,'aria-label',aria);setCls(B.sat,'nv-cb nv-satb'+(on?' on':''));}
+  if(B.sat){put(B.sat,lab);setAttr(B.sat,'aria-label',aria);setCls(B.sat,'nv-cb nv-satb'+(on?' on':''));if(!svcOn('satellite')&&B.sat.style.display!=='none')B.sat.style.display='none';}
 }
 
 /* ---------- Google Maps (optional engine; needs the owner's own key) ----------
@@ -8204,7 +8953,7 @@ function gBuild(right){
   w.appendChild(ctl);
   /* the route line on this map is not Google's: say whose it is (FOSSGIS asks for this credit and link) */
   G.credit=el('div','ng-credit');
-  G.credit.appendChild(doc.createTextNode('Route line and turn-by-turn: OSRM / Valhalla (FOSSGIS) on OpenStreetMap data, not Google \u00b7 '));
+  G.credit.appendChild(doc.createTextNode((svcOn('routing')&&!svcOwn('routing')?'Route line and turn-by-turn: OSRM / Valhalla (FOSSGIS) on OpenStreetMap data, not Google':'Route line and turn-by-turn are not Google\u2019s')+' \u00b7 '));
   var a=el('a','','Fix the map');a.href='https://www.openstreetmap.org/fixthemap';a.target='_blank';a.rel='noopener';G.credit.appendChild(a);
   w.appendChild(G.credit);show(G.credit,false);
   gPaintCtl();
@@ -8817,6 +9566,9 @@ var geo={busy:false,res:null,msg:'',cache:{},at:0,q:''};
 function geocode(q){
   var st=ST(),p=curPos(st),key=q.toLowerCase();
   if(geo.cache[key])return Promise.resolve(geo.cache[key]);
+  if(!svcOn('search'))return Promise.reject(new Error('search-off'));
+  if(svcOwn('search'))      /* the user's own Photon server, and nothing else */
+    return getJson(Core.photonUrl(q,p).replace('https://photon.komoot.io/api/',ownBase('search')),9000,'photon',1500).then(Core.fromPhoton).then(function(r){geo.cache[key]=r;return r;});
   return getJson(Core.photonUrl(q,p),9000,'photon',1500).then(Core.fromPhoton).then(function(r){
     if(!r.length)throw new Error('empty');return r;
   }).catch(function(){
@@ -8830,6 +9582,7 @@ function doSearch(){
   if(st.moving){geo.msg='Typing is locked while the truck is moving. Use the buttons or voice.';paintPane();return;}
   if(q.length<3){geo.msg='Type at least 3 letters.';paintPane();return;}
   if(geo.busy||Date.now()-geo.at<1200)return;
+  if(!svcOn('search')){geo.msg=SEARCH_OFF;geo.res=null;paintPane();return;}
   if(!netOk(st)){geo.msg='No connection: address search needs the internet. Saved places still work.';geo.res=null;paintPane();return;}
   geo.busy=true;geo.at=Date.now();geo.msg='Searching\u2026';geo.res=null;geo.q=q;paintPane();
   geocode(q).then(function(r){geo.busy=false;geo.res=r;geo.msg=r.length?'':'Nothing found for "'+q+'".';paintPane();},
@@ -8851,7 +9604,8 @@ function remSec(st){
 }
 function units(st){return st.units==='mph'?'mph':'kmh';}
 function fetchRoutes(a,b,o){
-  var order=set.provider==='valhalla'?['valhalla','osrm']:['osrm','valhalla'];
+  if(!svcOn('routing'))return Promise.reject(new Error('routing-off'));
+  var order=svcOwn('routing')?['own']:(set.provider==='valhalla'?['valhalla','osrm']:['osrm','valhalla']);
   function attempt(i,lastE){
     if(i>=order.length)return Promise.reject(lastE);
     var P=PROV[order[i]];
@@ -8938,6 +9692,7 @@ function go(dest,o){
   if(nav.busy)return Promise.resolve('A route is already being planned.');
   nav.sim=null;
   if(o.straight){startBeeline(dest,'',{chosen:true});return Promise.resolve('Showing the straight-line direction to '+dest.name+'.');}
+  if(!svcOn('routing')){startBeeline(dest,ROUTE_OFF,{chosen:true});return Promise.resolve('Road routing is not part of this edition, so I am showing the straight-line direction to '+dest.name+'. For turn-by-turn, open it in Google Maps.');}
   if(!netOk(st)){startBeeline(dest,'No connection, so no turn-by-turn routing.');return Promise.resolve('No connection: showing the straight-line direction to '+dest.name+' instead of a road route.');}
   nav.busy=true;nav.dest=dest;nav.status='Planning the route\u2026';paintAll();
   return fetchRoutes(p,dest,{alternatives:true,heading:st.heading,speedKmh:st.speedKmh}).then(function(routes){
@@ -9515,6 +10270,7 @@ function paintBar(st){
     aria='Straight-line direction to '+nav.dest.name;
     show(B.thenC,false);setCls(B.then,'nv-then');show(B.lanes,false);
     put(B.eta,'\u2013');put(B.etaL,'no ETA');put(B.rem,d?d.text+' straight line':'');
+    if(nav.why===ROUTE_OFF&&!B.blTold){B.blTold=true;toast(ROUTE_OFF);}
     if(nav.wantRoute&&!B.blTold){B.blTold=true;toast((nav.why?nav.why+' ':'')+'A road route is fetched when the connection returns.');}
   }else if(arr){
     if(B.arrowFor!=='arr'){B.arrowFor='arr';drawManeuver(B.arrow,{type:'arrive',mod:''});}
@@ -9851,6 +10607,14 @@ function paintGoogle(s,st){
   if(G.msg){var gmsg=el('div','nv-msg',G.msg);gmsg.id='nvGMsg';s.appendChild(gmsg);}
 }
 var CREDITS='Online map: OpenFreeMap, \u00a9 OpenMapTiles, data from OpenStreetMap contributors. Offline map: Protomaps basemap, \u00a9 OpenStreetMap contributors (ODbL). Routes: FOSSGIS routing servers running OSRM and Valhalla on OpenStreetMap data. Search: Photon by komoot, and Nominatim, on OpenStreetMap data. Map engine: MapLibre GL JS; offline archive reader: PMTiles. Routes and arrival times are estimates; road signs and conditions come first. Satellite pictures: Sentinel-2 cloudless 2020 (s2maps.eu) by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2020, CC BY-NC-SA 4.0. With the Google Maps engine: map picture, satellite imagery and traffic by Google (its own logo and notices are on the map).';
+/* what the commercial build can truthfully credit: only the services it uses */
+function creditsText(){
+  if(svcOn('routing')&&!svcOwn('routing')&&svcOn('search')&&!svcOwn('search')&&svcOn('satellite'))return CREDITS;
+  return 'Online map: OpenFreeMap, \u00a9 OpenMapTiles, data from OpenStreetMap contributors. Offline map: Protomaps basemap, \u00a9 OpenStreetMap contributors (ODbL). '+
+    (svcOn('routing')?'Routes: your own routing server (Settings, Online). ':'Routes: not part of this edition without your own routing server; straight-line guidance and the Google Maps hand-off work without one. ')+
+    (svcOn('search')?'Search: your own search server. ':'Address search: not part of this edition without your own search server. ')+
+    'Map engine: MapLibre GL JS; offline archive reader: PMTiles. Routes and arrival times are estimates; road signs and conditions come first. Satellite pictures are not part of this edition. With the Google Maps engine: map picture, satellite imagery and traffic by Google (its own logo and notices are on the map).';
+}
 function setSummary(){
   var eng=G.shown?'Google map':(GL.shown?(isLite()?'2D map':'3D map'):'Classic map');
   return eng+' \u00b7 voice '+(set.voice==='full'?'full':(set.voice==='alerts'?'turns + alerts':'off'))+(off.file?' \u00b7 offline map ready':'');
@@ -9896,7 +10660,8 @@ function paintSetup(st,inSet){
       field('Google map type',seg([['roadmap','Road map'],['satellite','Satellite'],['terrain','Terrain']],set.gtype,function(v){gSetType(v);}));
       field('Live traffic (Google)',seg([['on','On'],['off','Off']],set.gtraffic?'on':'off',function(v){gSetTraffic(v==='on');}));
     }
-    if(!G.shown){
+    if(!G.shown&&!svcOn('satellite')){var so=el('div','nv-sub','Satellite pictures are not part of this edition: the imagery (Sentinel-2 cloudless by EOX) is licensed for non-commercial use only.');so.id='nvSatNote';c.appendChild(so);}
+    else if(!G.shown){
       field('Satellite pictures',seg([['off','Off'],['on','On']],set.sat?'on':'off',function(v){satToggle(v==='on');}));
       var sn=el('div','nv-sub',(set.sat&&SV.why?SV.why+'. ':'')+'Sentinel-2 cloudless 2020 by EOX: free, no key, about 10 m per pixel. Good for the lie of the land and backcountry, too coarse for single buildings. Needs a connection.');sn.id='nvSatNote';c.appendChild(sn);
     }
@@ -9912,7 +10677,8 @@ function paintSetup(st,inSet){
     var tb=bigBtn('Tile 4: '+TILE_L[set.tileB],'tap to change','',function(){set.tileB=nx('tileB');saveSet();paintAll();});tb.id='nvSetTileB';tr.appendChild(tb);
     field('Left panel while navigating (next turn and what is left, plus these two)',tr);
     if(!G.shown)field('Direction',seg([['h','Heading up'],['n','North up']],set.north?'n':'h',function(v){set.north=(v==='n');saveSet();recentre();paintPane();}));
-    field('Route service (the other one is the automatic backup)',seg([['osrm','OSRM'],['valhalla','Valhalla']],set.provider,function(v){set.provider=v;saveSet();paintPane();}));
+    if(!svcOn('routing')||svcOwn('routing'))c.appendChild(el('div','nv-sub',svcOn('routing')?'Road routes come from your own routing server (Settings, Online).':ROUTE_OFF));
+    else field('Route service (the other one is the automatic backup)',seg([['osrm','OSRM'],['valhalla','Valhalla']],set.provider,function(v){set.provider=v;saveSet();paintPane();}));
   }else if(P.tab==='voice'){
     field('Spoken guidance',seg([['full','Full'],['alerts','Turns + alerts'],['off','Off']],set.voice,function(v){set.voice=v;saveSet();paintAll();}));
     c.appendChild(el('div','nv-sub','Full: every prompt. Turns + alerts: the final call for each turn and warnings. Off: the banner only.'));
@@ -9928,7 +10694,7 @@ function paintSetup(st,inSet){
     if(recents.length)r.appendChild(bigBtn('Clear recent places',recents.length+' saved','',function(){try{RD.ask('Clear the recent destinations?',function(){recents=[];RD.store.set('nav_recent',recents);paintPane();});}catch(e){}}));
     if(r.firstChild)c.appendChild(r);
     c.appendChild(el('div','nv-fl','Credits'));
-    c.appendChild(el('div','nv-sub',CREDITS));
+    c.appendChild(el('div','nv-sub',creditsText()));
   }
 }
 function paintPane(){
@@ -9942,7 +10708,7 @@ function paintPane(){
   /* search */
   P.q.disabled=moving;P.go.disabled=moving||geo.busy;
   show(P.search,!nav.previewing&&!inSet);
-  P.q.setAttribute('placeholder',moving?'Locked while moving':'Address or place');
+  P.q.setAttribute('placeholder',moving?'Locked while moving':svcOn('search')?'Address or place':'Address search is off in this edition');
   var msg=geo.msg;
   if(moving)msg='Typing is locked while the truck is moving. Use the buttons below, or say "navigate to \u2026" to the assistant.';
   P.smsg.textContent=msg;show(P.smsg,!!msg);
@@ -10020,6 +10786,7 @@ function navigateTo(query){
   var d=findPlace(q);
   if(d&&d.missing)return Promise.resolve(d.missing+' is not saved yet.');
   if(d)return go(d,{auto:true});
+  if(!svcOn('search'))return Promise.resolve('Address search is not part of this edition, so I cannot look up "'+q+'". Saved places and waypoints still work.');
   if(!netOk(ST()))return Promise.resolve('There is no connection, so I cannot look up "'+q+'". Saved places still work.');
   return geocode(q).then(function(r){
     if(!r.length)return 'I could not find "'+q+'".';
@@ -11939,6 +12706,19 @@ var CFG={endpoints:[MAIN,ALT],packEndpoints:[ALT,MAIN],pauseMs:5000,backoffMs:30
   hostMs:core.LIVE_HOST_MS,capMs:core.LIVE_CAP_MS,watchMs:45000,probeMs:5000,probeGap:60000,photonMs:8000,photonGap:2000,photoMs:8000,nearLiveGap:20*60000,
   probeUrl:'https://api.open-meteo.com/v1/forecast?latitude=51.05&longitude=-114.07&current=temperature_2m'};
 (function(){var own=RD.S&&typeof RD.S.advOverpass==='string'&&/^https:\/\//.test(RD.S.advOverpass)?RD.S.advOverpass:null;if(own){CFG.endpoints=[own];CFG.packEndpoints=[own];}})();
+/* services (core: RD.svc; all on in the owner's build). Commercial build: the main Overpass server, Open-Meteo, Photon and the Wikimedia photo
+   look-ups are off; live look-ups and the pack use overpass.private.coffee (and the user's own server first, when one is entered in Settings, Online). */
+function svcOn(n){try{return typeof RD.svc!=='function'||!!RD.svc(n);}catch(e){return true;}}
+function svcOwn(n){try{return RD.variant==='commercial'&&typeof RD.svcVal==='function'?String(RD.svcVal(n)||''):'';}catch(e){return '';}}
+var OVP_NOTE='';
+(function(){
+  if(RD.variant!=='commercial')return;
+  var own=svcOwn('overpassMain');
+  if(CFG.endpoints.indexOf(MAIN)>=0){CFG.endpoints=own?[own,ALT]:[ALT];CFG.packEndpoints=own?[own,ALT]:[ALT];OVP_NOTE=own?'your own first, overpass.private.coffee second':'overpass.private.coffee';}
+  if(!svcOn('weather')||svcOwn('weather'))CFG.probeUrl='https://tiles.openfreemap.org/styles/liberty';
+})();
+function wxUrlOf(lat,lon){var u=core.wxUrl(lat,lon),b=null;try{b=RD.variant==='commercial'&&typeof RD.wxBase==='function'?RD.wxBase():null;}catch(e){}
+  return b?u.replace('https://api.open-meteo.com/v1/forecast',b.u)+b.q:u;}
 var FISH_SHORT='Licence and current provincial fishing regulations apply.';
 var FISH_LONG='Fishing rules change every year and differ by water body. A valid licence and the current regulations apply: '+core.FISH_SITES+'.';
 var ATTR='\u00a9 OpenStreetMap contributors',BL_ATTR='Bucket list \u00b7 coordinates from Wikipedia',HOME_ATTR='\u00a9 OpenStreetMap contributors \u00b7 Wikipedia coordinates';
@@ -12163,8 +12943,8 @@ function loadWx(it){
   return kvReady.then(function(){return kv.get(key);}).then(null,function(){return null;}).then(function(saved){
     saved=usable(saved)||usable(wxMem[key]);
     if(fresh(saved)){wxMem[key]=saved;return saved;}
-    if(!netNow().can)return saved;
-    return timedFetch(core.wxUrl(it.lat,it.lon),{},CFG.wxTimeout).then(function(res){
+    if(!netNow().can||!svcOn('weather'))return saved;
+    return timedFetch(wxUrlOf(it.lat,it.lon),{},CFG.wxTimeout).then(function(res){
       resMark(res);
       var w=res&&res.status===200?core.parseWx(res.json,Date.now()):null;
       if(!w)return saved;
@@ -12806,7 +13586,7 @@ function drawWx(it){
   }else{
     for(i=0;i<3;i++){D.wx[i].val.textContent='\u2013';D.wx[i].a.textContent='';D.wx[i].b.textContent='';D.wx[i].c.textContent='';}
     D.wx[0].a.textContent=ui.wxBusy?'Loading\u2026':'No data';
-    var nk=netNow().kind;D.wx[0].b.textContent=ui.wxBusy?'':nk==='sandbox'?'Preview sandbox: network blocked':nk==='offline'?'Offline':'The forecast could not be loaded';
+    var nk=netNow().kind;D.wx[0].b.textContent=ui.wxBusy?'':!svcOn('weather')?'The forecast is not part of this edition: it needs your own weather key (Settings, Online)':nk==='sandbox'?'Preview sandbox: network blocked':nk==='offline'?'Offline':'The forecast could not be loaded';
   }
   if(sun){
     parts.push('Sunrise '+ftime(sun.rise));
@@ -12818,7 +13598,7 @@ function drawWx(it){
   if(!isNaN(ele))parts.push('elevation '+core.fmtEle(ele,m));
   else if(w&&w.elev!=null)parts.push('elevation about '+core.fmtEle(w.elev,m)+' (terrain model)');
   D.sun.textContent=parts.join(' \u00b7 ')+' \u00b7 dash clock time, calculated';
-  D.meta.textContent=w?core.WX_ATTR+' (CC BY 4.0) \u00b7 fetched '+ftime(w.t)+(now-w.t>WX_FRESH?' \u00b7 not current':''):core.WX_ATTR+' when a connection is available';
+  D.meta.textContent=w?core.WX_ATTR+' (CC BY 4.0) \u00b7 fetched '+ftime(w.t)+(now-w.t>WX_FRESH?' \u00b7 not current':''):!svcOn('weather')?'Sun times are calculated on this device and need no service':core.WX_ATTR+' when a connection is available';
 }
 function needWx(it){
   if(ui.wxFor===it.id&&(ui.wx||ui.wxBusy))return;
@@ -12916,6 +13696,7 @@ function needPhotos(it){
   if(ui.ph.id===it.id&&(ui.ph.busy||ui.ph.res||ui.ph.err))return;
   var id=it.id;ui.ph={id:id,busy:true,res:null,i:0,err:''};
   function fin(res,err){if(ui.ph.id!==id)return;ui.ph.busy=false;ui.ph.res=res;ui.ph.err=err||'';if(ui.view==='det'&&ui.tab==='ph'&&ui.sel&&ui.sel.id===id)drawPhotos(ui.sel);}
+  if(!svcOn('photos')){ui.ph.busy=false;ui.ph.err='svcoff';return;}
   storedPhotos(it).then(function(o){
     if(o){fin(o,'');return;}
     if(st().moving){fin(null,'moving');return;}
@@ -12938,7 +13719,7 @@ function drawPhotos(it){
     D.phCred.textContent=core.photoCredit(cur)+(cur.title?' \u00b7 \u201c'+cur.title+'\u201d':'');
   }else{
     D.phImg.removeAttribute('data-u');D.phImg.removeAttribute('src');D.phImg.style.display='none';D.phMsg.style.display='';
-    D.phMsg.textContent=p.busy?'Looking for a photo\u2026':p.err==='moving'?'Photos are looked up when parked.':p.err==='sandbox'?'Preview sandbox: the network is blocked here, so photos cannot be loaded.':p.err==='offline'?'Offline: photos need a connection.':p.err==='unreach'||p.err==='fail'?'The photo service could not be reached.':'No photo found for this place.';
+    D.phMsg.textContent=p.busy?'Looking for a photo\u2026':p.err==='svcoff'?'Photos are not part of this edition (the photo source\u2019s terms have not been cleared for it).':p.err==='moving'?'Photos are looked up when parked.':p.err==='sandbox'?'Preview sandbox: the network is blocked here, so photos cannot be loaded.':p.err==='offline'?'Offline: photos need a connection.':p.err==='unreach'||p.err==='fail'?'The photo service could not be reached.':'No photo found for this place.';
     D.phLab.textContent=p.busy?'':p.err&&p.err!=='moving'?'':'Nothing on Wikipedia, Wikidata or Wikimedia Commons within '+core.PH_GEO_M+' m.';
     D.phCred.textContent=p.err&&p.err!=='moving'&&!p.busy?'':'Photos come from Wikimedia Commons with the author and licence shown. Nothing is taken from other sites.';
   }
@@ -13051,8 +13832,8 @@ function drawOpt(){
   setBtn(Op.test,net.probing?'Testing\u2026':'Test connection',null);Op.test.disabled=net.probing;
   Op.netV.textContent=n.kind==='online'?'Online':n.kind==='offline'?'Offline: this device reports no connection':n.kind==='sandbox'?'Preview sandbox: the network is blocked here':n.kind==='unreach'?'No answer from the internet':'Not tested yet';
   Op.netV.className='adv-netv adv-net-'+n.kind;
-  Op.netS.textContent=(net.okT?'Last answer '+ftime(net.okT)+' \u00b7 ':'')+'Map data server: '+(CFG.endpoints.length>1?(hostPref===0?'main first, backup second':'backup first, main second'):'your own')+' \u00b7 Searching around: '+originName(p,false)+(s.demo?' \u00b7 the dash itself is in demo (no GPS fix)':'');
-  Op.txt.textContent='Nearby while stopped: parked for two minutes with a GPS fix, the home screen offers what is within '+core.fmtRad(core.NEAR_KM,mph())+'. Credits: places '+ATTR+' (ODbL) through the Overpass API; bucket-list coordinates from Wikipedia; town coordinates from GeoNames; weather by Open-Meteo.com; place search by Photon (komoot).';
+  Op.netS.textContent=(net.okT?'Last answer '+ftime(net.okT)+' \u00b7 ':'')+'Map data server: '+(OVP_NOTE||(CFG.endpoints.length>1?(hostPref===0?'main first, backup second':'backup first, main second'):'your own'))+' \u00b7 Searching around: '+originName(p,false)+(s.demo?' \u00b7 the dash itself is in demo (no GPS fix)':'');
+  Op.txt.textContent='Nearby while stopped: parked for two minutes with a GPS fix, the home screen offers what is within '+core.fmtRad(core.NEAR_KM,mph())+'. Credits: places '+ATTR+' (ODbL) through the Overpass API; bucket-list coordinates from Wikipedia; town coordinates from GeoNames'+(RD.variant==='commercial'?(svcOn('weather')?'; weather by Open-Meteo.com':'; weather: not part of this edition without your own key')+(svcOn('search')?'; place search: your own server.':'; place search by name: not part of this edition without your own server.'):'; weather by Open-Meteo.com; place search by Photon (komoot).');
 }
 function testNet(){probe(true).then(function(){if(ui.view==='opt')drawOpt();});drawOpt();}
 function drawStamp(){
@@ -13205,9 +13986,10 @@ function geoSearch(){
   if(ui.geoBusy)return;
   if(q.length<2){ui.geoMsg='Type at least two letters of a town, lake or park name.';drawOrg();return;}
   if(now-ui.geoT<CFG.photonGap){ui.geoMsg='One search at a time: wait a moment.';drawOrg();return;}
+  if(!svcOn('search')){ui.geoMsg='Place search by name is not part of this edition: it needs your own search server (Settings, Online). The town and region buttons work without one.';drawOrg();return;}
   if(netNow().kind==='offline'){ui.geoMsg='Offline: the place search needs a connection. The town and region buttons work without one.';drawOrg();return;}
   seq=++ui.geoSeq;ui.geoT=now;ui.geoBusy=true;ui.geo=null;ui.geoMsg='';drawOrg();
-  timedFetch(core.photonUrl(q,here()||CALGARY),{},CFG.photonMs).then(function(res){
+  timedFetch(svcOwn('search')?core.photonUrl(q,here()||CALGARY).replace('https://photon.komoot.io/api/',svcOwn('search').replace(/\/?$/,'/')):core.photonUrl(q,here()||CALGARY),{},CFG.photonMs).then(function(res){
     if(seq!==ui.geoSeq)return;
     ui.geoBusy=false;resMark(res);
     if(res&&res.status===200&&res.json){ui.geo=core.parsePhoton(res.json,6);ui.geoMsg=ui.geo.length?'':'No place found for "'+q+'". Check the spelling or try a nearby town.';}
@@ -13568,7 +14350,7 @@ try{
 /* Ridgeline Dash - Listen (entertainment) module. Own IIFE; talks to the app only through window.RD.
    Sources (all free, no key, fetched straight from the browser):
      Audiobooks  LibriVox recordings (public domain) through the Internet Archive search + metadata APIs, audio from archive.org
-     Books       Project Gutenberg texts through the Gutendex catalogue (books marked public domain in the USA), read by the browser's own voice
+     Books       Project Gutenberg texts held by the Internet Archive (collection "gutenberg", public domain in the USA), read by the browser's own voice
      Radio       Radio Browser community directory (station data is public domain); https streams only
    GENERATED FILE: edit src/core.js and src/ui.js, then run `node build.js`.
    Part 1 = pure logic (also loaded by node for unit tests). Part 2 = screen + audio engine, only runs in a browser with RD. */
@@ -13579,7 +14361,7 @@ try{
 /* Part 1 - pure logic                                                      */
 /* ======================================================================= */
 var core=(function(){
-var IA='https://archive.org',GUT='https://gutendex.com',RB_ALL='https://all.api.radio-browser.info';
+var IA='https://archive.org',RB_ALL='https://all.api.radio-browser.info';
 var RB_FALLBACK=['de1.api.radio-browser.info','de2.api.radio-browser.info','fi1.api.radio-browser.info'];
 var SPEEDS=[0.8,0.9,1,1.1,1.25,1.5];
 var RATES=[0.8,0.9,1,1.1,1.25,1.5];
@@ -13754,56 +14536,102 @@ function sleepGain(s,now){
   return 0.15+0.85*l/20000;
 }
 
-/* ---------- books: Gutendex / Project Gutenberg ---------- */
-var GUT_TOPICS=[
-  {id:'adventure',label:'Adventure',q:'adventure'},{id:'western',label:'Westerns',q:'western'},{id:'detective',label:'Detective',q:'detective'},
-  {id:'scifi',label:'Science fiction',q:'science fiction'},{id:'humor',label:'Humour',q:'humor'},{id:'short',label:'Short stories',q:'short stories'},
-  {id:'canada',label:'Canada',q:'canada'},{id:'travel',label:'Travel',q:'travel'},{id:'sea',label:'Sea stories',q:'sea stories'},
-  {id:'kids',label:'For kids',q:'children'},{id:'ghost',label:'Ghost stories',q:'ghost stories'},{id:'history',label:'History',q:'history'}
-];
-function gutUrl(o){
+/* ---------- books: Project Gutenberg texts held by the Internet Archive (collection "gutenberg") ---------- */
+/* Sorting that whole collection by downloads gives odd titles, so "Popular" is a starter list of well-known public-domain
+   books; each is looked up by title and author when tapped. Everything else is found by search. */
+var BOOK_PICKS=[['The Call of the Wild','Jack London'],['White Fang','Jack London'],['Adventures of Huckleberry Finn','Mark Twain'],['The Adventures of Tom Sawyer','Mark Twain'],
+  ['The Adventures of Sherlock Holmes','Arthur Conan Doyle'],['The Hound of the Baskervilles','Arthur Conan Doyle'],['Treasure Island','Robert Louis Stevenson'],['Anne of Green Gables','L. M. Montgomery'],
+  ['Around the World in Eighty Days','Jules Verne'],['Twenty Thousand Leagues under the Sea','Jules Verne'],['The Time Machine','H. G. Wells'],['The War of the Worlds','H. G. Wells'],
+  ['Pride and Prejudice','Jane Austen'],['A Christmas Carol','Charles Dickens'],['Frankenstein','Mary Shelley'],['Dracula','Bram Stoker'],
+  ['Moby Dick','Herman Melville'],['The Wonderful Wizard of Oz','L. Frank Baum'],['Alice\'s Adventures in Wonderland','Lewis Carroll'],['The Jungle Book','Rudyard Kipling'],
+  ['Robinson Crusoe','Daniel Defoe'],['The Wind in the Willows','Kenneth Grahame'],['Roughing It','Mark Twain'],['The Count of Monte Cristo','Alexandre Dumas']
+].map(function(x){return {kind:'pick',title:x[0],author:x[1]};});
+var BOOK_AUTHORS=['Jack London','Mark Twain','Arthur Conan Doyle','Jules Verne','H. G. Wells','Robert Louis Stevenson','L. M. Montgomery','Charles Dickens',
+  'Jane Austen','Rudyard Kipling','Zane Grey','Edgar Allan Poe'];
+function lastName(a){var w=words(a).filter(function(x){return x.length>2;});return w.length?w[w.length-1]:'';}
+function iaBookQuery(o){
   o=o||{};
-  var u=GUT+'/books?languages=en&copyright=false&mime_type='+enc('text/plain');
-  if(o.search){var w=words(o.search);if(w.length)u+='&search='+enc(w.join(' '));}
-  if(o.topic){var t=words(o.topic);if(t.length)u+='&topic='+enc(t.join(' '));}
-  if(o.page>1)u+='&page='+Math.round(o.page);
-  return u;
+  var p=['collection:gutenberg'],w;
+  if(o.q){w=words(o.q);if(w.length)p.push('(title:('+w.join(' AND ')+') OR creator:('+w.join(' AND ')+'))');}
+  if(o.title){w=words(o.title).filter(function(x){return !/^(the|a|an|of|in|and)$/i.test(x);});if(w.length)p.push('title:('+w.join(' AND ')+')');}
+  if(o.author){w=o.title?lastName(o.author):words(o.author).filter(function(x){return x.length>1;}).join(' AND ');if(w)p.push('creator:('+w+')');}
+  return p.join(' AND ');
 }
-function gutText(formats){
-  if(!formats||typeof formats!=='object')return '';
-  var best='',rank=99;
-  Object.keys(formats).forEach(function(k){
-    var u=str(formats[k]);
-    if(!/^text\/plain/i.test(k)||!/^https?:\/\//i.test(u)||/\.zip($|\?)/i.test(u))return;
-    var r=/utf-?8/i.test(k)?0:(/us-ascii/i.test(k)?1:(k.trim().toLowerCase()==='text/plain'?2:3));
-    if(r<rank){rank=r;best=u;}
+function iaBookSearchUrl(o){
+  o=o||{};
+  var rows=clamp(Math.round(o.rows||40),1,100),page=Math.max(1,Math.round(o.page||1));
+  var fl=['identifier','title','creator','downloads','language'].map(function(f){return '&fl%5B%5D='+f;}).join('');
+  return IA+'/advancedsearch.php?q='+enc(iaBookQuery(o))+fl+'&sort%5B%5D='+enc('downloads desc')+'&rows='+rows+'&page='+page+'&output=json';
+}
+/* "London, Jack, 1876-1916" -> "Jack London" */
+function bookAuthor(c){
+  if(Array.isArray(c))c=c[0];
+  var n=str(c,100).replace(/[,;]?\s*\(?\d{3,4}[?]?\s*-\s*(\d{3,4})?[?]?\)?\.?\s*$/,'').replace(/[,;]\s*$/,'');
+  var m=n.match(/^([^,]+),\s*([^,]+)$/);
+  return m?m[2].trim()+' '+m[1].trim():n;
+}
+function isEnglish(l){
+  if(l===undefined||l===null||l==='')return true;
+  if(Array.isArray(l))return l.some(isEnglish);
+  return /^(en|eng|english|en-[a-z]{2})$/i.test(str(l));
+}
+function normTitle(t){return str(t).toLowerCase().replace(/[:;(\[].*$/,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').replace(/^(the|a|an) /,'').trim();}
+function bookKey(it){return normTitle(it.title)+'|'+lastName(it.author).toLowerCase();}
+/* search answer -> books, one per title+author (the most downloaded edition), English first */
+function parseIaBooks(j){
+  var out={items:[],total:0,raw:0};
+  if(!j||!j.response||!Array.isArray(j.response.docs))return out;
+  out.raw=j.response.docs.length;out.total=isNum(j.response.numFound)?j.response.numFound:out.raw;
+  var by={},order=[];
+  j.response.docs.forEach(function(d){
+    if(!d||!validId(d.identifier))return;
+    var it={kind:'book',id:String(d.identifier),title:str(Array.isArray(d.title)?d.title[0]:d.title,160)||String(d.identifier),author:bookAuthor(d.creator),text:'',dl:isNum(+d.downloads)?+d.downloads:0,en:isEnglish(d.language)};
+    var k=bookKey(it);
+    if(!by[k]){by[k]=it;order.push(k);}
+    else if((it.en&&!by[k].en)||(it.en===by[k].en&&it.dl>by[k].dl))by[k]=it;
   });
-  return https(best);
-}
-function gutAuthor(a){
-  if(!Array.isArray(a)||!a.length||!a[0])return '';
-  var n=str(a[0].name,80),m=n.match(/^([^,]+),\s*(.+)$/);
-  if(m)n=m[2]+' '+m[1];
-  return n+(a.length>1?' and others':'');
-}
-function parseGut(j){
-  var out={items:[],total:0,more:false};
-  if(!j||!Array.isArray(j.results))return out;
-  out.total=isNum(j.count)?j.count:j.results.length;out.more=!!j.next;
-  j.results.forEach(function(b){
-    if(!b||!isNum(b.id)||b.id<=0||b.copyright!==false)return;
-    var t=gutText(b.formats);if(!t)return;
-    out.items.push({kind:'book',id:b.id,title:str(b.title,160)||('Book '+b.id),author:gutAuthor(b.authors),text:t,dl:isNum(b.download_count)?b.download_count:0});
-  });
+  var all=order.map(function(k){return by[k];});
+  out.items=all.filter(function(x){return x.en;}).concat(all.filter(function(x){return !x.en;}));
+  out.items.forEach(function(x){delete x.en;});
   return out;
 }
-function gutPage(id){return 'https://www.gutenberg.org/ebooks/'+Math.round(id);}
+/* the plain-text file of an item: format "Text", never the *_meta.txt record; UTF-8 names first, the 8-bit copy last, then the larger */
+function pickTextFile(files){
+  var best=null,bs=-1;
+  if(Array.isArray(files))files.forEach(function(f){
+    if(!f||typeof f.name!=='string'||!/\.txt$/i.test(f.name)||/_meta\.txt$/i.test(f.name)||/readme/i.test(f.name))return;
+    if(str(f.format)&&!/^(text|plain text|djvutxt)$/i.test(str(f.format)))return;
+    var n=f.name.toLowerCase(),size=isNum(+f.size)?+f.size:0;
+    var rank=/(^|\/)pg\d+\.txt$/.test(n)||/-0\.txt$/.test(n)||/utf-?8/.test(n)?3:(/-8\.txt$/.test(n)?1:2);
+    if(/djvu/i.test(n)||/djvu/i.test(str(f.format)))rank=0;                /* an OCR text is the last resort */
+    var sc=rank*1e12+size;
+    if(sc>bs){bs=sc;best=f;}
+  });
+  return best;
+}
+function parseIaText(j){
+  if(!j||!j.metadata||!validId(j.metadata.identifier))return null;
+  var m=j.metadata,f=pickTextFile(j.files);
+  if(!f)return null;
+  var id=String(m.identifier);
+  return {kind:'book',id:id,title:str(Array.isArray(m.title)?m.title[0]:m.title,160)||id,author:bookAuthor(m.creator),
+    text:IA+'/download/'+enc(id)+'/'+f.name.split('/').map(enc).join('/'),size:isNum(+f.size)?+f.size:0,
+    pd:/public domain/i.test(str(m.rights)),lang:str(Array.isArray(m.language)?m.language[0]:m.language,20)};
+}
+function isIaFile(u){return str(u).indexOf(IA+'/download/')===0;}
 /* the book itself: what sits between Project Gutenberg's START and END marker lines (the whole text when they are missing) */
 function stripGutenberg(t){
   t=String(t||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
-  var s=t.match(/\*\*\* ?START OF (THE|THIS) PROJECT GUTENBERG[^\n]*\n/i),e=t.search(/\*\*\* ?END OF (THE|THIS) PROJECT GUTENBERG/i);
-  var a=s?s.index+s[0].length:0,b=e>a?e:t.length;
-  return t.slice(a,b).trim();
+  var a=0,b=t.length,m,re;
+  m=t.match(/\*\*\* ?START OF (THE|THIS) PROJECT GUTENBERG[^\n]*\n/i);
+  if(m)a=m.index+m[0].length;
+  else{m=t.match(/\*END[* ]*THE SMALL PRINT[^\n]*\n/i);if(m)a=m.index+m[0].length;}        /* files from before 2004 */
+  re=/(\*\*\* ?END OF (THE|THIS) PROJECT GUTENBERG|\n\s*End of (the )?Project Gutenberg|\n\s*End of this Project Gutenberg)/i;
+  var e=t.slice(a).search(re);
+  if(e>=0)b=a+e;
+  var body=t.slice(a,b);
+  body=body.replace(/^\s*(Produced by|E-text prepared by|This etext was (produced|prepared) by|Transcribed (by|from))[^\n]*(\n[^\n]+)*\n\s*\n/i,'');   /* the volunteers' credit line is not part of the book */
+  return body.trim();
 }
 var ABBR=/(?:^|[\s("'\u201c\u2018])(?:Mr|Mrs|Ms|Dr|St|Mt|Jr|Sr|Prof|Capt|Col|Gen|Lieut|Lt|Sgt|Rev|Hon|Messrs|Mlle|Mme|vs|etc|No|Vol|Ch|Co|Ft|[A-Z])\.$/;
 function chunk(s,max){
@@ -13920,9 +14748,9 @@ function cleanItem(x){
   var t=str(x.title,160);if(!t)return null;
   if(x.kind==='ab'){if(!validId(x.id))return null;return {kind:'ab',id:String(x.id),title:t,author:str(x.author,100)};}
   if(x.kind==='book'){
-    if(!(isNum(x.id)&&x.id>0)&&x.id!=='sample')return null;
-    var u=https(x.text);if(x.id!=='sample'&&!isHttps(u))return null;
-    return {kind:'book',id:x.id,title:t,author:str(x.author,100),text:x.id==='sample'?'':u};
+    if(!validId(x.id))return null;
+    var u=str(x.text,400);
+    return {kind:'book',id:String(x.id),title:t,author:str(x.author,100),text:x.id!=='sample'&&isIaFile(u)?u:''};
   }
   if(x.kind==='radio'){
     if(!/^[0-9a-f-]{8,40}$/i.test(str(x.id)))return null;
@@ -13979,20 +14807,21 @@ function pickBest(list,q){
 function pageCount(n,per){return Math.max(1,Math.ceil(n/Math.max(1,per)));}
 
 /* built in, so the app shows something honest where the network is blocked (preview sandbox) or absent */
-var SAMPLE_TEXT='Buck did not read the newspapers, or he would have known that trouble was brewing, not alone for himself, but for every tide-water dog, strong of muscle and with warm, long hair, from Puget Sound to San Diego. Because men, groping in the Arctic darkness, had found a yellow metal, and because steamship and transportation companies were booming the find, thousands of men were rushing into the Northland. These men wanted dogs, and the dogs they wanted were heavy dogs, with strong muscles by which to toil, and furry coats to protect them from the frost.\n\nBuck lived at a big house in the sun-kissed Santa Clara Valley. Judge Miller\u2019s place, it was called. It stood back from the road, half hidden among the trees, through which glimpses could be caught of the wide cool veranda that ran around its four sides.';
-var SAMPLE_BOOK={kind:'book',id:'sample',title:'The Call of the Wild (opening)',author:'Jack London',text:''};
+/* written for this app (not from any book): a few sentences so read-aloud can be tried with no connection */
+var SAMPLE_TEXT='This is a short test passage written for Ridgeline Dash. It is here so you can hear the reading voice before you pick a real book. The truck is parked, the heater is on, and the road will still be there in ten minutes.\n\nWhen you are connected, search for a title or an author. The dash fetches the text once, remembers your place, and reads on from there the next time.';
+var SAMPLE_BOOK={kind:'book',id:'sample',title:'Voice test passage',author:'Ridgeline Dash',text:''};
 var SAMPLES={
   ab:[{title:'The Call of the Wild',author:'Jack London'},{title:'The Adventures of Sherlock Holmes',author:'Arthur Conan Doyle'},{title:'Anne of Green Gables',author:'L. M. Montgomery'},{title:'Treasure Island',author:'Robert Louis Stevenson'}],
   radio:[{title:'Stations near you',author:'needs a connection'},{title:'Country, rock, news, talk',author:'needs a connection'}],
-  book:[{title:'White Fang',author:'Jack London'},{title:'Adventures of Huckleberry Finn',author:'Mark Twain'},{title:'Twenty Thousand Leagues under the Sea',author:'Jules Verne'}]
+  book:[]
 };
 
-return {IA:IA,GUT:GUT,RB_FALLBACK:RB_FALLBACK,SPEEDS:SPEEDS,RATES:RATES,SLEEPS:SLEEPS,AB_GENRES:AB_GENRES,AB_AUTHORS:AB_AUTHORS,GUT_TOPICS:GUT_TOPICS,RB_TAGS:RB_TAGS,PROVINCES:PROVINCES,
+return {IA:IA,RB_FALLBACK:RB_FALLBACK,SPEEDS:SPEEDS,RATES:RATES,SLEEPS:SLEEPS,AB_GENRES:AB_GENRES,AB_AUTHORS:AB_AUTHORS,BOOK_PICKS:BOOK_PICKS,BOOK_AUTHORS:BOOK_AUTHORS,RB_TAGS:RB_TAGS,PROVINCES:PROVINCES,
   SAMPLE_TEXT:SAMPLE_TEXT,SAMPLE_BOOK:SAMPLE_BOOK,SAMPLES:SAMPLES,
   isNum:isNum,str:str,clamp:clamp,words:words,fmtClock:fmtClock,fmtDur:fmtDur,fmtBytes:fmtBytes,parseLen:parseLen,natCmp:natCmp,isHttps:isHttps,
   iaQuery:iaQuery,iaSearchUrl:iaSearchUrl,iaMetaUrl:iaMetaUrl,iaCover:iaCover,iaPage:iaPage,validId:validId,parseIaSearch:parseIaSearch,pickChapters:pickChapters,parseIaMeta:parseIaMeta,
   resumePoint:resumePoint,seekPlan:seekPlan,stepList:stepList,nextIn:nextIn,sleepStart:sleepStart,sleepLeft:sleepLeft,sleepDue:sleepDue,sleepLabel:sleepLabel,sleepGain:sleepGain,
-  gutUrl:gutUrl,gutText:gutText,gutAuthor:gutAuthor,parseGut:parseGut,gutPage:gutPage,stripGutenberg:stripGutenberg,splitSentences:splitSentences,isHeading:isHeading,
+  iaBookQuery:iaBookQuery,iaBookSearchUrl:iaBookSearchUrl,bookAuthor:bookAuthor,isEnglish:isEnglish,normTitle:normTitle,bookKey:bookKey,parseIaBooks:parseIaBooks,pickTextFile:pickTextFile,parseIaText:parseIaText,stripGutenberg:stripGutenberg,splitSentences:splitSentences,isHeading:isHeading,
   provinceAt:provinceAt,rbServersUrl:rbServersUrl,parseServers:parseServers,rbSearchUrl:rbSearchUrl,rbClickUrl:rbClickUrl,streamCandidates:streamCandidates,parseStations:parseStations,stationSub:stationSub,
   cleanItem:cleanItem,itemKey:itemKey,cleanList:cleanList,cleanProg:cleanProg,cleanBook:cleanBook,cleanSet:cleanSet,trimProg:trimProg,pickBest:pickBest,pageCount:pageCount};
 })();
@@ -14159,7 +14988,7 @@ function saveProg(force){
 /* ---- audiobooks ---- */
 function fetchBook(id){
   if(books[id])return Promise.resolve(books[id]);
-  return getRes(C.iaMetaUrl(id),14000).then(function(j){
+  return getRes(C.iaMetaUrl(id),12000).then(function(j){
     var b=C.parseIaMeta(j);if(!b)throw new Error('empty');
     return b;
   });
@@ -14206,21 +15035,39 @@ function radioNext(tok){
   P.timer=setTimeout(function(){if(tok===P.tok&&P.status==='loading')radioNext(tok);},12000);
 }
 /* ---- read aloud ---- */
+/* which file holds the text: asked once per book from the item's metadata, then remembered with the saved item */
+function bookFile(book){
+  if(book.text)return Promise.resolve(book.text);
+  return getRes(C.iaMetaUrl(book.id),12000).then(function(j){
+    var t=C.parseIaText(j);
+    if(!t){var e=new Error('notext');e.rdNoText=true;throw e;}
+    book.text=t.text;
+    var ch=false;saved.forEach(function(x){if(x.kind==='book'&&x.id===book.id&&x.text!==t.text){x.text=t.text;ch=true;}});
+    if(ch)sset('mdSaved',saved);
+    return t.text;
+  });
+}
 function loadText(book){
   if(book.id==='sample')return Promise.resolve(C.SAMPLE_TEXT);
-  var url=book.text;
-  var net=function(){
-    return getRes(url,25000,true).then(function(t){
-      if(cacheOK&&t&&t.length<8000000){
-        window.caches.open(TXT_CACHE).then(function(c){
-          return c.put(url,new window.Response(t,{headers:{'content-type':'text/plain; charset=utf-8'}})).then(function(){return c.keys();}).then(function(ks){for(var i=0;i<ks.length-8;i++)c.delete(ks[i]);});
-        }).catch(function(){});
-      }
-      return t;
-    });
-  };
-  if(!cacheOK)return net();
-  return window.caches.open(TXT_CACHE).then(function(c){return c.match(url);}).then(function(r){return r?r.text():net();},function(){return net();});
+  return bookFile(book).then(function(url){
+    var net=function(){
+      return getRes(url,20000,true).then(function(t){
+        if(cacheOK&&t&&t.length<8000000){
+          window.caches.open(TXT_CACHE).then(function(c){
+            return c.put(url,new window.Response(t,{headers:{'content-type':'text/plain; charset=utf-8'}})).then(function(){return c.keys();}).then(function(ks){for(var i=0;i<ks.length-8;i++)c.delete(ks[i]);});
+          }).catch(function(){});
+        }
+        return t;
+      });
+    };
+    if(!cacheOK)return net();
+    return window.caches.open(TXT_CACHE).then(function(c){return c.match(url);}).then(function(r){return r?r.text():net();},function(){return net();});
+  });
+}
+function textFail(e){
+  if(e&&e.rdNoText)return 'This item has no plain-text file, so it cannot be read aloud. Try another edition from Search.';
+  if(e&&e.message==='empty')return 'The text file of this book is empty.';
+  return failText('The Internet Archive',e);
 }
 function openText(book){
   if(P.kind==='tts'&&P.item&&P.item.id===book.id&&R.s.length)return Promise.resolve(R);
@@ -14241,10 +15088,12 @@ function readBook(book,from,auto){
     var pr=prog['book:'+c.id];
     R.i=C.isNum(from)?C.clamp(from,0,R.s.length-1):(pr&&!pr.done&&pr.i<R.s.length?Math.max(0,pr.i-1):0);
     P.kind='tts';P.item=c;P.msg='';P.tap=false;P.status='paused';setNow();saveProg(true);dirty();
+    if(c.id!=='sample')lastBook=c;
     if(auto!==false)speak();
     return R;
   });
 }
+var lastBook=null;
 function voiceList(){
   var v=[];try{v=syn?syn.getVoices()||[]:[];}catch(e){}
   return Array.prototype.filter.call(v,function(x){return x&&/^en/i.test(String(x.lang||''));});
@@ -14303,7 +15152,7 @@ function play(){
   P.tap=false;
   if(P.kind==='tts'){
     if(R.s.length){speak();return true;}
-    readBook(P.item,undefined,true).catch(function(e){P.status='error';P.msg=failText('Project Gutenberg',e);dirty();});
+    readBook(P.item,undefined,true).catch(function(e){P.status='error';P.msg=textFail(e);dirty();});
     return true;
   }
   if(P.kind==='radio'){playRadio(P.item);return true;}
@@ -14391,7 +15240,7 @@ audio.addEventListener('loadedmetadata',function(){
   try{if(P.kind==='ab')audio.playbackRate=set.speed;}catch(e2){}
   dirty();
 });
-audio.addEventListener('playing',function(){clearTimeout(P.timer);P.status='playing';P.msg='';P.tap=false;P.retry=0;if(P.kind==='ab')saveProg(true);dirty();});
+audio.addEventListener('playing',function(){clearTimeout(P.timer);P.status='playing';P.msg='';P.tap=false;P.retry=0;if(P.kind==='ab')saveProg(true);msSet();dirty();});
 audio.addEventListener('pause',function(){
   if(P.micHeld||audio.ended)return;
   if(P.kind==='ab'&&P.status==='playing'){P.status='paused';saveProg(true);dirty();}
@@ -14444,7 +15293,7 @@ function msSet(){
       msSig=sig;
       if(!P.item)ms.metadata=null;
       else if(window.MediaMetadata){
-        var m={title:g.title,artist:g.sub,album:P.kind==='ab'?'LibriVox audiobook':(P.kind==='radio'?'Radio':'Project Gutenberg, read aloud')};
+        var m={title:g.title,artist:g.sub,album:P.kind==='ab'?'LibriVox audiobook':(P.kind==='radio'?'Radio':'Project Gutenberg via Internet Archive, read aloud')};
         if(P.kind==='ab')m.artwork=[{src:C.iaCover(P.item.id),sizes:'180x180'}];
         ms.metadata=new window.MediaMetadata(m);
       }
@@ -14533,7 +15382,7 @@ root.appendChild(body);root.appendChild(mini);
 while(pane.firstChild)pane.removeChild(pane.firstChild);
 pane.appendChild(root);
 
-var ui={v:'home',ab:{tab:'pop',sub:null,ls:null,q:''},rad:{tab:'near',sub:null,ls:null,q:''},rd:{tab:'pop',sub:null,ls:null,q:''},
+var ui={v:'home',ab:{tab:'pop',sub:null,ls:null,q:''},rad:{tab:'near',sub:null,ls:null,q:''},rd:{tab:'pop',sub:null,ls:null,q:'',note:'',busy:'',pl:null},
   book:null,bookLs:null,bookErr:'',gb:null,sv:{page:0,items:[]},rdr:{start:-1,end:0},from:'home',dl:null};
 var listTok=0;
 function newList(){return {items:[],page:0,loading:false,err:'',note:'',more:null,sample:null};}
@@ -14696,7 +15545,7 @@ function drawHome(){
 function abFetcher(o){
   var page=1;
   var f=function(){
-    return getRes(C.iaSearchUrl({q:o.q,genre:o.genre,author:o.author,rows:24,page:page}),14000).then(function(j){
+    return getRes(C.iaSearchUrl({q:o.q,genre:o.genre,author:o.author,rows:24,page:page}),12000).then(function(j){
       var r=C.parseIaSearch(j),more=r.items.length>=24&&page*24<r.total;
       page++;
       return {items:r.items,more:more?function(){loadInto(o.ls,'The Internet Archive','',f);}:null};
@@ -14779,10 +15628,13 @@ function runDl(b){
       if(hit)return true;
       try{job.ac=window.AbortController?new window.AbortController():null;}catch(e){job.ac=null;}
       var o={mode:'cors',credentials:'omit'};if(job.ac)o.signal=job.ac.signal;
+      var ac=job.ac,t1=setTimeout(function(){try{if(ac)ac.abort();}catch(e){}},12000);          /* 12 s for the answer to start */
       return window.fetch(ch.url,o).then(function(r){
+        clearTimeout(t1);
         if(!r.ok||r.type==='opaque')throw new Error('http '+r.status);
-        return c.put(ch.url,r);
-      });
+        var t2=setTimeout(function(){try{if(ac)ac.abort();}catch(e){}},600000);                    /* 10 min for one chapter */
+        return c.put(ch.url,r).then(function(){clearTimeout(t2);},function(e){clearTimeout(t2);throw e;});
+      },function(e){clearTimeout(t1);throw e;});
     }).then(function(){job.bytes+=ch.size||0;job.i++;draw();step(c);},function(){
       var on=true;try{on=window.navigator.onLine!==false;}catch(e){}
       fail(job.stop?'Download stopped. '+job.i+' of '+job.n+' chapters are saved.':(on?'The download stopped at chapter '+(job.i+1)+': the file could not be saved from a web page, or storage is full. Streaming still works.':'The download stopped at chapter '+(job.i+1)+': the connection dropped.'));
@@ -14903,34 +15755,53 @@ function rdLoad(o,label){
   var ls=newList();ui.rd.ls=ls;ls._retry=function(){rdLoad(o,label);};ls._label=label||'';
   var page=1;
   var f=function(){
-    return getRes(C.gutUrl({search:o.search,topic:o.topic,page:page}),14000).then(function(j){
-      var r=C.parseGut(j);page++;
-      return {items:r.items,more:r.more?function(){loadInto(ls,'Gutendex','',f);}:null};
+    return getRes(C.iaBookSearchUrl({q:o.q,author:o.author,rows:40,page:page}),12000).then(function(j){
+      var r=C.parseIaBooks(j),more=r.raw>=40&&page*40<r.total,have={};
+      page++;
+      ls.items.forEach(function(x){have[C.bookKey(x)]=1;});            /* the same title can come back on a later page as another edition */
+      return {items:r.items.filter(function(x){return !have[C.bookKey(x)];}),more:more?function(){loadInto(ls,'The Internet Archive','',f);}:null};
     });
   };
-  loadInto(ls,'Gutendex (the Project Gutenberg catalogue)','book',f);
+  loadInto(ls,'The Internet Archive','',f);
 }
-function openRead(){ui.v='read';if(!ui.rd.ls&&ui.rd.tab==='pop')rdLoad({},'');else draw();}
-function rdTab(t){ui.rd.tab=t;ui.rd.sub=null;ui.rd.ls=null;if(t==='pop')rdLoad({},'');else draw();}
+/* a starter-list title: found by title + author, the most downloaded English edition wins */
+function pickBook(it){
+  var r=ui.rd,tok=++listTok;
+  r.busy=it.title;r.note='';r._tok=tok;draw();
+  getRes(C.iaBookSearchUrl({title:it.title,author:it.author,rows:20}),12000).then(function(j){
+    if(r._tok!==tok)return;
+    r.busy='';
+    var res=C.parseIaBooks(j),hit=C.pickBest(res.items,it.title)||res.items[0];
+    if(!hit){r.note='\u201c'+it.title+'\u201d was not found in the collection. Try Search.';draw();return;}
+    if(ui.v==='read')openGut(hit);
+  },function(e){if(r._tok!==tok)return;r.busy='';r.note=failText('The Internet Archive',e);draw();});
+}
+function openRead(){ui.v='read';draw();}
+function rdTab(t){ui.rd.tab=t;ui.rd.sub=null;ui.rd.ls=null;ui.rd.note='';ui.rd.busy='';draw();}
 function drawRead(){
   var a=ui.rd;
-  body.appendChild(topBar(seg([['pop','Popular'],['top','Topics'],['find','Search']],a.tab,rdTab),function(){
+  body.appendChild(topBar(seg([['pop','Popular'],['auth','Authors'],['find','Search']],a.tab,rdTab),function(){
     if(a.sub){a.sub=null;a.ls=null;draw();}else show('home');
   }));
   var rowFn=function(it){return row(it.title,it.author||'Project Gutenberg',function(){openGut(it);});};
-  if(a.tab==='top'&&!a.sub){body.appendChild(gridOf(C.GUT_TOPICS,function(g){a.sub=g.label;rdLoad({topic:g.q},g.label);}));}
-  else{
-    if(a.tab==='find')body.appendChild(searchRow('Say \u201cread\u201d and a book title, or use Saved.','Title or author',a.q,function(q){a.q=C.str(q,80);if(C.words(a.q).length)rdLoad({search:a.q},'');}));
-    else if(a.sub)body.appendChild(el('div','md-lab',a.sub+' \u00b7 most downloaded first'));
-    if(a.ls){
-      var la=listArea(a.ls,rowFn,a.ls._retry||function(){rdTab(a.tab);},'book');body.appendChild(la);pendingFill=la._fill;
-      if(a.ls.err&&!a.ls.items.length){
-        var sb=btn('','Built-in sample: The Call of the Wild (opening)','read',function(){openGut(C.SAMPLE_BOOK);});sb.id='mdSample';sb.className+=' md-wide';
-        la.appendChild(sb);
-      }
-    }else if(a.tab==='find'&&!moving())body.appendChild(stateBox('Search about 75,000 free ebooks. The dash reads them aloud with this device\u2019s own voice.'));
+  if(a.tab==='pop'){
+    var lab=el('div','md-lab'+(a.note?' md-warn':''),a.busy?'Looking up \u201c'+a.busy+'\u201d\u2026':(a.note||'Well-known public-domain books \u00b7 tap one to look it up'));
+    lab.id='mdPickNote';body.appendChild(lab);
+    if(!a.pl){a.pl=newList();a.pl.items=C.BOOK_PICKS;}
+    var lp=listArea(a.pl,function(it){return row(it.title,it.author,function(){pickBook(it);});},function(){});
+    body.appendChild(lp);pendingFill=lp._fill;
   }
-  body.appendChild(credit('Texts: Project Gutenberg (public domain in the USA) \u00b7 catalogue: Gutendex \u00b7 voice: this device'));
+  else if(a.tab==='auth'&&!a.sub){body.appendChild(gridOf(C.BOOK_AUTHORS.map(function(n){return {label:n};}),function(g){a.sub=g.label;rdLoad({author:g.label},g.label);}));}
+  else{
+    if(a.tab==='find')body.appendChild(searchRow('Say \u201cread\u201d and a book title, or use Saved.','Title or author',a.q,function(q){a.q=C.str(q,80);if(C.words(a.q).length)rdLoad({q:a.q},'');}));
+    else if(a.sub)body.appendChild(el('div','md-lab',a.sub+' \u00b7 most downloaded first \u00b7 one edition per title'));
+    if(a.ls){var la=listArea(a.ls,rowFn,a.ls._retry||function(){rdTab(a.tab);},'');body.appendChild(la);pendingFill=la._fill;}
+    else if(a.tab==='find'&&!moving())body.appendChild(stateBox('Search the Project Gutenberg books held by the Internet Archive (about 56,000). The dash reads them aloud with this device\u2019s own voice.'));
+  }
+  var foot=el('div','md-acts');
+  var sb=btn('','Voice test passage (works offline)','read',function(){openGut(C.SAMPLE_BOOK);});sb.id='mdSample';sb.className+=' md-grow';
+  if((a.tab==='pop'&&a.note)||(a.tab==='find'&&!a.ls)||(a.tab!=='pop'&&a.ls&&a.ls.err&&!a.ls.items.length)){foot.appendChild(sb);body.appendChild(foot);}
+  body.appendChild(credit('Texts: Project Gutenberg via Internet Archive (public domain in the USA) \u00b7 voice: this device'));
 }
 function openGut(it){ui.gb=C.cleanItem(it);ui.gbErr='';ui.v='gut';draw();}
 function drawGut(){
@@ -14938,17 +15809,17 @@ function drawGut(){
   var cur=P.kind==='tts'&&P.item&&P.item.id===b.id,pr=prog['book:'+b.id];
   var right=b.id==='sample'?[]:[btn('md-sq'+(isSaved(b)?' on':''),'','star',function(){toggleSaved(b);draw();},isSaved(b)?'Remove from saved':'Save')];
   body.appendChild(topBar(b.title,function(){show(ui.from==='saved'?'saved':'read');},right));
-  body.appendChild(el('div','md-info',(b.author?b.author+' \u00b7 ':'')+(b.id==='sample'?'built-in sample excerpt \u00b7 public domain':'Project Gutenberg #'+b.id+' \u00b7 public domain in the USA')));
+  body.appendChild(el('div','md-info',(b.author?b.author+' \u00b7 ':'')+(b.id==='sample'?'built-in test passage written for this app':'public domain in the USA \u00b7 Project Gutenberg via Internet Archive')));
   var acts=el('div','md-acts');
   var lab=cur&&playing()?'Pause':(pr&&pr.i>0&&!pr.done?'Continue reading aloud \u00b7 '+Math.round(100*pr.i/Math.max(1,pr.n))+' %':'Read aloud');
   var ra=btn('pri md-grow',R.loading?'Getting the text\u2026':lab,cur&&playing()?'pause':'play',function(){
     if(cur&&(playing()||R.s.length)){toggle();if(playing())show('player');else draw();return;}
-    readBook(b,undefined,true).then(function(){show('player');},function(e){ui.gbErr=e&&e.message==='empty'?'This text file is empty.':failText('Project Gutenberg',e)+' (Some browsers are not allowed to fetch Gutenberg text directly.)';draw();});
+    readBook(b,undefined,true).then(function(){show('player');},function(e){ui.gbErr=textFail(e);draw();});
   });
   ra.id='mdReadAloud';ra.disabled=R.loading;acts.appendChild(ra);
   var rb=btn('',moving()?'Reader: parked only':'Open the reader','read',function(){
     if(moving())return;
-    readBook(b,undefined,false).then(function(){ui.rdr.start=-1;show('reader');},function(e){ui.gbErr=failText('Project Gutenberg',e);draw();});
+    readBook(b,undefined,false).then(function(){ui.rdr.start=-1;show('reader');},function(e){ui.gbErr=textFail(e);draw();});
   });
   rb.id='mdReader';rb.disabled=moving()||R.loading;acts.appendChild(rb);
   body.appendChild(acts);
@@ -14958,7 +15829,7 @@ function drawGut(){
   o.appendChild(voiceBtn());
   o.appendChild(btn('','Speed '+set.rate+'\u00d7','',function(){set.rate=C.nextIn(C.RATES,set.rate);sset('mdSet',set);if(P.kind==='tts'&&playing())speak();draw();}));
   body.appendChild(o);
-  body.appendChild(credit('Text: Project Gutenberg, gutenberg.org/ebooks/'+(b.id==='sample'?'215':b.id)+' \u00b7 read by this device\u2019s voice'));
+  body.appendChild(credit(b.id==='sample'?'Test passage written for Ridgeline Dash \u00b7 read by this device\u2019s voice':'Text: Project Gutenberg via Internet Archive (archive.org/details/'+b.id+') \u00b7 read by this device\u2019s voice'));
 }
 function voiceBtn(){
   var vs=voiceList(),name='Default voice',i;
@@ -15034,7 +15905,7 @@ var pl={};
 function drawPlayer(){
   if(!P.item){show('home');return;}
   var it=P.item,k=P.kind;
-  var kindTx=k==='ab'?'Audiobook \u00b7 LibriVox \u00b7 public domain':(k==='radio'?'Radio \u00b7 live stream':'Read aloud \u00b7 Project Gutenberg');
+  var kindTx=k==='ab'?'Audiobook \u00b7 LibriVox \u00b7 public domain':(k==='radio'?'Radio \u00b7 live stream':(it.id==='sample'?'Read aloud \u00b7 test passage':'Read aloud \u00b7 Project Gutenberg \u00b7 public domain (USA)'));
   var right=[];
   if(k==='radio')right.push(btn('md-sq md-star'+(isFav(it)?' on':''),'','star',function(){toggleFav(it);draw();},isFav(it)?'Remove favourite':'Add favourite'));
   else if(it.id!=='sample')right.push(btn('md-sq'+(isSaved(it)?' on':''),'','star',function(){toggleSaved(it);if(it.ch)rememberBook(it);draw();},isSaved(it)?'Remove from saved':'Save'));
@@ -15082,7 +15953,7 @@ function drawPlayer(){
   }
   if(k==='radio'){var sb=btn('','Stations','',function(){openRadio();});o.appendChild(sb);}
   body.appendChild(o);
-  body.appendChild(credit(k==='ab'?'LibriVox recording \u00b7 audio and cover from the Internet Archive (archive.org/details/'+it.id+')':(k==='radio'?'Stream from the station \u00b7 listed by Radio Browser \u00b7 song titles are not available to a web page':'Text: Project Gutenberg \u00b7 voice: this device')));
+  body.appendChild(credit(k==='ab'?'LibriVox recording \u00b7 audio and cover from the Internet Archive (archive.org/details/'+it.id+')':(k==='radio'?'Stream from the station \u00b7 listed by Radio Browser \u00b7 song titles are not available to a web page':(it.id==='sample'?'Test passage written for Ridgeline Dash \u00b7 voice: this device':'Text: Project Gutenberg via Internet Archive \u00b7 voice: this device'))));
   pl.sig='';updPlayer();
 }
 function setIcon(b,name){var s=b.querySelector('.md-ic');if(s&&s._n!==name){s._n=name;s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[name]+'</svg>';}}
@@ -15200,7 +16071,7 @@ function toolAb(inp){
     });
   };
   if(hit)return start(hit).catch(function(e){return failText('The Internet Archive',e);});
-  return getRes(C.iaSearchUrl({q:q,rows:8}),14000).then(function(j){
+  return getRes(C.iaSearchUrl({q:q,rows:8}),12000).then(function(j){
     var r=C.parseIaSearch(j);
     if(!r.items.length)return 'No free LibriVox audiobook matched "'+q+'".';
     return start(C.pickBest(r.items,q)||r.items[0]);
@@ -15209,23 +16080,24 @@ function toolAb(inp){
 function toolRead(inp){
   var q=C.str(inp&&inp.query,80);
   var known=saved.filter(function(x){return x.kind==='book';});
+  if(lastBook&&!isSaved(lastBook))known=[lastBook].concat(known);     /* the book already open keeps its edition and its place */
   var start=function(it){
     return readBook(it,undefined,true).then(function(){
-      return settle(400).then(function(){return 'Reading '+it.title+(it.author?' by '+it.author:'')+' aloud'+(R.i>1?', from where you stopped':'')+'. Text from Project Gutenberg; the words stay off the screen while moving.'+tapNote();});
+      return settle(400).then(function(){return 'Reading '+it.title+(it.author?' by '+it.author:'')+' aloud'+(R.i>1?', from where you stopped':'')+'. Text from Project Gutenberg via the Internet Archive; the words stay off the screen while moving.'+tapNote();});
     });
   };
   if(!q){
     if(P.kind==='tts'&&P.item){play();return 'Reading on.';}
-    if(known.length)return start(known[0]).catch(function(e){return failText('Project Gutenberg',e);});
+    if(known.length)return start(known[0]).catch(textFail);
     return 'Which book? Say a title or an author.';
   }
   var hit=C.pickBest(known,q);
-  if(hit)return start(hit).catch(function(e){return failText('Project Gutenberg',e);});
-  return getRes(C.gutUrl({search:q}),14000).then(function(j){
-    var r=C.parseGut(j);
-    if(!r.items.length)return 'No free Project Gutenberg book matched "'+q+'".';
+  if(hit)return start(hit).catch(textFail);
+  return getRes(C.iaBookSearchUrl({q:q,rows:20}),12000).then(function(j){
+    var r=C.parseIaBooks(j);
+    if(!r.items.length)return 'No Project Gutenberg book in the Internet Archive matched "'+q+'".';
     return start(C.pickBest(r.items,q)||r.items[0]);
-  }).catch(function(e){return failText('Project Gutenberg',e);});
+  }).catch(textFail);
 }
 function whats(){
   if(!P.item)return 'Nothing is playing.';
@@ -15285,7 +16157,7 @@ var mod={
   tools:[
     {def:{name:'play_radio',description:'Play a live internet radio station through the dash (Listen app). query = a station name ("CBC Radio One Calgary") or a kind of music or talk (news, country, classic rock, jazz). Favourites are tried first, then the free Radio Browser directory, Canadian stations first. With no query the first favourite plays. Only secure (https) streams can play; song titles are not available.',input_schema:{type:'object',properties:{query:{type:'string'}}}},run:toolRadio},
     {def:{name:'play_audiobook',description:'Play a free public-domain audiobook (LibriVox recordings from the Internet Archive) in the Listen app. query = title and/or author. Resumes where the driver stopped if the book was started before. With no query the current or first saved audiobook resumes.',input_schema:{type:'object',properties:{query:{type:'string'}}}},run:toolAb},
-    {def:{name:'read_book',description:'Read a free Project Gutenberg book aloud with the device speech voice (audio only; the text stays off the screen while the truck moves). query = title and/or author. Resumes where the driver stopped.',input_schema:{type:'object',properties:{query:{type:'string'}}}},run:toolRead},
+    {def:{name:'read_book',description:'Read a free public-domain Project Gutenberg book (text from the Internet Archive) aloud with the device speech voice (audio only; the text stays off the screen while the truck moves). query = title and/or author. Resumes where the driver stopped.',input_schema:{type:'object',properties:{query:{type:'string'}}}},run:toolRead},
     {def:{name:'media_control',description:'Control what the Listen app is playing: play, pause, next (next chapter / next favourite station / next paragraph), previous, stop, faster, slower (audiobook and read-aloud speed).',input_schema:{type:'object',properties:{action:{type:'string','enum':['play','pause','next','previous','stop','faster','slower']}},required:['action']}},run:toolControl},
     {def:{name:'whats_playing',description:'What the Listen app is playing now: title, author or station, chapter, position, speed, sleep timer.',input_schema:{type:'object',properties:{}}},run:whats}
   ],
