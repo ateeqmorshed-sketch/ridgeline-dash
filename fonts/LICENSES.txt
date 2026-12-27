@@ -1,0 +1,14 @@
+Fonts in this folder (latin subsets, woff2, taken unmodified from the @fontsource / @fontsource-variable npm packages):
+
+Inter (variable)            (c) The Inter Project Authors            SIL Open Font License 1.1
+Nunito (variable)           (c) The Nunito Project Authors           SIL Open Font License 1.1
+Roboto Slab (variable)      (c) Google / The Roboto Slab Authors     Apache License 2.0
+Roboto Mono (variable)      (c) The Roboto Mono Project Authors      SIL Open Font License 1.1 (fontsource metadata)
+Orbitron (variable)         (c) The Orbitron Project Authors         SIL Open Font License 1.1
+Barlow Condensed 600/700    (c) The Barlow Project Authors           SIL Open Font License 1.1
+Rajdhani 500/600/700        (c) Indian Type Foundry                  SIL Open Font License 1.1
+Kanit 600/800 italic        (c) Cadson Demak                         SIL Open Font License 1.1
+Rye 400                     (c) 2011 Sorkin Type Co, Reserved Font Name "Rye"   SIL Open Font License 1.1
+
+OFL 1.1: https://openfontlicense.org/open-font-license-official-text/
+Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0

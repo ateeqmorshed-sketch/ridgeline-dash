@@ -3,13 +3,13 @@
    What it keeps: the app page (so the dash starts with no internet), the CDN libraries and fonts,
    and map tiles the driver has already looked at (never prefetched: OpenStreetMap tile policy).
    What it never touches: POSTs (Claude), weather, Overpass and routing requests. */
-var V='v3.5.0-202612270624',SHELL='rd3-shell-'+V,LIBS='rd3-libs-'+V,TILES='rd3-tiles',MAX_TILES=1500,WEEK=7*24*3600*1000;
-var LIB_HOSTS={'cdnjs.cloudflare.com':1,'cdn.jsdelivr.net':1,'unpkg.com':1,'fonts.googleapis.com':1,'fonts.gstatic.com':1};
+var V='v3.6.0-202612270827',SHELL='rd3-shell-'+V,LIBS='rd3-libs-'+V,TILES='rd3-tiles',MAX_TILES=1500,WEEK=7*24*3600*1000;
+var LIB_HOSTS={'cdnjs.cloudflare.com':1,'cdn.jsdelivr.net':1,'unpkg.com':1};
+/* the theme fonts: our own files beside the page (fonts/*.woff2), saved with the page so every theme has its type with no internet */
+var FONTS=["fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-italic.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/inter-latin-wght-normal.woff2", "fonts/kanit-latin-600-italic.woff2", "fonts/kanit-latin-800-italic.woff2", "fonts/nunito-latin-wght-normal.woff2", "fonts/orbitron-latin-wght-normal.woff2", "fonts/rajdhani-latin-500-normal.woff2", "fonts/rajdhani-latin-600-normal.woff2", "fonts/rajdhani-latin-700-normal.woff2", "fonts/roboto-mono-latin-wght-normal.woff2", "fonts/roboto-slab-latin-wght-normal.woff2", "fonts/rye-latin-400-normal.woff2"];
 var PRECACHE_LIBS=[
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap',
-  'https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Roboto+Slab:wght@500;700&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&family=Rajdhani:wght@600;700&family=Orbitron:wght@600;700&family=Roboto+Mono:wght@500;700&display=swap'
+  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'
 ];
 /* libraries the modules load only when first used (3D map, offline map reader, QR code): fetched once in the background after
    install so they are there on a drive with no hotspot, without delaying or failing the install itself */
@@ -34,7 +34,7 @@ self.addEventListener('install',function(e){
   e.waitUntil(Promise.all([
     caches.open(SHELL).then(function(c){
       /* one by one, so a missing icon cannot stop the page itself from being saved */
-      return Promise.all(['./','manifest.webmanifest','icon-192.png','icon-512.png'].map(function(u){return c.add(u).catch(function(){});}));
+      return Promise.all(['./','manifest.webmanifest','icon-192.png','icon-512.png'].concat(FONTS).map(function(u){return c.add(u).catch(function(){});}));
     }),
     caches.open(LIBS).then(function(c){return Promise.all(PRECACHE_LIBS.map(function(u){return keepLib(c,u);}));})
   ]).catch(function(){}));
@@ -116,6 +116,7 @@ self.addEventListener('fetch',function(e){
   if(u.hostname==='tile.openstreetmap.org'){e.respondWith(tile(req));return;}
   if(u.hostname==='tiles.maps.eox.at'){e.respondWith(tile(req));return;}
   if(LIB_HOSTS[u.hostname]){e.respondWith(staleFirst(req,LIBS));return;}
+  if(u.origin===self.location.origin&&/\/fonts\/[^\/]+\.woff2$/.test(u.pathname)){e.respondWith(staleFirst(req,SHELL));return;}   /* a font file never changes under its name: saved copy first */
   if(u.origin===self.location.origin){e.respondWith(netFirst(req));return;}
   /* open-meteo, overpass, anthropic and anything else: not touched, always live */
 });
