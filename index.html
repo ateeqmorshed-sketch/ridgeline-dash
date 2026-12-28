@@ -2201,7 +2201,7 @@ body.moving .adv-spin{animation:none}
         </div>
         <div class="tabp" data-p="b">
           <div class="setg" id="abGrid">
-            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.6.0</div><div class="sub" id="abBuild">2026-12-27 23:43 UTC</div></div>
+            <div class="tile"><div class="lab">Version</div><div class="val" id="abVer">3.6.0</div><div class="sub" id="abBuild">2026-12-28 00:02 UTC</div></div>
             <div class="tile"><div class="lab">Offline copy</div><div class="val" id="abSw">–</div><div class="sub" id="abSwS"></div></div>
             <button class="btn pri" id="btnWel">Run setup</button>
             <button class="btn" id="btnUpd">Check update</button>
@@ -4995,7 +4995,7 @@ $('btnErase').onclick=function(){
    part3d.js: launch pieces (still inside the core's one IIFE): theme gallery, diagnostics list, Status page,
    Welcome flow, install help, update prompt, ?app= shortcuts.
    ==================================================================================================================== */
-var RD_VERSION='3.6.0',RD_BUILD='2026-12-27 23:43 UTC';
+var RD_VERSION='3.6.0',RD_BUILD='2026-12-28 00:02 UTC';
 var isTopWin=false;try{isTopWin=window.top===window;}catch(e){}
 /* navigator.serviceWorker throws inside a sandboxed frame (the preview), so it is only ever read through this */
 function swc(){try{return navigator.serviceWorker||null;}catch(e){return null;}}
@@ -14551,7 +14551,7 @@ var BOOK_AUTHORS=['Jack London','Mark Twain','Arthur Conan Doyle','Jules Verne',
 function lastName(a){var w=words(a).filter(function(x){return x.length>2;});return w.length?w[w.length-1]:'';}
 function iaBookQuery(o){
   o=o||{};
-  var p=['collection:gutenberg'],w;
+  var p=['collection:gutenberg','mediatype:texts'],w;
   if(o.q){w=words(o.q);if(w.length)p.push('(title:('+w.join(' AND ')+') OR creator:('+w.join(' AND ')+'))');}
   if(o.title){w=words(o.title).filter(function(x){return !/^(the|a|an|of|in|and)$/i.test(x);});if(w.length)p.push('title:('+w.join(' AND ')+')');}
   if(o.author){w=o.title?lastName(o.author):words(o.author).filter(function(x){return x.length>1;}).join(' AND ');if(w)p.push('creator:('+w+')');}
